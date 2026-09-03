@@ -1,10 +1,10 @@
 // src/components/MobileMenu.jsx
-// Mobile navigation drawer animated via GSAP timeline and scoped context
+// Circuit Folk mobile navigation drawer
 
 import { useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { gsap } from '../utils/gsapConfig';
-import { X, Globe, AtSign, Link2 } from 'lucide-react';
+import { X, Globe, Link2, AtSign } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import Logo from './Logo';
 
@@ -15,16 +15,10 @@ const MobileMenu = ({ isOpen, onClose }) => {
   const tlRef = useRef(null);
   const location = useLocation();
 
-  // Close on route change
-  useEffect(() => {
-    onClose();
-  }, [location.pathname, onClose]);
+  useEffect(() => { onClose(); }, [location.pathname, onClose]);
 
-  // Handle ESC key
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
+    const handleKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
     if (isOpen) {
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
@@ -35,79 +29,42 @@ const MobileMenu = ({ isOpen, onClose }) => {
     };
   }, [isOpen, onClose]);
 
-  // GSAP Animation for slide-in drawer and staggered links
   useEffect(() => {
     if (!containerRef.current) return;
-
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ paused: true });
-
-      tl.fromTo(
-        backdropRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: 'power2.out' }
-      );
-
-      tl.fromTo(
-        panelRef.current,
-        { x: '100%' },
-        { x: '0%', duration: 0.38, ease: 'power3.out' },
-        '-=0.2'
-      );
-
-      tl.fromTo(
-        '.mobile-nav-item',
-        { opacity: 0, x: 25 },
-        { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out', stagger: 0.05 },
-        '-=0.2'
-      );
-
+      tl.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      tl.fromTo(panelRef.current, { x: '100%' }, { x: '0%', duration: 0.38, ease: 'power3.out' }, '-=0.2');
+      tl.fromTo('.mobile-nav-item', { opacity: 0, x: 25 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out', stagger: 0.05 }, '-=0.2');
       tlRef.current = tl;
     }, containerRef);
-
     return () => ctx.revert();
   }, []);
 
-  // Play or reverse timeline based on isOpen
   useEffect(() => {
     if (tlRef.current) {
-      if (isOpen) {
-        tlRef.current.play();
-      } else {
-        tlRef.current.reverse();
-      }
+      isOpen ? tlRef.current.play() : tlRef.current.reverse();
     }
   }, [isOpen]);
 
-  const handleNavClick = useCallback(
-    (href) => {
-      onClose();
-      if (href.startsWith('/#')) {
-        const id = href.slice(2);
-        setTimeout(() => {
-          const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 350);
-      }
-    },
-    [onClose]
-  );
+  const handleNavClick = useCallback((href) => {
+    onClose();
+    if (href.startsWith('/#')) {
+      const id = href.slice(2);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 350);
+    }
+  }, [onClose]);
 
   return (
     <div
       ref={containerRef}
-      style={{
-        display: isOpen ? 'block' : 'none',
-        pointerEvents: isOpen ? 'all' : 'none',
-      }}
+      style={{ display: isOpen ? 'block' : 'none', pointerEvents: isOpen ? 'all' : 'none' }}
     >
       {/* Backdrop */}
-      <div
-        ref={backdropRef}
-        className="mobile-menu-backdrop"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+      <div ref={backdropRef} className="mobile-menu-backdrop" onClick={onClose} aria-hidden="true" />
 
       {/* Panel */}
       <div
@@ -118,18 +75,10 @@ const MobileMenu = ({ isOpen, onClose }) => {
         aria-label="Navigation menu"
       >
         {/* Header */}
-        <div className="flex items-center justify-between mb-10">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '40px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Logo size={28} />
-            <span
-              style={{
-                fontFamily: 'var(--font-primary)',
-                fontWeight: 700,
-                fontSize: '1.125rem',
-                color: 'var(--text-primary)',
-                letterSpacing: '-0.02em',
-              }}
-            >
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: '1.125rem', color: 'var(--text-primary)', letterSpacing: '0.04em' }}>
               AI CoLegion
             </span>
           </div>
@@ -138,7 +87,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
             aria-label="Close menu"
             style={{
               background: 'transparent',
-              border: '1px solid var(--border)',
+              border: '2px solid #3D1B68',
               borderRadius: '8px',
               padding: '8px',
               cursor: 'pointer',
@@ -150,14 +99,8 @@ const MobileMenu = ({ isOpen, onClose }) => {
               minWidth: '44px',
               transition: 'color 0.2s ease, border-color 0.2s ease',
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--accent-primary)';
-              e.currentTarget.style.borderColor = 'var(--accent-primary)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--text-secondary)';
-              e.currentTarget.style.borderColor = 'var(--border)';
-            }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = '#E0901C'; e.currentTarget.style.borderColor = '#E0901C'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.borderColor = '#3D1B68'; }}
           >
             <X size={20} />
           </button>
@@ -176,19 +119,17 @@ const MobileMenu = ({ isOpen, onClose }) => {
                     style={{
                       display: 'block',
                       padding: '14px 0',
+                      fontFamily: 'var(--font-heading)',
                       fontSize: '1.25rem',
-                      fontWeight: isActive ? 700 : 600,
-                      color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
-                      borderBottom: '1px solid var(--border)',
-                      letterSpacing: '-0.01em',
+                      fontWeight: 800,
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase',
+                      color: isActive ? '#E0901C' : 'var(--text-secondary)',
+                      borderBottom: '1px solid #3D1B68',
                       transition: 'color 0.2s ease',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = isActive
-                        ? 'var(--accent-primary)'
-                        : 'var(--text-secondary)')
-                    }
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#E0901C')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = isActive ? '#E0901C' : 'var(--text-secondary)')}
                   >
                     {item.label}
                   </Link>
@@ -210,13 +151,13 @@ const MobileMenu = ({ isOpen, onClose }) => {
           </Link>
         </div>
 
-        {/* Social Links */}
-        <div className="mobile-nav-item" style={{ marginTop: '32px', display: 'flex', gap: '16px' }}>
+        {/* Social Icons */}
+        <div className="mobile-nav-item" style={{ marginTop: '28px', display: 'flex', gap: '16px' }}>
           {[
-            { href: siteConfig.social.github, icon: Globe, label: 'GitHub' },
-            { href: siteConfig.social.instagram, icon: AtSign, label: 'Instagram' },
-            { href: siteConfig.social.linkedin, icon: Link2, label: 'LinkedIn' },
-          ].map(({ href, icon: Icon, label }) => (
+            { href: siteConfig.social.github, Icon: Globe, label: 'GitHub' },
+            { href: siteConfig.social.linkedin, Icon: Link2, label: 'LinkedIn' },
+            { href: siteConfig.social.instagram, Icon: AtSign, label: 'Instagram' },
+          ].map(({ href, Icon, label }) => (
             <a
               key={label}
               href={href}
@@ -232,7 +173,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
                 width: '44px',
                 height: '44px',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E0901C')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
             >
               <Icon size={20} />
