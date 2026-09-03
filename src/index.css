@@ -41,7 +41,7 @@
 }
 
 html {
-  scroll-behavior: auto; /* Handled gracefully by Lenis */
+  scroll-behavior: smooth;
   font-size: 16px;
   background-color: var(--bg-primary);
 }
@@ -355,46 +355,6 @@ a {
   .mobile-chapter-item {
     scroll-snap-align: start;
   }
-}
-
-/* =============================================
-   CUSTOM CONTEXTUAL CURSOR (DESKTOP ONLY)
-   ============================================= */
-.contextual-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 99999;
-  pointer-events: none;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-              height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-              background 0.2s ease,
-              border-radius 0.25s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  font-family: var(--font-primary);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.contextual-cursor.default {
-  width: 8px;
-  height: 8px;
-  background: var(--accent-primary);
-}
-
-.contextual-cursor.expanded {
-  width: 64px;
-  height: 64px;
-  background: rgba(124, 58, 237, 0.9);
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  backdrop-filter: blur(4px);
 }
 
 /* =============================================

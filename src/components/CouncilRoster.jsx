@@ -24,7 +24,6 @@ const CouncilRoster = () => {
           <div
             key={member.id}
             onMouseEnter={() => setActiveMemberId(member.id)}
-            data-cursor="VIEW"
             style={{
               display: 'flex',
               alignItems: 'center',

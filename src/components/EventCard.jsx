@@ -10,7 +10,6 @@ const EventCard = ({ event }) => {
   return (
     <article
       className="card"
-      data-cursor="VIEW"
       style={{
         display: 'flex',
         flexDirection: 'column',

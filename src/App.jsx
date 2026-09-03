@@ -1,11 +1,9 @@
 // src/App.jsx
-// Root application with React Router routing, Lenis smooth scroll, and contextual cursor
+// Root application with React Router routing and fast native scrolling
 import './utils/gsapConfig.js';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ScrollTrigger } from './utils/gsapConfig.js';
-import SmoothScroll from './components/SmoothScroll';
-import ContextualCursor from './components/ContextualCursor';
 import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import AboutPage from './pages/AboutPage';
@@ -21,7 +19,7 @@ const ScrollReset = () => {
     // Refresh ScrollTriggers after route update
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 100);
+    }, 50);
     return () => clearTimeout(timer);
   }, [pathname]);
   return null;
@@ -79,19 +77,16 @@ const NotFoundPage = () => (
 
 const App = () => (
   <BrowserRouter>
-    <SmoothScroll>
-      <ContextualCursor />
-      <ScrollReset />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/team" element={<TeamPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/events/:eventId" element={<EventDetailsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </SmoothScroll>
+    <ScrollReset />
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/events" element={<EventsPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/team" element={<TeamPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/events/:eventId" element={<EventDetailsPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   </BrowserRouter>
 );
 
