@@ -133,39 +133,23 @@ const Navbar = () => {
                   justifyContent: 'center',
                 }}
               >
-                {siteConfig.nav.map((item) =>
-                  item.href.startsWith('/#') ? (
-                    <li key={item.label}>
-                      <button
-                        className="nav-link"
-                        onClick={() => handleNavClick(item.href)}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          cursor: 'pointer',
-                          fontFamily: 'var(--font-primary)',
-                        }}
-                      >
-                        {item.label}
-                      </button>
-                    </li>
-                  ) : (
+                {siteConfig.nav.map((item) => {
+                  const isActive = location.pathname === item.href;
+                  return (
                     <li key={item.label}>
                       <Link
                         to={item.href}
-                        className="nav-link"
+                        className={`nav-link ${isActive ? 'active' : ''}`}
                         style={{
-                          color:
-                            location.pathname === item.href
-                              ? 'var(--text-primary)'
-                              : 'var(--text-secondary)',
+                          color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                          fontWeight: isActive ? 600 : 500,
                         }}
                       >
                         {item.label}
                       </Link>
                     </li>
-                  )
-                )}
+                  );
+                })}
               </ul>
             )}
 

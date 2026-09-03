@@ -27,10 +27,10 @@ const AICLogo = ({ size = 28 }) => (
 
 const quickLinks = [
   { label: 'Home', to: '/' },
+  { label: 'Events', to: '/events' },
+  { label: 'About', to: '/about' },
+  { label: 'Team', to: '/team' },
   { label: 'Register', to: '/register' },
-  { label: 'Events', href: '/#events' },
-  { label: 'About', href: '/#about' },
-  { label: 'Team', href: '/#team' },
 ];
 
 const socialLinks = [

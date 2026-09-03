@@ -162,33 +162,10 @@ const MobileMenu = ({ isOpen, onClose }) => {
         {/* Navigation Links */}
         <nav style={{ flex: 1 }}>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            {siteConfig.nav.map((item) => (
-              <li key={item.label} className="mobile-nav-item">
-                {item.href.startsWith('/#') ? (
-                  <button
-                    onClick={() => handleNavClick(item.href)}
-                    style={{
-                      display: 'block',
-                      width: '100%',
-                      textAlign: 'left',
-                      padding: '14px 0',
-                      fontSize: '1.25rem',
-                      fontWeight: 600,
-                      color: 'var(--text-secondary)',
-                      background: 'transparent',
-                      border: 'none',
-                      borderBottom: '1px solid var(--border)',
-                      cursor: 'pointer',
-                      fontFamily: 'var(--font-primary)',
-                      letterSpacing: '-0.01em',
-                      transition: 'color 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-                  >
-                    {item.label}
-                  </button>
-                ) : (
+            {siteConfig.nav.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <li key={item.label} className="mobile-nav-item">
                   <Link
                     to={item.href}
                     onClick={onClose}
@@ -196,20 +173,24 @@ const MobileMenu = ({ isOpen, onClose }) => {
                       display: 'block',
                       padding: '14px 0',
                       fontSize: '1.25rem',
-                      fontWeight: 600,
-                      color: 'var(--text-secondary)',
+                      fontWeight: isActive ? 700 : 600,
+                      color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
                       borderBottom: '1px solid var(--border)',
                       letterSpacing: '-0.01em',
                       transition: 'color 0.2s ease',
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.color = isActive
+                        ? 'var(--accent-primary)'
+                        : 'var(--text-secondary)')
+                    }
                   >
                     {item.label}
                   </Link>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

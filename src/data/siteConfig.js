@@ -18,9 +18,9 @@ export const siteConfig = {
   },
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Events', href: '/#events' },
-    { label: 'About', href: '/#about' },
-    { label: 'Team', href: '/#team' },
+    { label: 'Events', href: '/events' },
+    { label: 'About', href: '/about' },
+    { label: 'Team', href: '/team' },
   ],
   stats: [
     { value: 200, suffix: '+', label: 'Active Members' },

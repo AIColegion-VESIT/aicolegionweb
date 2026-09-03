@@ -362,6 +362,15 @@ a {
   width: 100%;
 }
 
+.nav-link.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
 /* =============================================
    RIPPLE EFFECT
    ============================================= */
