@@ -8,20 +8,20 @@ import { siteConfig } from '../data/siteConfig';
 // Same logo as Navbar
 const AICLogo = ({ size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-label="AI CoLegion logo icon">
-    <circle cx="20" cy="20" r="8" stroke="#00D4FF" strokeWidth="1.5" fill="none" />
-    <circle cx="20" cy="8" r="2.5" fill="#00D4FF" />
-    <circle cx="32" cy="14" r="2.5" fill="#00D4FF" />
-    <circle cx="32" cy="26" r="2.5" fill="#00D4FF" />
-    <circle cx="20" cy="32" r="2.5" fill="#00D4FF" />
-    <circle cx="8" cy="26" r="2.5" fill="#00D4FF" />
-    <circle cx="8" cy="14" r="2.5" fill="#00D4FF" />
-    <line x1="20" y1="10.5" x2="20" y2="12" stroke="#00D4FF" strokeWidth="1.2" />
-    <line x1="29.8" y1="15.2" x2="28.1" y2="16.2" stroke="#00D4FF" strokeWidth="1.2" />
-    <line x1="29.8" y1="24.8" x2="28.1" y2="23.8" stroke="#00D4FF" strokeWidth="1.2" />
-    <line x1="20" y1="29.5" x2="20" y2="28" stroke="#00D4FF" strokeWidth="1.2" />
-    <line x1="10.2" y1="24.8" x2="11.9" y2="23.8" stroke="#00D4FF" strokeWidth="1.2" />
-    <line x1="10.2" y1="15.2" x2="11.9" y2="16.2" stroke="#00D4FF" strokeWidth="1.2" />
-    <circle cx="20" cy="20" r="2" fill="#00D4FF" />
+    <circle cx="20" cy="20" r="8" stroke="#7C3AED" strokeWidth="1.5" fill="none" />
+    <circle cx="20" cy="8" r="2.5" fill="#7C3AED" />
+    <circle cx="32" cy="14" r="2.5" fill="#7C3AED" />
+    <circle cx="32" cy="26" r="2.5" fill="#7C3AED" />
+    <circle cx="20" cy="32" r="2.5" fill="#7C3AED" />
+    <circle cx="8" cy="26" r="2.5" fill="#7C3AED" />
+    <circle cx="8" cy="14" r="2.5" fill="#7C3AED" />
+    <line x1="20" y1="10.5" x2="20" y2="12" stroke="#7C3AED" strokeWidth="1.2" />
+    <line x1="29.8" y1="15.2" x2="28.1" y2="16.2" stroke="#7C3AED" strokeWidth="1.2" />
+    <line x1="29.8" y1="24.8" x2="28.1" y2="23.8" stroke="#7C3AED" strokeWidth="1.2" />
+    <line x1="20" y1="29.5" x2="20" y2="28" stroke="#7C3AED" strokeWidth="1.2" />
+    <line x1="10.2" y1="24.8" x2="11.9" y2="23.8" stroke="#7C3AED" strokeWidth="1.2" />
+    <line x1="10.2" y1="15.2" x2="11.9" y2="16.2" stroke="#7C3AED" strokeWidth="1.2" />
+    <circle cx="20" cy="20" r="2" fill="#7C3AED" />
   </svg>
 );
 

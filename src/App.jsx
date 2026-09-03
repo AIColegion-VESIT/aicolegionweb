@@ -1,9 +1,11 @@
 // src/App.jsx
-// Root application with React Router routing and dedicated page views
+// Root application with React Router routing, Lenis smooth scroll, and contextual cursor
 import './utils/gsapConfig.js';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ScrollTrigger } from './utils/gsapConfig.js';
+import SmoothScroll from './components/SmoothScroll';
+import ContextualCursor from './components/ContextualCursor';
 import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import AboutPage from './pages/AboutPage';
@@ -77,16 +79,19 @@ const NotFoundPage = () => (
 
 const App = () => (
   <BrowserRouter>
-    <ScrollReset />
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/events" element={<EventsPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/team" element={<TeamPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/events/:eventId" element={<EventDetailsPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <SmoothScroll>
+      <ContextualCursor />
+      <ScrollReset />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/team" element={<TeamPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/events/:eventId" element={<EventDetailsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </SmoothScroll>
   </BrowserRouter>
 );
 

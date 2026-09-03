@@ -22,20 +22,20 @@ const MascotGlyph = () => (
     aria-hidden="true"
   >
     <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-      <circle cx="20" cy="20" r="7" stroke="#00D4FF" strokeWidth="1.5" fill="#0A0A0F" />
-      <circle cx="20" cy="20" r="2.5" fill="#00D4FF" />
-      <circle cx="20" cy="7" r="2.5" fill="#00D4FF" />
-      <circle cx="32" cy="13" r="2.5" fill="#00D4FF" />
-      <circle cx="32" cy="27" r="2.5" fill="#00D4FF" />
-      <circle cx="20" cy="33" r="2.5" fill="#00D4FF" />
-      <circle cx="8" cy="27" r="2.5" fill="#00D4FF" />
-      <circle cx="8" cy="13" r="2.5" fill="#00D4FF" />
-      <line x1="20" y1="9.5" x2="20" y2="13" stroke="#00D4FF" strokeWidth="1.2" />
-      <line x1="29.5" y1="14.5" x2="26" y2="16.5" stroke="#00D4FF" strokeWidth="1.2" />
-      <line x1="29.5" y1="25.5" x2="26" y2="23.5" stroke="#00D4FF" strokeWidth="1.2" />
-      <line x1="20" y1="30.5" x2="20" y2="27" stroke="#00D4FF" strokeWidth="1.2" />
-      <line x1="10.5" y1="25.5" x2="14" y2="23.5" stroke="#00D4FF" strokeWidth="1.2" />
-      <line x1="10.5" y1="14.5" x2="14" y2="16.5" stroke="#00D4FF" strokeWidth="1.2" />
+      <circle cx="20" cy="20" r="7" stroke="#7C3AED" strokeWidth="1.5" fill="#131315" />
+      <circle cx="20" cy="20" r="2.5" fill="#7C3AED" />
+      <circle cx="20" cy="7" r="2.5" fill="#7C3AED" />
+      <circle cx="32" cy="13" r="2.5" fill="#7C3AED" />
+      <circle cx="32" cy="27" r="2.5" fill="#7C3AED" />
+      <circle cx="20" cy="33" r="2.5" fill="#7C3AED" />
+      <circle cx="8" cy="27" r="2.5" fill="#7C3AED" />
+      <circle cx="8" cy="13" r="2.5" fill="#7C3AED" />
+      <line x1="20" y1="9.5" x2="20" y2="13" stroke="#7C3AED" strokeWidth="1.2" />
+      <line x1="29.5" y1="14.5" x2="26" y2="16.5" stroke="#7C3AED" strokeWidth="1.2" />
+      <line x1="29.5" y1="25.5" x2="26" y2="23.5" stroke="#7C3AED" strokeWidth="1.2" />
+      <line x1="20" y1="30.5" x2="20" y2="27" stroke="#7C3AED" strokeWidth="1.2" />
+      <line x1="10.5" y1="25.5" x2="14" y2="23.5" stroke="#7C3AED" strokeWidth="1.2" />
+      <line x1="10.5" y1="14.5" x2="14" y2="16.5" stroke="#7C3AED" strokeWidth="1.2" />
     </svg>
   </div>
 );

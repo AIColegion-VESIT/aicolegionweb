@@ -1,16 +1,17 @@
 // src/components/EventsSection.jsx
-// Events section with featured split-text reveal card + rotating event selector + full events grid
+// Events section with chapter-based scroll-snap narrative (horizontal on desktop, proximity on mobile)
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SplitTextReveal from './SplitTextReveal';
 import EventCard from './EventCard';
 import { events } from '../data/events';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const EventsSection = () => {
   const [selectedEventIndex, setSelectedEventIndex] = useState(0);
+  const trackRef = useRef(null);
 
   const headingRef = useScrollAnimation({ y: 24, duration: 0.7 });
   const featuredRef = useScrollAnimation({ y: 30, duration: 0.8, delay: 0.1 });
@@ -18,12 +19,29 @@ const EventsSection = () => {
 
   const activeFeaturedEvent = events[selectedEventIndex] || events[0];
 
+  const scrollTrack = (direction) => {
+    if (trackRef.current) {
+      const scrollAmount = direction === 'left' ? -420 : 420;
+      trackRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
   return (
     <section id="events" className="section-pad" style={{ background: 'var(--bg-secondary)' }} aria-label="Events">
       <div className="container-site">
-        {/* Section Heading */}
+        {/* Section Heading with Live Badge */}
         <div ref={headingRef} style={{ marginBottom: '40px' }}>
-          <span className="eyebrow">Flagship &amp; Upcoming</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
+            <span className="eyebrow" style={{ marginBottom: 0 }}>Flagship &amp; Upcoming</span>
+            <div className="status-live-pulse">
+              <span className="pulse-dot-wrapper">
+                <span className="pulse-dot-ring" />
+                <span className="pulse-dot-core" />
+              </span>
+              <span style={{ fontSize: '0.6875rem', color: 'var(--text-secondary)' }}>Registration Live</span>
+            </div>
+          </div>
+
           <h2 className="section-heading">Our Events</h2>
           <p className="section-subheading">
             Experience our signature hands-on events — from high-stakes hackathons to in-depth technical masterclasses.
@@ -58,7 +76,7 @@ const EventsSection = () => {
                   borderRadius: '24px',
                   fontSize: '0.8125rem',
                   fontWeight: isSelected ? 600 : 500,
-                  color: isSelected ? 'var(--bg-primary)' : 'var(--text-secondary)',
+                  color: isSelected ? '#FFFFFF' : 'var(--text-secondary)',
                   background: isSelected ? 'var(--accent-primary)' : 'var(--bg-tertiary)',
                   border: isSelected ? '1px solid var(--accent-primary)' : '1px solid var(--border)',
                   cursor: 'pointer',
@@ -90,8 +108,8 @@ const EventsSection = () => {
           <SplitTextReveal key={activeFeaturedEvent.id} event={activeFeaturedEvent} />
         </div>
 
-        {/* Section Subheading for All Events */}
-        <div style={{ marginBottom: '32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+        {/* Section Subheading + Chapter Track Controls */}
+        <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <h3
               style={{
@@ -101,31 +119,90 @@ const EventsSection = () => {
                 color: 'var(--text-primary)',
               }}
             >
-              All Events &amp; Workshops
+              Event Chapters
             </h3>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-              Browse the complete lineup of sessions conducted by AI CoLegion.
+              Scroll horizontally through each distinct chapter of the AI CoLegion curriculum.
             </p>
           </div>
 
-          <Link to="/register" className="btn btn-secondary" style={{ fontSize: '0.875rem', padding: '8px 18px' }}>
-            Register for any event
-            <ArrowRight size={14} />
-          </Link>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <button
+              onClick={() => scrollTrack('left')}
+              aria-label="Previous event"
+              style={{
+                background: 'var(--bg-tertiary)',
+                border: '1px solid var(--border)',
+                borderRadius: '8px',
+                width: '38px',
+                height: '38px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+                transition: 'border-color 0.2s, color 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--accent-primary)';
+                e.currentTarget.style.borderColor = 'var(--accent-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--text-secondary)';
+                e.currentTarget.style.borderColor = 'var(--border)';
+              }}
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              onClick={() => scrollTrack('right')}
+              aria-label="Next event"
+              style={{
+                background: 'var(--bg-tertiary)',
+                border: '1px solid var(--border)',
+                borderRadius: '8px',
+                width: '38px',
+                height: '38px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+                transition: 'border-color 0.2s, color 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--accent-primary)';
+                e.currentTarget.style.borderColor = 'var(--accent-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--text-secondary)';
+                e.currentTarget.style.borderColor = 'var(--border)';
+              }}
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
-        {/* Events Grid */}
+        {/* Chapter-based Horizontal Snap Track (Desktop: mandatory snap, Mobile: discrete stream) */}
         <div
-          ref={gridRef}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '24px',
-          }}
+          ref={trackRef}
+          className="horizontal-snap-track mobile-chapter-stream"
+          style={{ marginBottom: '40px' }}
         >
           {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <div key={event.id} className="snap-card-chapter mobile-chapter-item">
+              <EventCard event={event} />
+            </div>
           ))}
+        </div>
+
+        {/* Bottom Bar */}
+        <div style={{ textAlign: 'center', paddingTop: '16px' }}>
+          <Link to="/register" className="btn btn-primary" style={{ fontSize: '0.9375rem', padding: '14px 32px' }}>
+            Register for any Event
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
