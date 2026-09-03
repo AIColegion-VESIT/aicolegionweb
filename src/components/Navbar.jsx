@@ -9,28 +9,7 @@ import MobileMenu from './MobileMenu';
 import { siteConfig } from '../data/siteConfig';
 import { useIsMobile } from '../hooks/useMediaQuery';
 
-// SVG Logo — circuit-node brain mark
-const AICLogo = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-label="AI CoLegion logo icon">
-    {/* Brain outline with circuit nodes */}
-    <circle cx="20" cy="20" r="8" stroke="#7C3AED" strokeWidth="1.5" fill="none" />
-    <circle cx="20" cy="8" r="2.5" fill="#7C3AED" />
-    <circle cx="32" cy="14" r="2.5" fill="#7C3AED" />
-    <circle cx="32" cy="26" r="2.5" fill="#7C3AED" />
-    <circle cx="20" cy="32" r="2.5" fill="#7C3AED" />
-    <circle cx="8" cy="26" r="2.5" fill="#7C3AED" />
-    <circle cx="8" cy="14" r="2.5" fill="#7C3AED" />
-    {/* Circuit lines */}
-    <line x1="20" y1="10.5" x2="20" y2="12" stroke="#7C3AED" strokeWidth="1.2" />
-    <line x1="29.8" y1="15.2" x2="28.1" y2="16.2" stroke="#7C3AED" strokeWidth="1.2" />
-    <line x1="29.8" y1="24.8" x2="28.1" y2="23.8" stroke="#7C3AED" strokeWidth="1.2" />
-    <line x1="20" y1="29.5" x2="20" y2="28" stroke="#7C3AED" strokeWidth="1.2" />
-    <line x1="10.2" y1="24.8" x2="11.9" y2="23.8" stroke="#7C3AED" strokeWidth="1.2" />
-    <line x1="10.2" y1="15.2" x2="11.9" y2="16.2" stroke="#7C3AED" strokeWidth="1.2" />
-    {/* Center dot */}
-    <circle cx="20" cy="20" r="2" fill="#7C3AED" />
-  </svg>
-);
+import Logo from './Logo';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -105,10 +84,10 @@ const Navbar = () => {
             {/* Logo */}
             <Link
               to="/"
-              style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}
+              style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}
               aria-label="AI CoLegion — Home"
             >
-              <AICLogo size={32} />
+              <Logo size={34} />
               <span
                 style={{
                   fontWeight: 700,

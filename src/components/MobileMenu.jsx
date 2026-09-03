@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { gsap } from '../utils/gsapConfig';
 import { X, Globe, AtSign, Link2 } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import Logo from './Logo';
 
 const MobileMenu = ({ isOpen, onClose }) => {
   const containerRef = useRef(null);
@@ -118,17 +119,20 @@ const MobileMenu = ({ isOpen, onClose }) => {
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
-          <span
-            style={{
-              fontFamily: 'var(--font-primary)',
-              fontWeight: 700,
-              fontSize: '1.125rem',
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            AI CoLegion
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Logo size={28} />
+            <span
+              style={{
+                fontFamily: 'var(--font-primary)',
+                fontWeight: 700,
+                fontSize: '1.125rem',
+                color: 'var(--text-primary)',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              AI CoLegion
+            </span>
+          </div>
           <button
             onClick={onClose}
             aria-label="Close menu"
