@@ -1,85 +1,80 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '../utils/gsapConfig';
-import mandalaImage from '../assets/ai-colegion-mandala.png';
+import mandalaSvg from '../assets/ai-collegion-vector.svg?raw';
 
-const RING_MARKS = Array.from({ length: 12 }, (_, index) => index * 30);
-const OUTER_MOTIFS = Array.from({ length: 8 }, (_, index) => index * 45);
+const SVG_CENTER = { x: 688, y: 384 };
+const TITLE_SAFE_ZONE = { x: 390, y: 300, width: 600, height: 220 };
 
-function OuterMotif({ angle, index }) {
-  const type = index % 4;
-  return (
-    <g transform={`rotate(${angle} 800 450) translate(800 84)`}>
-      {type === 0 && <><path d="M0 36C-36 18-30-17 0 1C30-17 36 18 0 36ZM0 1V-28M-25 19L0 1L25 19" /><circle cx="0" cy="-32" r="5" /></>}
-      {type === 1 && <><path d="M-27 25C-39-7-17-35 11-21C35-9 27 22 1 31C-10 35-21 31-27 25ZM-8 5C7-9 18-11 30-6M-9 7L-25-9" /><circle cx="-3" cy="-6" r="4" /></>}
-      {type === 2 && <><path d="M-32 14H23L34 0M-23 14V35M12 14V35M-32 14L-43 2M23 14L39 25M-8 14V-5" /><circle cx="-36" cy="0" r="4" /></>}
-      {type === 3 && <><path d="M-36 30V-18H0V-42H34M-18 30V4H16V-17" /><circle cx="34" cy="-42" r="5" /><circle cx="-36" cy="30" r="5" /></>}
-    </g>
-  );
-}
+const intersectsTitle = (box) => (
+  box.x < TITLE_SAFE_ZONE.x + TITLE_SAFE_ZONE.width
+  && box.x + box.width > TITLE_SAFE_ZONE.x
+  && box.y < TITLE_SAFE_ZONE.y + TITLE_SAFE_ZONE.height
+  && box.y + box.height > TITLE_SAFE_ZONE.y
+);
 
-/**
- * Static mandala artwork with independent, non-overlapping SVG gear rings.
- * The protected centre mask keeps the base image's title crisp and unmoving.
- */
+/** Uses the supplied SVG directly; only its native outer and middle paths move. */
 export default function MandalaGears() {
   const rootRef = useRef(null);
-  const outerRef = useRef(null);
-  const middleRef = useRef(null);
-  const innerRef = useRef(null);
+  const vectorRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const host = vectorRef.current;
+    const svg = host?.querySelector('svg');
+    if (!root || !svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const mobile = window.matchMedia('(max-width: 767px)').matches;
+    const namespace = 'http://www.w3.org/2000/svg';
+    const outerRing = document.createElementNS(namespace, 'g');
+    const middleRing = document.createElementNS(namespace, 'g');
+    outerRing.setAttribute('data-motion-ring', 'outer');
+    middleRing.setAttribute('data-motion-ring', 'middle');
+    svg.append(outerRing, middleRing);
+
+    // The source artwork is flattened. Promote only small paths in annular
+    // bands, never the central title plate, into independently rotating groups.
+    Array.from(svg.querySelectorAll('path')).forEach((path) => {
+      const box = path.getBBox();
+      if (intersectsTitle(box) || box.width > 180 || box.height > 180) return;
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      const distance = Math.hypot(x - SVG_CENTER.x, y - SVG_CENTER.y);
+      const parent = path.parentElement;
+      const fill = path.getAttribute('fill') || parent?.getAttribute('fill');
+      const fillRule = path.getAttribute('fill-rule') || parent?.getAttribute('fill-rule');
+      const target = distance > 270 && distance < 375 ? outerRing : distance > 165 && distance < 270 ? middleRing : null;
+      if (!target) return;
+      if (fill) path.setAttribute('fill', fill);
+      if (fillRule) path.setAttribute('fill-rule', fillRule);
+      target.append(path);
+    });
+
     const animations = [];
-    const context = gsap.context(() => {
-      if (!mobile) {
-        animations.push(gsap.to(outerRef.current, {
-          rotation: -360,
-          transformOrigin: '50% 50%',
-          duration: 180,
-          repeat: -1,
-          ease: 'none',
-        }));
-        animations.push(gsap.to(innerRef.current, {
-          rotation: -360,
-          transformOrigin: '50% 50%',
-          duration: 60,
-          repeat: -1,
-          ease: 'none',
-        }));
-      }
-
-      animations.push(gsap.to(middleRef.current, {
-        rotation: 360,
-        transformOrigin: '50% 50%',
-        duration: mobile ? 180 : 90,
-        repeat: -1,
-        ease: 'none',
+    if (!mobile) {
+      animations.push(gsap.to(outerRing, {
+        rotation: -360, svgOrigin: `${SVG_CENTER.x} ${SVG_CENTER.y}`,
+        duration: 180, repeat: -1, ease: 'none',
       }));
-      animations.push(gsap.to('.mandala-gear-node', {
-        opacity: 1,
-        duration: 1.5,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-        stagger: { each: 0.17, from: 'random' },
-      }));
-    }, root);
+    }
+    animations.push(gsap.to(middleRing, {
+      rotation: 360, svgOrigin: `${SVG_CENTER.x} ${SVG_CENTER.y}`,
+      duration: mobile ? 180 : 90, repeat: -1, ease: 'none',
+    }));
 
+    let resetCalls = [];
     const boostRotation = () => {
-      animations.forEach((animation) => {
+      resetCalls.forEach((call) => call.kill());
+      resetCalls = animations.map((animation) => {
         gsap.to(animation, { timeScale: 1.5, duration: 0.25, overwrite: true });
-        gsap.delayedCall(2, () => gsap.to(animation, { timeScale: 1, duration: 0.8, overwrite: true }));
+        return gsap.delayedCall(2, () => gsap.to(animation, { timeScale: 1, duration: 0.8, overwrite: true }));
       });
     };
     root.addEventListener('pointerenter', boostRotation);
 
     return () => {
       root.removeEventListener('pointerenter', boostRotation);
+      resetCalls.forEach((call) => call.kill());
       animations.forEach((animation) => animation.kill());
-      context.revert();
     };
   }, []);
 
@@ -90,38 +85,12 @@ export default function MandalaGears() {
         <span>VESIT AI Council</span>
       </header>
       <div className="mandala-gears-stage">
-        <img className="mandala-gears-base" src={mandalaImage} alt="AI CoLegion circuit folk mandala" />
-        <svg className="mandala-gears-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <defs>
-            {/* A solid exclusion zone: no rotating line can pass over the title. */}
-            <mask id="mandala-title-clearance">
-              <rect width="1600" height="900" fill="white" />
-              <rect x="430" y="325" width="740" height="250" rx="92" fill="black" />
-            </mask>
-          </defs>
-          <g mask="url(#mandala-title-clearance)">
-            <g ref={outerRef} className="mandala-gear-ring mandala-gear-outer">
-              <circle cx="800" cy="450" r="365" />
-              <circle cx="800" cy="450" r="320" strokeDasharray="3 14" />
-              {OUTER_MOTIFS.map((angle, index) => <OuterMotif key={angle} angle={angle} index={index} />)}
-            </g>
-
-            <g ref={middleRef} className="mandala-gear-ring mandala-gear-middle">
-              <circle cx="800" cy="450" r="282" className="purple" />
-              <circle cx="800" cy="450" r="246" className="blue" strokeDasharray="10 7" />
-              {RING_MARKS.map((angle) => (
-                <g key={angle} transform={`rotate(${angle} 800 450) translate(800 168)`}>
-                  <path className={angle % 60 === 0 ? 'purple' : 'blue'} d="M0 0V-51H33L55-29V-7M0-26H-31L-52-47" />
-                  <rect className={angle % 60 === 0 ? 'blue' : 'purple'} x="-15" y="-77" width="30" height="20" rx="3" />
-                  <circle className="mandala-gear-node" cx="55" cy="-7" r="5" />
-                </g>
-              ))}
-            </g>
-
-            <g ref={innerRef} className="mandala-gear-ring mandala-gear-inner">
-              <circle cx="800" cy="450" r="205" strokeDasharray="2 11" />
-            </g>
-          </g>
+        <div ref={vectorRef} className="mandala-vector" dangerouslySetInnerHTML={{ __html: mandalaSvg }} />
+        {/* Deliberately redrawn as a separate static SVG field, above all moving paths. */}
+        <svg className="mandala-title-plate" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI CoLegion — Intelligence and Community">
+          <rect x="370" y="330" width="636" height="142" rx="18" fill="#12062d" stroke="#a77450" strokeWidth="2" />
+          <text x="688" y="418" textAnchor="middle" className="mandala-title-name">AI CoLegion</text>
+          <text x="688" y="451" textAnchor="middle" className="mandala-title-subtitle">INTELLIGENCE &amp; COMMUNITY</text>
         </svg>
         <i className="mandala-corner mandala-corner-tl" aria-hidden="true">+</i>
         <i className="mandala-corner mandala-corner-tr" aria-hidden="true">+</i>
