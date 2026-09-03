@@ -62,6 +62,17 @@ const TracingCircuitMark = ({ pathRef }) => (
       strokeLinejoin="round"
     />
 
+    {/* Official AI CoLegion Logo Mark Watermark */}
+    <image
+      href="/logo.png"
+      x="125"
+      y="125"
+      width="250"
+      height="250"
+      opacity="0.35"
+      style={{ filter: 'brightness(1.2)' }}
+    />
+
     {/* Circuit Nodes (Dots) */}
     <circle cx="250" cy="70" r="6" fill="#7C3AED" />
     <circle cx="250" cy="430" r="6" fill="#7C3AED" />
