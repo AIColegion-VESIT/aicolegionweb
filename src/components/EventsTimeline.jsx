@@ -50,19 +50,21 @@ export const EVENTS_DATA = [
     status: 'past',
     month: 'August',
     year: '2025',
-    dateBadge: 'August 2025',
-    category: 'Agentic RAG Workshop',
+    dateBadge: '20th & 21st August 2025',
+    category: 'The RAG Workshop',
     description: "AI CoLegion's MIND MESH workshop introduced participants to Agentic RAG. Attendees learned about RAG concepts, embedding models, vector databases, and AI agents, gaining hands-on experience building projects with PDF loaders, retrievers, live chat systems, and collaborative AI agents for complex tasks.",
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=800&auto=format&fit=crop&q=80',
-        alt: 'Mind Mesh Poster'
+        url: '/events/mind-mesh-poster.png',
+        fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=800&auto=format&fit=crop&q=80',
+        alt: 'Mind Mesh: The RAG Workshop Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80',
-        alt: 'Mind Mesh Photo'
+        url: '/events/mind-mesh-photo.png',
+        fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80',
+        alt: 'Mind Mesh Live Session Presentation'
       }
     ],
     registrationLink: null
@@ -447,6 +449,11 @@ export const EventCard = ({
                 src={img.url}
                 alt={img.alt}
                 loading="lazy"
+                onError={(e) => {
+                  if (img.fallback && e.currentTarget.src !== img.fallback) {
+                    e.currentTarget.src = img.fallback;
+                  }
+                }}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -462,7 +469,7 @@ export const EventCard = ({
                   left: '8px',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  background: '#08080F',
+                  background: 'rgba(8, 8, 15, 0.9)',
                   fontSize: '10px',
                   fontWeight: 600,
                   letterSpacing: '0.08em',
