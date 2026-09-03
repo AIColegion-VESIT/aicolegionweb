@@ -4,7 +4,7 @@
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
-import EventsSection from '../components/EventsSection';
+import EventsTimeline from '../components/EventsTimeline';
 import WhyJoinSection from '../components/WhyJoinSection';
 import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
@@ -17,7 +17,7 @@ const HomePage = () => {
       <main>
         <HeroSection />
         <AboutSection />
-        <EventsSection />
+        <EventsTimeline />
         <WhyJoinSection />
         <TeamSection />
       </main>
