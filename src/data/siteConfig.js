@@ -1,0 +1,68 @@
+// src/data/siteConfig.js
+// Central configuration for AI CoLegion website
+
+export const siteConfig = {
+  name: 'AI CoLegion',
+  tagline: 'The Future is Here',
+  subTagline: 'The AI Council of VESIT — building, learning, and experimenting with artificial intelligence together.',
+  description: 'AI CoLegion is the official AI council of Vivekanand Education Society\'s Institute of Technology (VESIT), Mumbai. We build, learn, and experiment with artificial intelligence together.',
+  affiliation: 'VESIT — Vivekanand Education Society\'s Institute of Technology',
+  contact: {
+    address: 'Hashu Advani Memorial Complex, Collector\'s Colony, Chembur, Mumbai, Maharashtra 400074',
+    email: 'aicolegion@vesit.ves.ac.in',
+  },
+  social: {
+    github: 'https://github.com/AIColegion-VESIT',
+    instagram: 'https://www.instagram.com/aicolegion',
+    linkedin: 'https://www.linkedin.com/company/aicolegion-vesit',
+  },
+  nav: [
+    { label: 'Home', href: '/' },
+    { label: 'Events', href: '/#events' },
+    { label: 'About', href: '/#about' },
+    { label: 'Team', href: '/#team' },
+  ],
+  stats: [
+    { value: 200, suffix: '+', label: 'Active Members' },
+    { value: 25, suffix: '+', label: 'Events Conducted' },
+    { value: 12, suffix: '+', label: 'Workshops' },
+    { value: 3, suffix: '', label: 'Years Active' },
+  ],
+  aboutText: [
+    'AI CoLegion is the official artificial intelligence council of VESIT, one of Mumbai\'s premier engineering institutions. Founded to bridge the gap between academic theory and real-world AI application, we are a community of passionate engineers, researchers, and thinkers.',
+    'From hands-on hackathons and deep-dive workshops to industry speaker sessions and research initiatives, AI CoLegion creates an environment where curiosity is rewarded and innovation is celebrated. We believe the best way to learn AI is to build with it.',
+    'Whether you\'re just starting your AI journey or you\'re already training neural networks — there\'s a place for you here. Join us to collaborate on cutting-edge projects, connect with like-minded peers, and shape the future of technology.',
+  ],
+  whyJoin: [
+    {
+      icon: 'Zap',
+      title: 'Hands-On Learning',
+      description: 'Skip the theory overload. Our workshops and projects are built around building real things — models, apps, pipelines.',
+    },
+    {
+      icon: 'Users',
+      title: 'Strong Community',
+      description: 'Join 200+ members across all branches and years. Find collaborators, mentors, and friends who share your curiosity.',
+    },
+    {
+      icon: 'Trophy',
+      title: 'Competitions & Prizes',
+      description: 'Participate in our flagship hackathons with exciting prize pools and opportunities to get noticed by industry professionals.',
+    },
+    {
+      icon: 'BookOpen',
+      title: 'Expert-Led Sessions',
+      description: 'Learn from industry veterans, researchers, and alumni working at top AI companies and research labs.',
+    },
+    {
+      icon: 'Code2',
+      title: 'Open Source Projects',
+      description: 'Contribute to real AI projects, build your GitHub portfolio, and gain practical experience that matters to recruiters.',
+    },
+    {
+      icon: 'Network',
+      title: 'Industry Network',
+      description: 'Get connected with professionals at FAANG, startups, and research institutions through our alumni and partner network.',
+    },
+  ],
+};
