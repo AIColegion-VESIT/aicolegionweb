@@ -1,13 +1,11 @@
 // src/components/HeroWordCycler.jsx
-// Word rotation with circuit-node mascot glyph walk-in / walk-off sequence using GSAP
+// Circuit Folk word rotation — no longer used in HeroSection but kept for reference
 
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from '../utils/gsapConfig';
 
 const WORDS = ['Curious', 'Hands-on', 'Community-Driven', 'Future-Ready'];
-const WORD_DURATION = 0.9; // 0.9s per word as specified
 
-// Circuit-node mascot glyph derived from the AI CoLegion brain+circuit mark
 const MascotGlyph = () => (
   <div
     className="mascot-glyph"
@@ -32,7 +30,7 @@ const MascotGlyph = () => (
         width: '100%',
         height: '100%',
         objectFit: 'contain',
-        filter: 'drop-shadow(0 0 8px rgba(124, 58, 237, 0.45))',
+        filter: 'drop-shadow(0 0 8px rgba(224, 144, 28, 0.55))',
       }}
     />
   </div>
@@ -45,60 +43,20 @@ const HeroWordCycler = ({ onComplete }) => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          if (onComplete) onComplete();
-        },
-      });
+      const tl = gsap.timeline({ onComplete: () => { if (onComplete) onComplete(); } });
 
-      // Reveal eyebrow first
-      tl.fromTo(
-        '.eyebrow-caption',
+      tl.fromTo('.eyebrow-caption',
         { opacity: 0, y: -12 },
         { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
       );
 
-      // Sequence for each word
-      WORDS.forEach((word, index) => {
-        // Set word text right before this step begins
-        tl.call(() => {
-          setCurrentWord(word);
-        });
-
-        // 1. Mascot walks in from left + word slides in
-        tl.fromTo(
-          '.mascot-glyph',
-          { x: -50, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.32, ease: 'power2.out' },
-          '+=0.05'
-        );
-        tl.fromTo(
-          '.cycler-word',
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out' },
-          '<' // synchronize with mascot walk-in
-        );
-
-        // 2. Hold for reading (~0.35s)
+      WORDS.forEach((word) => {
+        tl.call(() => { setCurrentWord(word); });
+        tl.fromTo('.mascot-glyph', { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: 'power2.out' }, '+=0.05');
+        tl.fromTo('.cycler-word', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out' }, '<');
         tl.to({}, { duration: 0.32 });
-
-        // 3. Mascot walks off to right + word slides up & fades
-        tl.to('.mascot-glyph', {
-          x: 50,
-          opacity: 0,
-          duration: 0.24,
-          ease: 'power2.in',
-        });
-        tl.to(
-          '.cycler-word',
-          {
-            y: -15,
-            opacity: 0,
-            duration: 0.22,
-            ease: 'power2.in',
-          },
-          '<'
-        );
+        tl.to('.mascot-glyph', { x: 50, opacity: 0, duration: 0.24, ease: 'power2.in' });
+        tl.to('.cycler-word', { y: -15, opacity: 0, duration: 0.22, ease: 'power2.in' }, '<');
       });
     }, containerRef);
 
@@ -107,39 +65,26 @@ const HeroWordCycler = ({ onComplete }) => {
 
   return (
     <div ref={containerRef} className="hero-word-cycler">
-      {/* Eyebrow caption (fades in first) */}
       <div style={{ marginBottom: '20px' }}>
         <span
           className="eyebrow eyebrow-caption"
-          style={{
-            fontSize: 'clamp(0.875rem, 1.4vw, 1.0625rem)',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'var(--accent-primary)',
-            fontWeight: 600,
-          }}
+          style={{ fontSize: 'clamp(0.875rem, 1.4vw, 1.0625rem)' }}
         >
           AI CoLegion is
         </span>
       </div>
 
-      {/* Word and Mascot Stage */}
-      <div
-        style={{
-          minHeight: '130px',
-          display: 'flex',
-          alignItems: 'center',
-        }}
-      >
+      <div style={{ minHeight: '130px', display: 'flex', alignItems: 'center' }}>
         <MascotGlyph />
         <span
           ref={wordTextRef}
           className="cycler-word"
           style={{
-            fontFamily: 'var(--font-primary)',
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.75rem, 7vw, 5.25rem)',
-            fontWeight: 700,
-            letterSpacing: '-0.03em',
+            fontWeight: 400,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
             color: 'var(--text-primary)',
             lineHeight: 1.1,
             whiteSpace: 'nowrap',

@@ -1,5 +1,5 @@
 // src/pages/EventsPage.jsx
-// Dedicated Events Page at /events
+// Dedicated Events Page at /events — Circuit Folk palette
 
 import Navbar from '../components/Navbar';
 import EventsSection from '../components/EventsSection';
@@ -13,13 +13,13 @@ const EventsPage = () => {
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: '68px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
-        {/* Page Hero / Header */}
+      <main style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+        {/* Page Header */}
         <section
           style={{
-            background: 'var(--bg-secondary)',
-            borderBottom: '1px solid var(--border)',
-            padding: '56px 0 48px',
+            background: '#180B2B',
+            borderBottom: '2px solid #3D1B68',
+            padding: '64px 0 56px',
           }}
           aria-label="Events page header"
         >
@@ -28,9 +28,11 @@ const EventsPage = () => {
               <span className="eyebrow">Flagship &amp; Community Sessions</span>
               <h1
                 style={{
-                  fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+                  fontFamily: 'var(--font-heading)',
                   fontWeight: 800,
-                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                  letterSpacing: '0.03em',
+                  textTransform: 'uppercase',
                   color: 'var(--text-primary)',
                   marginBottom: '12px',
                 }}
@@ -39,10 +41,12 @@ const EventsPage = () => {
               </h1>
               <p
                 style={{
-                  fontSize: 'clamp(1rem, 1.6vw, 1.1875rem)',
+                  fontFamily: 'var(--font-primary)',
+                  fontSize: 'clamp(0.9375rem, 1.6vw, 1.125rem)',
                   color: 'var(--text-secondary)',
                   maxWidth: '600px',
                   lineHeight: 1.65,
+                  textTransform: 'none',
                 }}
               >
                 Dive into hands-on hackathons, intensive bootcamps, and technical masterclasses designed to build real-world AI expertise.
@@ -51,7 +55,6 @@ const EventsPage = () => {
           </div>
         </section>
 
-        {/* Events Content */}
         <EventsSection />
       </main>
       <Footer />
