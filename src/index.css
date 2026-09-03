@@ -173,6 +173,84 @@ a {
   position: relative;
 }
 
+/* Static artwork with SVG clockwork overlays. */
+.mandala-gears {
+  background: #0A0514;
+  border: 1px solid #2A1F45;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.mandala-gears-bar {
+  align-items: center;
+  border-bottom: 1px solid #2A1F45;
+  color: #6B6680;
+  display: flex;
+  font-family: Inter, var(--font-primary);
+  font-size: 11px;
+  font-weight: 500;
+  justify-content: space-between;
+  letter-spacing: 0.12em;
+  padding: 10px 16px;
+  text-transform: uppercase;
+}
+
+.mandala-gears-stage {
+  aspect-ratio: 16 / 9;
+  background: #0A0514;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.mandala-gears-base,
+.mandala-gears-svg {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.mandala-gears-base { display: block; object-fit: cover; user-select: none; z-index: 0; }
+.mandala-gears-svg { pointer-events: none; z-index: 1; }
+.mandala-gear-ring { fill: none; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; will-change: transform; }
+.mandala-gear-outer { opacity: 0.6; stroke: #3B82F6; stroke-width: 2.4; }
+.mandala-gear-middle { stroke-width: 1.7; }
+.mandala-gear-middle .purple { stroke: #7C3AED; opacity: 0.5; }
+.mandala-gear-middle .blue { stroke: #3B82F6; opacity: 0.3; }
+.mandala-gear-inner { opacity: 0.2; stroke: #3B82F6; stroke-width: 1.5; }
+.mandala-gear-node { fill: #3B82F6; opacity: 0.3; stroke: none; }
+
+.mandala-corner {
+  align-items: center;
+  border: 1px solid #3B82F6;
+  border-radius: 50%;
+  color: #3B82F6;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0.7;
+  position: absolute;
+  width: 16px;
+  z-index: 2;
+}
+.mandala-corner-tl { left: 12px; top: 12px; }.mandala-corner-tr { right: 12px; top: 12px; }
+.mandala-corner-bl { bottom: 12px; left: 12px; }.mandala-corner-br { bottom: 12px; right: 12px; }
+
+@media (max-width: 767px) {
+  .mandala-gears-bar { font-size: 9px; padding: 8px 10px; }
+  .mandala-gear-outer, .mandala-gear-inner { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandala-gears-svg { display: none; }
+}
+
 /* =============================================
    BUTTONS
    ============================================= */
