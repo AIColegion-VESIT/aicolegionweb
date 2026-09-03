@@ -264,7 +264,7 @@ const HeroSection = () => {
                   alignItems: 'center',
                 }}
               >
-                <div className="hero-cta" data-cursor="REGISTER">
+                <div className="hero-cta">
                   <MagneticButton
                     as={Link}
                     to="/register"
@@ -276,7 +276,7 @@ const HeroSection = () => {
                   </MagneticButton>
                 </div>
 
-                <div className="hero-cta" data-cursor="EXPLORE">
+                <div className="hero-cta">
                   <MagneticButton
                     as={Link}
                     to="/events"
