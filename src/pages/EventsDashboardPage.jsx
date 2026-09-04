@@ -110,7 +110,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'March 2025',
     monthLabel: 'MARCH · 2025',
-    title: 'Hack-AI-Thon 3',
+    title: 'Hack-AI-Thon 3.0',
     subtitle: 'AI / ML HACKATHON 3.0',
     category: 'Hackathon 3.0',
     description: 'An AI/ML hackathon with two advanced tracks: The AI Entity Awakens — real-time voice, text, and avatar interaction — and The AI Sentinel of Knowledge — ERP-integrated intelligent knowledge bots. Teams competed across abstract, prototype, and jury presentation rounds.',

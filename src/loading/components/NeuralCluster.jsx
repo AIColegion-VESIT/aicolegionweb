@@ -1,32 +1,29 @@
 // src/loading/components/NeuralCluster.jsx
-// Renders the responsive cluster artwork with CSS effects layered on top.
-// On desktop the cluster sits right-of-center; on mobile it floats above the type.
+// Renders the full-screen cluster artwork.
+// All animation (opacity, scale, blur) is driven externally by the GSAP
+// timeline in LoadingScreen.jsx — this component is purely structural.
 
 import './NeuralCluster.css';
 import clusterImg from '../../assets/loadingassets/bgcluster.png';
 
-const NeuralCluster = ({ stage }) => {
-  return (
-    <div className="nc-root" aria-hidden="true">
-      {/* Ambient dark radial vignette behind the image */}
-      <div className="nc-vignette" />
+const NeuralCluster = () => (
+  <div className="nc-root" aria-hidden="true">
+    {/* Ambient glow halo — driven by GSAP + CSS animation at peak */}
+    <div className="nc-halo" />
 
-      {/* Glow halo that pulses at peakState */}
-      <div className={`nc-halo ${stage >= 5 ? 'nc-halo--pulse' : ''}`} />
+    {/* The cluster image — opacity/scale/blur driven by GSAP */}
+    <img
+      className="nc-image"
+      src={clusterImg}
+      alt=""
+      draggable={false}
+      fetchPriority="high"
+      decoding="async"
+    />
 
-      {/* The cluster image itself */}
-      <img
-        className="nc-image"
-        src={clusterImg}
-        alt=""
-        draggable={false}
-        fetchPriority="high"
-      />
-
-      {/* Scanline overlay — very subtle, adds depth */}
-      <div className="nc-scanlines" />
-    </div>
-  );
-};
+    {/* Subtle scanline texture for depth */}
+    <div className="nc-scanlines" />
+  </div>
+);
 
 export default NeuralCluster;

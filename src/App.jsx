@@ -80,6 +80,16 @@ const NotFoundPage = () => (
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
+  // Lock scroll while loading screen is visible so the hero beneath doesn't scroll
+  useEffect(() => {
+    if (isLoading) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isLoading]);
+
   return (
     <>
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}

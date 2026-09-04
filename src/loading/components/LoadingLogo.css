@@ -1,130 +1,140 @@
 /* src/loading/components/LoadingLogo.css */
 
-/* ─── Root — centered column ─────────────────────────────────────────────── */
+/* ─── Root container ─────────────────────────────────────────────────────── */
 .ll-root {
   position: relative;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  align-items: center;        /* horizontally center all children */
+  align-items: center;
   text-align: center;
   gap: 0;
-
-  /* Start invisible; GSAP drives opacity in */
-  opacity: 0;
-  will-change: opacity, transform;
+  /* GSAP animates children independently — root is always visible */
 }
 
 /* ─── Overline ───────────────────────────────────────────────────────────── */
-.ll-overline {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.52rem, 0.9vw, 0.68rem);
+#ll-overline {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: clamp(0.50rem, 0.88vw, 0.66rem);
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 
-  /* Blue/silver matching the reference "ARTIFICIAL INTELLIGENCE × DATA SCIENCE" */
-  color: rgba(160, 195, 255, 0.55);
+  /* Blue-silver tone matching the neural network nodes */
+  color: rgba(168, 200, 255, 0.52);
 
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   line-height: 1;
 
-  /* Small decorative lines flanking the text — pure CSS */
+  /* Flanking decorative rules via pseudo-elements */
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
+
+  /* Start invisible — GSAP reveals at 1.25s */
+  opacity: 0;
+  transform: translateY(7px);
+  will-change: opacity, transform, filter;
 }
 
-/* Horizontal rule arms on either side of the overline */
-.ll-overline::before,
-.ll-overline::after {
+#ll-overline::before,
+#ll-overline::after {
   content: '';
   display: block;
-  width: clamp(28px, 4vw, 56px);
+  width: clamp(24px, 3.5vw, 52px);
   height: 1px;
-  background: rgba(120, 170, 255, 0.30);
+  background: rgba(130, 175, 255, 0.28);
   flex-shrink: 0;
 }
 
 /* ─── Wordmark ───────────────────────────────────────────────────────────── */
-.ll-wordmark {
-  /* Override global heading styles */
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.01em !important;
+#ll-wordmark {
+  /* Space Grotesk — premium neo-grotesk display typeface */
+  font-family: 'Space Grotesk', 'Inter', 'Helvetica Neue', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
   text-transform: none !important;
   line-height: 1 !important;
   text-align: center !important;
 
-  /* Fluid scale: large on desktop, comfortable on mobile */
-  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  /* Fluid scale: editorial on desktop, readable on smallest phones */
+  font-size: clamp(2.4rem, 8vw, 6.2rem);
 
-  color: #ffffff;
   margin: 0;
   padding: 0;
 
-  /* Subtle text-glow matching the blue network nodes */
-  text-shadow:
-    0 0 40px rgba(80, 140, 255, 0.25),
-    0 0 80px rgba(80, 140, 255, 0.10);
-}
+  /* Restrained colour progression: cool white → icy blue → electric blue → subtle indigo
+     The brightest portion (left) remains close to white.
+     Blue and violet act as atmospheric accents illuminated by the cluster. */
+  background: linear-gradient(
+    108deg,
+    #f2f6ff  0%,
+    #e0ecff 22%,
+    #a8d0ff 45%,
+    #72b0ff 65%,
+    #8880ff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 
-/* "Ai" — clean white */
-.ll-wordmark-ai {
-  color: #ffffff;
-}
+  /* Subtle atmospheric glow matching the cluster's blue ambience */
+  filter: drop-shadow(0 0 28px rgba(100, 160, 255, 0.18))
+          drop-shadow(0 0 8px rgba(80, 120, 255, 0.10));
 
-/* "Co" — cyan-blue, matching the bright nodes in the reference */
-.ll-wordmark-co {
-  color: #4db8ff;
-  text-shadow:
-    0 0 20px rgba(77, 184, 255, 0.55),
-    0 0 50px rgba(77, 184, 255, 0.25);
-}
-
-/* "Legion" — back to white */
-.ll-wordmark-legion {
-  color: #ffffff;
+  /* Start invisible — GSAP reveals at 0.90s */
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: opacity, transform;
 }
 
 /* ─── Tagline ─────────────────────────────────────────────────────────────── */
-.ll-tagline {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.50rem, 0.85vw, 0.65rem);
-  font-weight: 600;
+#loading-tagline {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: clamp(0.48rem, 0.82vw, 0.63rem);
+  font-weight: 500;
   letter-spacing: 0.30em;
   text-transform: uppercase;
-  color: rgba(200, 220, 255, 0.50);
-  margin-top: 18px;
+  color: rgba(195, 215, 255, 0.46);
+  margin-top: 20px;
   line-height: 1;
 
-  /* Starts hidden; GSAP will fade in at stage 8 */
+  /* Start invisible — GSAP reveals at 1.40s */
   opacity: 0;
-  will-change: opacity;
+  transform: translateY(5px);
+  will-change: opacity, transform, filter;
 }
 
-/* "INTELLIGENCE" accent word inside the tagline */
+/* "INTELLIGENCE" within the tagline — icy blue accent */
 .ll-tagline-accent {
-  color: #4db8ff;
-  font-weight: 700;
+  color: rgba(110, 185, 255, 0.80);
+  font-weight: 600;
 }
 
 /* ─── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 639px) {
-  .ll-overline {
-    font-size: 0.50rem;
+  #ll-overline {
+    font-size: 0.48rem;
     letter-spacing: 0.20em;
     gap: 10px;
+    margin-bottom: 14px;
   }
 
-  .ll-overline::before,
-  .ll-overline::after {
-    width: 20px;
+  #ll-overline::before,
+  #ll-overline::after {
+    width: 18px;
   }
 
-  .ll-tagline {
-    font-size: 0.48rem;
+  #loading-tagline {
+    font-size: 0.46rem;
     letter-spacing: 0.22em;
-    margin-top: 12px;
+    margin-top: 14px;
+  }
+}
+
+/* ─── Reduced motion: keep visual identity, skip motion ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  #ll-wordmark {
+    filter: drop-shadow(0 0 20px rgba(100, 160, 255, 0.14));
   }
 }

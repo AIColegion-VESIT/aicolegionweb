@@ -1,6 +1,6 @@
 /* src/loading/components/NeuralCluster.css */
 
-/* ─── Root: fills the entire screen as a background layer ───────────────── */
+/* ─── Root: full-screen background layer ────────────────────────────────── */
 .nc-root {
   position: absolute;
   inset: 0;
@@ -9,80 +9,78 @@
   z-index: 0;
 }
 
-/* ─── The cluster image ─────────────────────────────────────────────────── */
-/* Fills the full viewport. mix-blend-mode:screen removes the white bg.
-   Edge-fade is achieved with a CSS mask gradient, not a vignette div.     */
+/* ─── Cluster image ──────────────────────────────────────────────────────── */
+/* Fills the full viewport. mix-blend-mode: screen removes the white paper.
+   Opacity, scale, and blur are all animated by GSAP in LoadingScreen.jsx.  */
 .nc-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;          /* fills every pixel of the viewport */
-  object-position: center;
+  object-fit: cover;
+  object-position: center 45%;
 
-  /* Start invisible; GSAP drives opacity */
+  /* GSAP starts this at opacity:0; it will be revealed through the timeline */
   opacity: 0;
 
-  /* screen blend drops the white paper, leaving only the glowing network */
+  /* screen blend removes the white background from the PNG */
   mix-blend-mode: screen;
 
-  /* Shift palette into deep blue/violet to match the reference.
-     The source image is already blue/purple so we nudge it colder. */
-  filter:
-    hue-rotate(210deg)
-    saturate(1.5)
-    brightness(0.85)
-    contrast(1.15);
+  /* Preserve the original blue/purple colors of the asset.
+     No hue-rotate — that was incorrectly shifting to green.
+     Subtle saturation boost and slight brightness restraint. */
+  filter: saturate(1.1) brightness(0.38) contrast(1.05);
 
-  /* Fade toward all four edges using a radial mask.
-     Center stays bright; perimeter dissolves into the dark bg. */
+  /* Edge-fade mask: bright in the center, dissolving at all four edges */
   -webkit-mask-image: radial-gradient(
-    ellipse 80% 75% at 55% 50%,
-    black 20%,
-    rgba(0,0,0,0.7) 50%,
-    rgba(0,0,0,0.15) 75%,
+    ellipse 85% 80% at 52% 50%,
+    black 18%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.18) 72%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 80% 75% at 55% 50%,
-    black 20%,
-    rgba(0,0,0,0.7) 50%,
-    rgba(0,0,0,0.15) 75%,
+    ellipse 85% 80% at 52% 50%,
+    black 18%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.18) 72%,
     transparent 100%
   );
 
-  will-change: opacity;
+  will-change: opacity, transform, filter;
+  transform-origin: center center;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* ─── Ambient glow halo (behind the cluster center) ────────────────────── */
+/* ─── Ambient glow halo ─────────────────────────────────────────────────── */
 .nc-halo {
   position: absolute;
-  inset: 0;
+  inset: -10%;      /* slightly larger than viewport */
   background: radial-gradient(
-    ellipse 55% 50% at 55% 50%,
-    rgba(56, 100, 240, 0.12) 0%,
-    rgba(120, 60, 220, 0.07) 45%,
-    transparent 70%
+    ellipse 52% 48% at 52% 50%,
+    rgba(48, 96, 220, 0.10) 0%,
+    rgba(100, 60, 200, 0.06) 40%,
+    transparent 68%
   );
-  filter: blur(60px);
-  opacity: 0;
+  filter: blur(55px);
+  opacity: 0;       /* GSAP animates this in */
   will-change: opacity;
   pointer-events: none;
   z-index: 1;
 }
 
+/* Subtle breathing pulse once cluster is at full state */
 .nc-halo--pulse {
-  animation: nc-halo-breathe 4s ease-in-out infinite;
+  animation: nc-halo-breathe 4.5s ease-in-out infinite;
 }
 
 @keyframes nc-halo-breathe {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50%       { opacity: 0.90; transform: scale(1.04); }
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.80; }
 }
 
-/* ─── Very subtle scanlines for depth ──────────────────────────────────── */
+/* ─── Scanlines — barely-there texture ─────────────────────────────────── */
 .nc-scanlines {
   position: absolute;
   inset: 0;
@@ -90,30 +88,30 @@
     to bottom,
     transparent,
     transparent 3px,
-    rgba(0, 0, 0, 0.03) 3px,
-    rgba(0, 0, 0, 0.03) 4px
+    rgba(0, 0, 0, 0.025) 3px,
+    rgba(0, 0, 0, 0.025) 4px
   );
   pointer-events: none;
   z-index: 3;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
-/* ─── Mobile: shift mask center to work with top cluster position ───────── */
+/* ─── Mobile: center cluster, softer mask ───────────────────────────────── */
 @media (max-width: 639px) {
   .nc-image {
-    object-position: center 30%;
+    object-position: center 38%;
     -webkit-mask-image: radial-gradient(
-      ellipse 100% 60% at 50% 35%,
-      black 15%,
-      rgba(0,0,0,0.6) 50%,
-      rgba(0,0,0,0.1) 75%,
+      ellipse 100% 65% at 50% 38%,
+      black 12%,
+      rgba(0, 0, 0, 0.60) 45%,
+      rgba(0, 0, 0, 0.12) 70%,
       transparent 100%
     );
     mask-image: radial-gradient(
-      ellipse 100% 60% at 50% 35%,
-      black 15%,
-      rgba(0,0,0,0.6) 50%,
-      rgba(0,0,0,0.1) 75%,
+      ellipse 100% 65% at 50% 38%,
+      black 12%,
+      rgba(0, 0, 0, 0.60) 45%,
+      rgba(0, 0, 0, 0.12) 70%,
       transparent 100%
     );
   }

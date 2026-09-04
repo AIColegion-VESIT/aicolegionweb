@@ -150,7 +150,7 @@ export default function MindMeshDetailPage() {
             {/* Title */}
             <div>
               <h1 style={{
-                fontSize: 'clamp(2.5rem, 4.2vw, 4rem)',
+                fontSize: 'clamp(2.5rem, 4.2vw, 3.8rem)',
                 fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
                 fontWeight: 400,
                 letterSpacing: '0.01em',

@@ -6,22 +6,45 @@
   inset: 0;
   z-index: 9999;
 
-  /* Deep space navy — cooler than the site's purple, matching reference */
-  background: #04060f;
+  /* Deep space — cooler, darker navy that matches the cluster's darkness */
+  background: #030812;
 
   overflow: hidden;
   opacity: 1;
 
-  /* Safe-area insets for iOS notch / Dynamic Island */
+  /* Safe-area insets for iPhone notch / Dynamic Island / home indicator */
   padding:
     env(safe-area-inset-top, 0px)
     env(safe-area-inset-right, 0px)
     env(safe-area-inset-bottom, 0px)
     env(safe-area-inset-left, 0px);
+
+  will-change: transform;
 }
 
-/* ─── Main content layout ────────────────────────────────────────────────── */
-/* Always centered — the wordmark is the hero of the loading screen */
+/* Atmospheric bottom edge applied just before curtain rises.
+   The mask makes the very bottom of the loading screen dissolve to transparent,
+   so as it slides up it looks like "darkness lifting" rather than a hard edge. */
+.ls-root.ls-curtain {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 91%,
+    rgba(0, 0, 0, 0.12) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 91%,
+    rgba(0, 0, 0, 0.12) 96%,
+    transparent 100%
+  );
+}
+
+/* ─── Main content layout — always centered ─────────────────────────────── */
 .ls-layout {
   position: absolute;
   inset: 0;
@@ -32,6 +55,205 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
+
+  /* Slight vertical offset upward so the wordmark reads as the visual center
+     of a cinematic wide-screen composition */
+  padding-bottom: 5vh;
+}
+
+/* ─── Independent drift particles ───────────────────────────────────────── */
+/* Tiny atmospheric nodes that drift across the scene as if they escaped
+   the neural cluster. Mix-blend-mode: screen integrates them with the image. */
+.ls-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 6;
+  will-change: transform, opacity;
+  /* opacity is driven to 0 by GSAP initially */
+  opacity: 0;
+}
+
+/* Particle 1 — dim cyan, enters from lower-left region */
+.ls-particle--1 {
+  left: 8%;
+  top: 62%;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(
+    circle at center,
+    rgba(120, 200, 255, 0.38)  0%,
+    rgba(90,  165, 255, 0.12)  28%,
+    rgba(70,  130, 255, 0.03)  55%,
+    transparent                80%
+  );
+  filter: blur(0.9px);
+}
+
+/* Particle 2 — very dim violet-blue, enters from upper-right region */
+.ls-particle--2 {
+  right: 14%;
+  top: 22%;
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(
+    circle at center,
+    rgba(155, 175, 255, 0.32)  0%,
+    rgba(130, 148, 255, 0.10)  30%,
+    rgba(110, 125, 255, 0.02)  58%,
+    transparent                80%
+  );
+  filter: blur(0.7px);
+}
+
+/* Mobile: particles are smaller and dimmer */
+@media (max-width: 639px) {
+  .ls-particle--1 {
+    width: 24px;
+    height: 24px;
+    filter: blur(1.2px);
+  }
+  .ls-particle--2 {
+    width: 20px;
+    height: 20px;
+    filter: blur(1px);
+  }
+}
+
+/* ─── CSS Micro-clusters ─────────────────────────────────────────────────── */
+/* Each cluster is a small autonomous nebula that drifts through the scene.
+   Multi-layer radial gradients create the look of a bright node + secondary
+   node + soft atmospheric cloud — matching the neural cluster artwork.
+   mix-blend-mode: screen integrates them with the image on the dark bg.    */
+.ls-cluster {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+/* Cluster A — upper-left region, cyan-blue family
+   Drifts slowly right and slightly upward, then dissolves.
+   Delay: 0.9s so it appears as the cluster artwork is becoming visible.   */
+.ls-cluster--a {
+  top: 11%;
+  left: 7%;
+  width: 92px;
+  height: 76px;
+
+  /* Layer 1: bright primary node (upper-right of cluster)
+     Layer 2: dimmer secondary node (lower-left of cluster)
+     Layer 3: soft nebula cloud wrapping both nodes               */
+  background:
+    radial-gradient(circle 5px at 62% 38%,
+      rgba(110, 210, 255, 0.42) 0%,
+      rgba(85,  180, 255, 0.12) 55%,
+      transparent 100%),
+    radial-gradient(circle 3px at 25% 70%,
+      rgba(80, 165, 255, 0.28) 0%,
+      rgba(60, 140, 255, 0.06) 60%,
+      transparent 100%),
+    radial-gradient(ellipse 88% 82% at 46% 52%,
+      rgba(50, 125, 255, 0.07) 0%,
+      rgba(30,  90, 255, 0.02) 52%,
+      transparent 80%);
+
+  filter: blur(0.7px);
+  animation: ls-cluster-a 11s 1.5s ease-in-out both;
+}
+
+@keyframes ls-cluster-a {
+  0%   { transform: translate(0px,   0px)  scale(1.00); opacity: 0;    }
+  9%   { opacity: 1; }
+  32%  { transform: translate(13px, -8px)  scale(1.02); opacity: 0.85; }
+  60%  { transform: translate(25px,  4px)  scale(0.99); opacity: 0.72; }
+  86%  { opacity: 0.55; }
+  100% { transform: translate(32px, -3px)  scale(1.01); opacity: 0;    }
+}
+
+/* Cluster B — lower-right region, violet-indigo family
+   Drifts slowly left and upward. Slightly dimmer — peripheral node feel.
+   Delay: 1.3s — appears after logo begins to emerge.                     */
+.ls-cluster--b {
+  bottom: 17%;
+  right: 9%;
+  width: 74px;
+  height: 84px;
+
+  background:
+    radial-gradient(circle 4px at 48% 32%,
+      rgba(165, 130, 255, 0.40) 0%,
+      rgba(140, 108, 255, 0.11) 52%,
+      transparent 100%),
+    radial-gradient(circle 2px at 72% 65%,
+      rgba(130, 100, 255, 0.26) 0%,
+      rgba(110,  80, 255, 0.05) 58%,
+      transparent 100%),
+    radial-gradient(ellipse 84% 90% at 55% 50%,
+      rgba(115,  75, 238, 0.06) 0%,
+      rgba( 90,  55, 210, 0.02) 52%,
+      transparent 80%);
+
+  filter: blur(0.9px);
+  animation: ls-cluster-b 13s 2.0s ease-in-out both;
+}
+
+@keyframes ls-cluster-b {
+  0%   { transform: translate(  0px,  0px) scale(1.00); opacity: 0;    }
+  9%   { opacity: 1; }
+  38%  { transform: translate(-11px,-15px) scale(1.03); opacity: 0.78; }
+  68%  { transform: translate(-21px, -8px) scale(0.98); opacity: 0.62; }
+  88%  { opacity: 0.48; }
+  100% { transform: translate(-28px,-19px) scale(1.01); opacity: 0;    }
+}
+
+/* Cluster C — center-right area, electric blue, the most subtle.
+   Very slow arc — barely perceptible movement. Appears last.
+   Delay: 1.55s — arrives just as the tagline reveals.                    */
+.ls-cluster--c {
+  top: 37%;
+  right: 22%;
+  width: 58px;
+  height: 58px;
+
+  background:
+    radial-gradient(circle 4px at 50% 44%,
+      rgba(95, 192, 255, 0.36) 0%,
+      rgba(72, 162, 255, 0.09) 52%,
+      transparent 100%),
+    radial-gradient(circle 2px at 74% 24%,
+      rgba(70, 150, 255, 0.24) 0%,
+      transparent 100%),
+    radial-gradient(ellipse 80% 78% at 50% 50%,
+      rgba(45, 110, 255, 0.05) 0%,
+      rgba(28,  85, 255, 0.01) 52%,
+      transparent 80%);
+
+  filter: blur(0.5px);
+  animation: ls-cluster-c 9s 2.3s ease-in-out both;
+}
+
+@keyframes ls-cluster-c {
+  0%   { transform: translate( 0px,  0px) scale(1.00); opacity: 0;    }
+  11%  { opacity: 1; }
+  42%  { transform: translate(-7px, 10px) scale(1.01); opacity: 0.68; }
+  72%  { transform: translate( 6px, 19px) scale(0.99); opacity: 0.52; }
+  90%  { opacity: 0.38; }
+  100% { transform: translate(-3px, 23px) scale(1.00); opacity: 0;    }
+}
+
+/* Mobile: clusters are smaller and dimmer — performance priority */
+@media (max-width: 639px) {
+  .ls-cluster--a { width: 58px; height: 48px; filter: blur(1px);   opacity: 0.7; }
+  .ls-cluster--b { width: 46px; height: 52px; filter: blur(1.2px); opacity: 0.6; }
+  .ls-cluster--c { width: 38px; height: 38px; filter: blur(0.8px); opacity: 0.5; }
+}
+
+/* Reduced motion: clusters hidden entirely */
+@media (prefers-reduced-motion: reduce) {
+  .ls-cluster { display: none; }
 }
 
 /* ─── Corner L-markers ───────────────────────────────────────────────────── */
@@ -40,15 +262,14 @@
   width: 18px;
   height: 18px;
   z-index: 8;
-  opacity: 0.35;
+  opacity: 0.28;
 }
 
-.ls-corner--tl { top: clamp(16px, 2.5vw, 28px);    left:  clamp(16px, 2.5vw, 28px); }
-.ls-corner--tr { top: clamp(16px, 2.5vw, 28px);    right: clamp(16px, 2.5vw, 28px); }
-.ls-corner--bl { bottom: clamp(16px, 2.5vw, 28px); left:  clamp(16px, 2.5vw, 28px); }
-.ls-corner--br { bottom: clamp(16px, 2.5vw, 28px); right: clamp(16px, 2.5vw, 28px); }
+.ls-corner--tl { top: clamp(14px, 2.2vw, 26px);    left:  clamp(14px, 2.2vw, 26px); }
+.ls-corner--tr { top: clamp(14px, 2.2vw, 26px);    right: clamp(14px, 2.2vw, 26px); }
+.ls-corner--bl { bottom: clamp(14px, 2.2vw, 26px); left:  clamp(14px, 2.2vw, 26px); }
+.ls-corner--br { bottom: clamp(14px, 2.2vw, 26px); right: clamp(14px, 2.2vw, 26px); }
 
-/* Horizontal arm */
 .ls-corner::before {
   content: '';
   position: absolute;
@@ -56,10 +277,9 @@
   height: 1px;
   top: 0;
   left: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
-/* Vertical arm */
 .ls-corner--tl::after,
 .ls-corner--bl::after {
   content: '';
@@ -68,7 +288,7 @@
   height: 100%;
   top: 0;
   left: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
 .ls-corner--tr::after,
@@ -79,16 +299,15 @@
   height: 100%;
   top: 0;
   right: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
-/* Dot at corner vertex */
 .ls-corner-dot {
   display: block;
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(100, 180, 255, 0.9);
+  background: rgba(110, 175, 255, 0.85);
   position: absolute;
 }
 .ls-corner--tl .ls-corner-dot { top: 0; left: 0; }
@@ -96,38 +315,13 @@
 .ls-corner--bl .ls-corner-dot { bottom: 0; left: 0; }
 .ls-corner--br .ls-corner-dot { bottom: 0; right: 0; }
 
-/* ─── Stage label — top-left ─────────────────────────────────────────────── */
-.ls-stage-label {
-  position: absolute;
-  top: clamp(14px, 2.5vh, 28px);
-  left: clamp(14px, 2.5vw, 28px);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.ls-stage-label-name {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.48rem, 0.72vw, 0.6rem);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(100, 160, 255, 0.50);
-  line-height: 1;
-}
-
-.ls-stage-label-desc {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.42rem, 0.62vw, 0.52rem);
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(100, 160, 255, 0.28);
-  line-height: 1;
-}
-
-/* ─── Reduced motion ────────────────────────────────────────────────────── */
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .ls-root { transition: opacity 0.3s ease; }
+  .ls-root {
+    /* No will-change transform needed without curtain motion */
+    will-change: opacity;
+  }
+  .ls-particle {
+    display: none;    /* particles disabled in reduced-motion */
+  }
 }
