@@ -29,7 +29,7 @@
   /* Preserve the original blue/purple colors of the asset.
      No hue-rotate — that was incorrectly shifting to green.
      Subtle saturation boost and slight brightness restraint. */
-  filter: saturate(1.15) brightness(0.55) contrast(1.05);
+  filter: saturate(1.1) brightness(0.38) contrast(1.05);
 
   /* Edge-fade mask: bright in the center, dissolving at all four edges */
   -webkit-mask-image: radial-gradient(
