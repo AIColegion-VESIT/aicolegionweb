@@ -6,22 +6,45 @@
   inset: 0;
   z-index: 9999;
 
-  /* Deep space navy — cooler than the site's purple, matching reference */
-  background: #04060f;
+  /* Deep space — cooler, darker navy that matches the cluster's darkness */
+  background: #030812;
 
   overflow: hidden;
   opacity: 1;
 
-  /* Safe-area insets for iOS notch / Dynamic Island */
+  /* Safe-area insets for iPhone notch / Dynamic Island / home indicator */
   padding:
     env(safe-area-inset-top, 0px)
     env(safe-area-inset-right, 0px)
     env(safe-area-inset-bottom, 0px)
     env(safe-area-inset-left, 0px);
+
+  will-change: transform;
 }
 
-/* ─── Main content layout ────────────────────────────────────────────────── */
-/* Always centered — the wordmark is the hero of the loading screen */
+/* Atmospheric bottom edge applied just before curtain rises.
+   The mask makes the very bottom of the loading screen dissolve to transparent,
+   so as it slides up it looks like "darkness lifting" rather than a hard edge. */
+.ls-root.ls-curtain {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 91%,
+    rgba(0, 0, 0, 0.12) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 91%,
+    rgba(0, 0, 0, 0.12) 96%,
+    transparent 100%
+  );
+}
+
+/* ─── Main content layout — always centered ─────────────────────────────── */
 .ls-layout {
   position: absolute;
   inset: 0;
@@ -32,6 +55,71 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
+
+  /* Slight vertical offset upward so the wordmark reads as the visual center
+     of a cinematic wide-screen composition */
+  padding-bottom: 5vh;
+}
+
+/* ─── Independent drift particles ───────────────────────────────────────── */
+/* Tiny atmospheric nodes that drift across the scene as if they escaped
+   the neural cluster. Mix-blend-mode: screen integrates them with the image. */
+.ls-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 6;
+  will-change: transform, opacity;
+  /* opacity is driven to 0 by GSAP initially */
+  opacity: 0;
+}
+
+/* Particle 1 — dim cyan, enters from lower-left region */
+.ls-particle--1 {
+  left: 8%;
+  top: 62%;
+  /* 36px diameter — the core+halo gradient creates an atmospheric node */
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(
+    circle at center,
+    rgba(120, 200, 255, 0.65)  0%,
+    rgba(90,  165, 255, 0.22)  28%,
+    rgba(70,  130, 255, 0.06)  55%,
+    transparent                80%
+  );
+  filter: blur(0.9px);
+}
+
+/* Particle 2 — very dim violet-blue, enters from upper-right region */
+.ls-particle--2 {
+  right: 14%;
+  top: 22%;
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(
+    circle at center,
+    rgba(155, 175, 255, 0.55)  0%,
+    rgba(130, 148, 255, 0.18)  30%,
+    rgba(110, 125, 255, 0.05)  58%,
+    transparent                80%
+  );
+  filter: blur(0.7px);
+}
+
+/* Mobile: particles are smaller and dimmer */
+@media (max-width: 639px) {
+  .ls-particle--1 {
+    width: 24px;
+    height: 24px;
+    filter: blur(1.2px);
+  }
+  .ls-particle--2 {
+    width: 20px;
+    height: 20px;
+    filter: blur(1px);
+  }
 }
 
 /* ─── Corner L-markers ───────────────────────────────────────────────────── */
@@ -40,15 +128,14 @@
   width: 18px;
   height: 18px;
   z-index: 8;
-  opacity: 0.35;
+  opacity: 0.28;
 }
 
-.ls-corner--tl { top: clamp(16px, 2.5vw, 28px);    left:  clamp(16px, 2.5vw, 28px); }
-.ls-corner--tr { top: clamp(16px, 2.5vw, 28px);    right: clamp(16px, 2.5vw, 28px); }
-.ls-corner--bl { bottom: clamp(16px, 2.5vw, 28px); left:  clamp(16px, 2.5vw, 28px); }
-.ls-corner--br { bottom: clamp(16px, 2.5vw, 28px); right: clamp(16px, 2.5vw, 28px); }
+.ls-corner--tl { top: clamp(14px, 2.2vw, 26px);    left:  clamp(14px, 2.2vw, 26px); }
+.ls-corner--tr { top: clamp(14px, 2.2vw, 26px);    right: clamp(14px, 2.2vw, 26px); }
+.ls-corner--bl { bottom: clamp(14px, 2.2vw, 26px); left:  clamp(14px, 2.2vw, 26px); }
+.ls-corner--br { bottom: clamp(14px, 2.2vw, 26px); right: clamp(14px, 2.2vw, 26px); }
 
-/* Horizontal arm */
 .ls-corner::before {
   content: '';
   position: absolute;
@@ -56,10 +143,9 @@
   height: 1px;
   top: 0;
   left: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
-/* Vertical arm */
 .ls-corner--tl::after,
 .ls-corner--bl::after {
   content: '';
@@ -68,7 +154,7 @@
   height: 100%;
   top: 0;
   left: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
 .ls-corner--tr::after,
@@ -79,16 +165,15 @@
   height: 100%;
   top: 0;
   right: 0;
-  background: rgba(80, 160, 255, 0.55);
+  background: rgba(90, 155, 255, 0.50);
 }
 
-/* Dot at corner vertex */
 .ls-corner-dot {
   display: block;
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(100, 180, 255, 0.9);
+  background: rgba(110, 175, 255, 0.85);
   position: absolute;
 }
 .ls-corner--tl .ls-corner-dot { top: 0; left: 0; }
@@ -96,8 +181,13 @@
 .ls-corner--bl .ls-corner-dot { bottom: 0; left: 0; }
 .ls-corner--br .ls-corner-dot { bottom: 0; right: 0; }
 
-
-/* ─── Reduced motion ────────────────────────────────────────────────────── */
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .ls-root { transition: opacity 0.3s ease; }
+  .ls-root {
+    /* No will-change transform needed without curtain motion */
+    will-change: opacity;
+  }
+  .ls-particle {
+    display: none;    /* particles disabled in reduced-motion */
+  }
 }
