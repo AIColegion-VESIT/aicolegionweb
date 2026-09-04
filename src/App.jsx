@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ScrollTrigger } from './utils/gsapConfig.js';
 import HomePage from './pages/HomePage';
-import EventsPage from './pages/EventsPage';
+import EventsDashboardPage from './pages/EventsDashboardPage';
 import AboutPage from './pages/AboutPage';
 import TeamPage from './pages/TeamPage';
 import RegisterPage from './pages/RegisterPage';
@@ -81,10 +81,11 @@ const App = () => (
     <ScrollReset />
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/events" element={<MindMeshDetailPage />} />
+      <Route path="/events" element={<EventsDashboardPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/team" element={<TeamPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/events/mind-mesh" element={<MindMeshDetailPage />} />
       <Route path="/events/:eventId" element={<EventDetailsPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
