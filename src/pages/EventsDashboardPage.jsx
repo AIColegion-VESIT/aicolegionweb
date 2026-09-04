@@ -211,8 +211,8 @@ const EVENTS = [
     quote: 'Code sharp, think sharper — every problem solved is a skill unlocked.',
     attribution: "AI Colegion Events '25",
     images: [
-      { url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80', alt: 'Clash of Coders Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&auto=format&fit=crop&q=80', alt: 'Participants', caption: 'Participants' },
+      { url: '/events/clash-of-coders-poster.png', alt: 'Clash of Coders DSA Contest Poster', caption: 'Event Poster' },
+      { url: '/events/clash-of-coders-platform.png', alt: 'Clash of Coders on HackerRank', caption: 'HackerRank Platform' },
     ],
   },
   {
