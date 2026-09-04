@@ -151,13 +151,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+        url: '/events/winter-school-poster.png',
         alt: 'Winter School Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format&fit=crop&q=80',
-        alt: 'Winter School Photo'
+        url: '/events/winter-school-session.png',
+        alt: 'Winter School Session'
       }
     ],
     registrationLink: null

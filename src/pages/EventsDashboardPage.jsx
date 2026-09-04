@@ -184,8 +184,8 @@ const EVENTS = [
     quote: 'Machine learning begins with asking the right questions — Winter School taught us how.',
     attribution: "AI Colegion Events '25",
     images: [
-      { url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80', alt: 'Winter School Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&auto=format&fit=crop&q=80', alt: 'Workshop', caption: 'Workshop Session' },
+      { url: '/events/winter-school-poster.png', alt: 'Winter School ML Workshop Poster', caption: 'Event Poster' },
+      { url: '/events/winter-school-session.png', alt: 'Winter School CrewAI & ML Session', caption: 'Workshop Session' },
     ],
   },
   {
