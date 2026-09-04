@@ -105,13 +105,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&auto=format&fit=crop&q=80',
+        url: '/events/hack-ai-thon-3-poster.jpg',
         alt: 'HACK-AI-THON 3 Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&auto=format&fit=crop&q=80',
-        alt: 'HACK-AI-THON 3 Photo'
+        url: '/events/hack-ai-thon-3-presentation.png',
+        alt: 'HACK-AI-THON 3 Presentation'
       }
     ],
     registrationLink: null

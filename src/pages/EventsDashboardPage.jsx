@@ -130,9 +130,8 @@ const EVENTS = [
     quote: 'Build it, break it, iterate — the spirit of Hack-AI-Thon lives in every commit.',
     attribution: "AI Colegion Events '25",
     images: [
-      { url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&auto=format&fit=crop&q=80', alt: 'Hackathon Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200&auto=format&fit=crop&q=80', alt: 'Teams at Work', caption: 'Teams at Work' },
-      { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&auto=format&fit=crop&q=80', alt: 'Presentations', caption: 'Final Presentations' },
+      { url: '/events/hack-ai-thon-3-poster.jpg', alt: 'HACK-AI-THON 3.0 Poster', caption: 'Event Poster' },
+      { url: '/events/hack-ai-thon-3-presentation.png', alt: 'HACK-AI-THON 3.0 Jury Presentation', caption: 'Jury Presentation' },
     ],
   },
   {
