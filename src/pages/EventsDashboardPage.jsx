@@ -238,9 +238,8 @@ const EVENTS = [
     quote: 'Virtual minds, real impact — AI agents are not the future, they are the now.',
     attribution: "AI Colegion Events '24",
     images: [
-      { url: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80', alt: 'Virtual Minds Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&auto=format&fit=crop&q=80', alt: 'Workshop', caption: 'Workshop Session' },
-      { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80', alt: 'Projects', caption: 'Agent Projects' },
+      { url: '/events/virtual-minds-poster.png', alt: 'Virtual Minds AI Agent Development Workshop Poster', caption: 'Workshop Poster' },
+      { url: '/events/virtual-minds-lab.png', alt: 'Virtual Minds Workshop Lab Session', caption: 'Lab Session' },
     ],
   },
   {

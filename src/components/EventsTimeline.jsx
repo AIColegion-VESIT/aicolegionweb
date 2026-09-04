@@ -197,12 +197,12 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80',
+        url: '/events/virtual-minds-poster.png',
         alt: 'Virtual Minds Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&auto=format&fit=crop&q=80',
+        url: '/events/virtual-minds-lab.png',
         alt: 'Virtual Minds Photo'
       }
     ],
