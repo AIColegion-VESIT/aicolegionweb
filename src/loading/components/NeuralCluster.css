@@ -26,13 +26,13 @@
   /* screen blend drops the white paper, leaving only the glowing network */
   mix-blend-mode: screen;
 
-  /* Shift palette into deep blue/violet to match the reference.
-     The source image is already blue/purple so we nudge it colder. */
+  /* Preserve the original blue/purple colors of the image.
+     NO hue-rotate — that was what turned it green/yellow.
+     Only subtle brightness/contrast to make it pop on the dark bg. */
   filter:
-    hue-rotate(210deg)
-    saturate(1.5)
-    brightness(0.85)
-    contrast(1.15);
+    saturate(1.1)
+    brightness(0.55)
+    contrast(1.05);
 
   /* Fade toward all four edges using a radial mask.
      Center stays bright; perimeter dissolves into the dark bg. */
