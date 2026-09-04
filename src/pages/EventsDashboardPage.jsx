@@ -288,47 +288,67 @@ const EventCarousel = ({ images }) => {
 
   const cur = images[idx];
   return (
-    <Glass style={{ padding: '16px', borderRadius: '18px', border: '1px solid rgba(255,255,255,0.09)' }}>
+    <Glass style={{ padding: '22px', borderRadius: '22px', border: '1px solid rgba(255,255,255,0.09)', display: 'flex', flexDirection: 'column', height: '100%', minHeight: '520px', justifyContent: 'space-between', boxSizing: 'border-box' }}>
       {/* Header row */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-          <ImageIcon size={13} color="#00E5FF" />
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#CBD5E1', letterSpacing: '0.04em' }}>Event Highlight</span>
-        </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 600 }}>{idx + 1} / {total}</span>
-          <div style={{ display: 'flex', gap: '5px' }}>
+          <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'rgba(0,229,255,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ImageIcon size={15} color="#00E5FF" />
+          </div>
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#F1F5F9', letterSpacing: '0.03em' }}>Event Gallery</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>{idx + 1} / {total}</span>
+          <div style={{ display: 'flex', gap: '6px' }}>
             <button
-              onClick={() => go(idx - 1)} aria-label="Previous"
-              style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#94A3B8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+              onClick={() => go(idx - 1)} aria-label="Previous image"
+              style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#94A3B8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,229,255,0.14)'; e.currentTarget.style.color = '#00E5FF'; e.currentTarget.style.borderColor = 'rgba(0,229,255,0.35)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.color = '#94A3B8'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; }}
-            ><ChevronLeft size={13} /></button>
+              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.color = '#94A3B8'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; }}
+            ><ChevronLeft size={16} /></button>
             <button
-              onClick={() => go(idx + 1)} aria-label="Next"
-              style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(0,229,255,0.11)', border: '1px solid rgba(0,229,255,0.32)', color: '#00E5FF', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 9px rgba(0,229,255,0.22)', transition: 'all 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,229,255,0.22)'; e.currentTarget.style.boxShadow = '0 0 16px rgba(0,229,255,0.42)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,229,255,0.11)'; e.currentTarget.style.boxShadow = '0 0 9px rgba(0,229,255,0.22)'; }}
-            ><ChevronRight size={13} /></button>
+              onClick={() => go(idx + 1)} aria-label="Next image"
+              style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(0,229,255,0.12)', border: '1px solid rgba(0,229,255,0.35)', color: '#00E5FF', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 10px rgba(0,229,255,0.25)', transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,229,255,0.22)'; e.currentTarget.style.boxShadow = '0 0 18px rgba(0,229,255,0.45)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,229,255,0.12)'; e.currentTarget.style.boxShadow = '0 0 10px rgba(0,229,255,0.25)'; }}
+            ><ChevronRight size={16} /></button>
           </div>
         </div>
       </div>
-      {/* Image */}
+
+      {/* Image Container */}
       <div
         ref={imgWrapRef}
-        style={{ borderRadius: '12px', overflow: 'hidden', position: 'relative', aspectRatio: '16/9', background: '#0F1520', transition: 'opacity 0.2s ease' }}
+        style={{
+          borderRadius: '16px',
+          overflow: 'hidden',
+          position: 'relative',
+          flex: 1,
+          minHeight: '430px',
+          background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.85) 0%, rgba(11,15,26,0.98) 100%)',
+          transition: 'opacity 0.2s ease',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
       >
-        <SafeImg src={cur.url} fallback={cur.fallback} alt={cur.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(11,15,26,0.85), transparent)', padding: '18px 14px 10px' }}>
-          <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'rgba(226,232,240,0.72)', letterSpacing: '0.04em' }}>{cur.caption}</span>
+        <SafeImg
+          src={cur.url}
+          fallback={cur.fallback}
+          alt={cur.alt}
+          style={{ width: '100%', height: '100%', maxHeight: '490px', objectFit: 'contain', display: 'block' }}
+        />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(11,15,26,0.92) 0%, rgba(11,15,26,0.5) 60%, transparent 100%)', padding: '24px 18px 14px' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'rgba(241,245,249,0.92)', letterSpacing: '0.03em' }}>{cur.caption}</span>
         </div>
       </div>
+
       {/* Dots */}
-      <div style={{ display: 'flex', gap: '5px', justifyContent: 'center', marginTop: '12px' }}>
+      <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', marginTop: '16px' }}>
         {images.map((_, i) => (
           <button
             key={i} onClick={() => go(i)} aria-label={`Image ${i + 1}`}
-            style={{ width: i === idx ? '20px' : '6px', height: '6px', borderRadius: '999px', background: i === idx ? '#00E5FF' : 'rgba(255,255,255,0.18)', border: 'none', cursor: 'pointer', padding: 0, transition: 'width 0.3s ease, background 0.3s ease', boxShadow: i === idx ? '0 0 7px rgba(0,229,255,0.55)' : 'none' }}
+            style={{ width: i === idx ? '24px' : '7px', height: '7px', borderRadius: '999px', background: i === idx ? '#00E5FF' : 'rgba(255,255,255,0.18)', border: 'none', cursor: 'pointer', padding: 0, transition: 'width 0.3s ease, background 0.3s ease', boxShadow: i === idx ? '0 0 8px rgba(0,229,255,0.6)' : 'none' }}
           />
         ))}
       </div>
@@ -586,14 +606,13 @@ const EventSection = ({ event, isFirst, isLast }) => {
         </div>
       </div>
 
-      {/* ── RIGHT: Carousel + Quote ───────────────────────────────────── */}
+      {/* ── RIGHT: Extended Image Gallery ─────────────────────────────── */}
       <div
         style={{
           paddingLeft: '32px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          gap: '16px',
           opacity: isRevealed ? 1 : 0,
           transform: isRevealed ? 'translateX(0)' : 'translateX(45px)',
           transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -601,16 +620,6 @@ const EventSection = ({ event, isFirst, isLast }) => {
         }}
       >
         <EventCarousel images={event.images} />
-        {/* Quote card */}
-        <Glass style={{ padding: '22px 24px 18px', borderRadius: '14px', border: '1px solid rgba(168,85,247,0.16)', background: 'rgba(168,85,247,0.04)', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ fontSize: '5.5rem', lineHeight: 0.65, color: 'rgba(168,85,247,0.38)', fontFamily: 'Georgia, serif', position: 'absolute', top: '6px', left: '12px', userSelect: 'none', pointerEvents: 'none' }}>"</div>
-          <p style={{ fontSize: '0.875rem', fontStyle: 'italic', color: '#CBD5E1', lineHeight: 1.68, margin: '22px 0 14px', position: 'relative', zIndex: 1 }}>
-            {event.quote}
-          </p>
-          <p style={{ fontSize: '0.7rem', fontWeight: 700, color: 'rgba(148,163,184,0.56)', textAlign: 'right', letterSpacing: '0.06em', margin: 0, position: 'relative', zIndex: 1 }}>
-            — {event.attribution}
-          </p>
-        </Glass>
       </div>
     </section>
   );
