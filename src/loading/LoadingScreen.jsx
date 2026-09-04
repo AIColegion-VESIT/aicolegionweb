@@ -258,8 +258,15 @@ const LoadingScreen = ({ onComplete }) => {
     }, [], 1.83 * ts);
 
     // ── 1.85–2.45s — Curtain rises: loading screen slides upward ──────────
-    // Starts slow (power2.in gives the initial slow-ramp-up)
-    // then accelerates and exits naturally. Hero is already rendered below.
+    // Bottom corners round out simultaneously as the slide begins,
+    // giving the rising panel a cinematic curved bottom edge.
+    tl.to(root, {
+      borderBottomLeftRadius:  '28px',
+      borderBottomRightRadius: '28px',
+      duration: 0.30,
+      ease: 'power2.out',
+    }, 1.85 * ts);
+
     tl.to(root, {
       y:        '-100%',
       duration: 0.72,

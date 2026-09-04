@@ -31,7 +31,9 @@
   align-items: center;
   gap: 16px;
 
-  /* GSAP starts this at opacity:0, y:6, blur:3px */
+  /* Start invisible — GSAP reveals at 1.25s */
+  opacity: 0;
+  transform: translateY(7px);
   will-change: opacity, transform, filter;
 }
 
@@ -80,7 +82,9 @@
   filter: drop-shadow(0 0 28px rgba(100, 160, 255, 0.18))
           drop-shadow(0 0 8px rgba(80, 120, 255, 0.10));
 
-  /* GSAP starts this at opacity:0, y:12 */
+  /* Start invisible — GSAP reveals at 0.90s */
+  opacity: 0;
+  transform: translateY(12px);
   will-change: opacity, transform;
 }
 
@@ -95,7 +99,9 @@
   margin-top: 20px;
   line-height: 1;
 
-  /* GSAP starts this at opacity:0, y:4, blur:2px */
+  /* Start invisible — GSAP reveals at 1.40s */
+  opacity: 0;
+  transform: translateY(5px);
   will-change: opacity, transform, filter;
 }
 
