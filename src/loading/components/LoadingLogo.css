@@ -1,15 +1,16 @@
 /* src/loading/components/LoadingLogo.css */
 
-/* ─── Root ───────────────────────────────────────────────────────────────── */
+/* ─── Root — centered column ─────────────────────────────────────────────── */
 .ll-root {
   position: relative;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;        /* horizontally center all children */
+  text-align: center;
   gap: 0;
 
-  /* Start invisible; GSAP will drive opacity in */
+  /* Start invisible; GSAP drives opacity in */
   opacity: 0;
   will-change: opacity, transform;
 }
@@ -17,13 +18,32 @@
 /* ─── Overline ───────────────────────────────────────────────────────────── */
 .ll-overline {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(0.55rem, 0.85vw, 0.7rem);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: clamp(0.52rem, 0.9vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: rgba(139, 165, 255, 0.55);
-  margin-bottom: 10px;
+
+  /* Blue/silver matching the reference "ARTIFICIAL INTELLIGENCE × DATA SCIENCE" */
+  color: rgba(160, 195, 255, 0.55);
+
+  margin-bottom: 16px;
   line-height: 1;
+
+  /* Small decorative lines flanking the text — pure CSS */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Horizontal rule arms on either side of the overline */
+.ll-overline::before,
+.ll-overline::after {
+  content: '';
+  display: block;
+  width: clamp(28px, 4vw, 56px);
+  height: 1px;
+  background: rgba(120, 170, 255, 0.30);
+  flex-shrink: 0;
 }
 
 /* ─── Wordmark ───────────────────────────────────────────────────────────── */
@@ -31,24 +51,35 @@
   /* Override global heading styles */
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
   font-weight: 300 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0.01em !important;
   text-transform: none !important;
   line-height: 1 !important;
+  text-align: center !important;
 
-  font-size: clamp(2.8rem, 6.5vw, 5.6rem);
-  color: #fff;
+  /* Fluid scale: large on desktop, comfortable on mobile */
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+
+  color: #ffffff;
   margin: 0;
   padding: 0;
+
+  /* Subtle text-glow matching the blue network nodes */
+  text-shadow:
+    0 0 40px rgba(80, 140, 255, 0.25),
+    0 0 80px rgba(80, 140, 255, 0.10);
 }
 
-/* "Ai" — slightly warm white, same weight */
+/* "Ai" — clean white */
 .ll-wordmark-ai {
   color: #ffffff;
 }
 
-/* "Co" — accent marigold-gold to match brand */
+/* "Co" — cyan-blue, matching the bright nodes in the reference */
 .ll-wordmark-co {
-  color: #E0901C;
+  color: #4db8ff;
+  text-shadow:
+    0 0 20px rgba(77, 184, 255, 0.55),
+    0 0 50px rgba(77, 184, 255, 0.25);
 }
 
 /* "Legion" — back to white */
@@ -59,12 +90,12 @@
 /* ─── Tagline ─────────────────────────────────────────────────────────────── */
 .ll-tagline {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(0.5rem, 0.8vw, 0.65rem);
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-size: clamp(0.50rem, 0.85vw, 0.65rem);
+  font-weight: 600;
+  letter-spacing: 0.30em;
   text-transform: uppercase;
-  color: rgba(200, 200, 255, 0.45);
-  margin-top: 14px;
+  color: rgba(200, 220, 255, 0.50);
+  margin-top: 18px;
   line-height: 1;
 
   /* Starts hidden; GSAP will fade in at stage 8 */
@@ -72,28 +103,28 @@
   will-change: opacity;
 }
 
-/* ─── Tablet ─────────────────────────────────────────────────────────────── */
-@media (max-width: 1023px) and (min-width: 640px) {
-  .ll-root {
-    align-items: flex-start;
-  }
+/* "INTELLIGENCE" accent word inside the tagline */
+.ll-tagline-accent {
+  color: #4db8ff;
+  font-weight: 700;
 }
 
 /* ─── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 639px) {
-  .ll-root {
-    align-items: flex-start;
-    /* On mobile the cluster is above; text is at bottom half */
+  .ll-overline {
+    font-size: 0.50rem;
+    letter-spacing: 0.20em;
+    gap: 10px;
   }
 
-  .ll-overline {
-    font-size: 0.55rem;
-    letter-spacing: 0.18em;
+  .ll-overline::before,
+  .ll-overline::after {
+    width: 20px;
   }
 
   .ll-tagline {
-    font-size: 0.52rem;
-    letter-spacing: 0.2em;
-    margin-top: 10px;
+    font-size: 0.48rem;
+    letter-spacing: 0.22em;
+    margin-top: 12px;
   }
 }
