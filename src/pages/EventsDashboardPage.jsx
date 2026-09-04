@@ -12,7 +12,7 @@ import ScrollToTop from '../components/ScrollToTop';
 import {
   ArrowLeft, ArrowRight, Calendar, Clock, MapPin,
   Users, Database, FileText, Laptop, ExternalLink,
-  ChevronLeft, ChevronRight, ImageIcon, Mic, Bot,
+  ChevronLeft, ChevronRight, ImageIcon, Bot,
   Code, BookOpen, Trophy, Zap, Network, Brain,
   Sparkles, Star, Monitor, Target,
 } from 'lucide-react';
@@ -51,33 +51,6 @@ const SafeImg = ({ src, fallback, alt, style }) => {
 
 // ─── All Events Data (enriched) ───────────────────────────────────────────────
 const EVENTS = [
-  {
-    id: 'vector-and-voices',
-    status: 'upcoming',
-    dateBadge: 'Coming Soon — 2025',
-    monthLabel: 'UPCOMING · 2025',
-    title: 'VECTOR & VOICES',
-    subtitle: 'AGENTIC AI SUMMIT',
-    category: 'Flagship Event',
-    description: 'Our next flagship summit exploring voice interfaces, vector embeddings, and multi-modal agentic AI systems. Expect immersive sessions, live demos, keynote speakers, and competitive team challenges that push the frontier of AI.',
-    features: [
-      { icon: Mic,      label: 'Voice Interfaces',  color: '#00E5FF', bg: 'rgba(0,229,255,0.10)' },
-      { icon: Database, label: 'Vector Systems',    color: '#A855F7', bg: 'rgba(168,85,247,0.10)' },
-      { icon: Bot,      label: 'Agentic AI',        color: '#22D3EE', bg: 'rgba(34,211,238,0.10)' },
-      { icon: Users,    label: 'Live Sessions',     color: '#818CF8', bg: 'rgba(129,140,248,0.10)' },
-    ],
-    stats: [
-      { icon: Users,    value: 'TBA',    label: 'Participants' },
-      { icon: Clock,    value: 'TBA',    label: 'Duration' },
-      { icon: MapPin,   value: 'Online', label: 'Mode' },
-    ],
-    quote: 'Where vectors meet voices — the next frontier of AI interaction.',
-    attribution: "AI Colegion Events '25",
-    images: [
-      { url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80', alt: 'Vector & Voices Poster', caption: 'Coming Soon' },
-      { url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80', alt: 'Preview', caption: 'Event Preview' },
-    ],
-  },
   {
     id: 'mind-mesh',
     status: 'past',
