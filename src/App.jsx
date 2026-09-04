@@ -10,6 +10,7 @@ import AboutPage from './pages/AboutPage';
 import TeamPage from './pages/TeamPage';
 import RegisterPage from './pages/RegisterPage';
 import EventDetailsPage from './pages/EventDetailsPage';
+import MindMeshDetailPage from './pages/MindMeshDetailPage';
 
 // Scroll to top and refresh ScrollTrigger on route change
 const ScrollReset = () => {
@@ -80,7 +81,7 @@ const App = () => (
     <ScrollReset />
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/events" element={<EventsPage />} />
+      <Route path="/events" element={<MindMeshDetailPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/team" element={<TeamPage />} />
       <Route path="/register" element={<RegisterPage />} />
