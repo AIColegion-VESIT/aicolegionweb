@@ -337,54 +337,42 @@ const EventCarousel = ({ images }) => {
 };
 
 // ─── Single Event Section ──────────────────────────────────────────────────────
+// ─── Single Event Section ──────────────────────────────────────────────────────
 const EventSection = ({ event, isFirst, isLast }) => {
+  const [isRevealed, setIsRevealed] = useState(isFirst);
   const sectionRef = useRef(null);
-  const leftRef    = useRef(null);
-  const rightRef   = useRef(null);
-  const nodeRef    = useRef(null);
-  const monthRef   = useRef(null);
-  const pillRef    = useRef(null);
-  const chipsRef   = useRef([]);
-  const statsRef   = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const trigger = { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none reverse' };
-      const easeCustom = 'power2.out';
+    if (isRevealed) return; // Persistent: once revealed, stays revealed permanently
 
-      // Month label
-      gsap.fromTo(monthRef.current, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 82%' } });
-      // Node
-      gsap.fromTo(nodeRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { ...trigger, start: 'top 80%' } });
-      // Category pill
-      gsap.fromTo(pillRef.current, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 78%' } });
-      // Left card
-      gsap.fromTo(leftRef.current, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: easeCustom, scrollTrigger: trigger });
-      // Right card
-      gsap.fromTo(rightRef.current, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: easeCustom, scrollTrigger: trigger });
-      // Feature chips stagger
-      const chips = chipsRef.current.filter(Boolean);
-      if (chips.length) {
-        gsap.fromTo(chips, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 72%' } });
-      }
-      // Stats bar
-      gsap.fromTo(statsRef.current, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 70%' } });
+    const el = sectionRef.current;
+    if (!el) return;
 
-      // Node pulse on center-viewport
-      ScrollTrigger.create({
-        trigger: nodeRef.current,
-        start: 'top 55%',
-        onEnter: () => gsap.fromTo(nodeRef.current, { scale: 1 }, { scale: 1.35, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.inOut' }),
-      });
+    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setIsRevealed(true);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px',
+        }
+      );
 
-      // Fade out when scrolling past
-      gsap.to([leftRef.current, rightRef.current], {
-        opacity: 0.22, scale: 0.98,
-        scrollTrigger: { trigger: sectionRef.current, start: 'bottom 42%', end: 'bottom -10%', scrub: 1 },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+      observer.observe(el);
+
+      return () => {
+        observer.disconnect();
+      };
+    } else {
+      setIsRevealed(true);
+    }
+  }, [isRevealed]);
 
   const isUpcoming = event.status === 'upcoming';
 
@@ -405,8 +393,17 @@ const EventSection = ({ event, isFirst, isLast }) => {
     >
       {/* ── LEFT: Event Detail Card ──────────────────────────────────── */}
       <div
-        ref={leftRef}
-        style={{ paddingRight: '32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '18px' }}
+        style={{
+          paddingRight: '32px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: '18px',
+          opacity: isRevealed ? 1 : 0,
+          transform: isRevealed ? 'translateX(0)' : 'translateX(-45px)',
+          transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
+          willChange: 'opacity, transform',
+        }}
       >
         {/* Date badge + category pill */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -446,8 +443,18 @@ const EventSection = ({ event, isFirst, isLast }) => {
           {event.features.map(({ icon: Icon, label, color, bg }, fi) => (
             <Glass
               key={label}
-              ref={el => chipsRef.current[fi] = el}
-              style={{ padding: '11px 14px', display: 'flex', alignItems: 'center', gap: '10px', borderRadius: '11px', cursor: 'default', transition: 'background 0.2s, border-color 0.2s' }}
+              style={{
+                padding: '11px 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                borderRadius: '11px',
+                cursor: 'default',
+                transition: 'background 0.2s, border-color 0.2s, opacity 0.5s ease, transform 0.5s ease',
+                transitionDelay: isRevealed ? `${0.1 + fi * 0.06}s` : '0s',
+                opacity: isRevealed ? 1 : 0,
+                transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
+              }}
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.07)'; e.currentTarget.style.borderColor = `${color}44`; }}
               onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'; }}
             >
@@ -460,7 +467,16 @@ const EventSection = ({ event, isFirst, isLast }) => {
         </div>
 
         {/* Stats bar */}
-        <Glass ref={statsRef} style={{ padding: '14px 20px', borderRadius: '12px' }}>
+        <Glass
+          style={{
+            padding: '14px 20px',
+            borderRadius: '12px',
+            opacity: isRevealed ? 1 : 0,
+            transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
+            transition: 'opacity 0.6s ease, transform 0.6s ease',
+            transitionDelay: isRevealed ? '0.3s' : '0s',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {event.stats.map(({ icon: Icon, value, label }, si) => (
               <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '9px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.07)' : 'none', paddingRight: si < event.stats.length - 1 ? '14px' : 0, paddingLeft: si > 0 ? '14px' : 0 }}>
@@ -498,7 +514,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
 
       {/* ── CENTER: Timeline Spine ────────────────────────────────────── */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-        {/* Full-height spine behind everything */}
+        {/* Full-height spine behind everything - ALWAYS continuously visible */}
         <div aria-hidden="true" style={{
           position: 'absolute', top: 0, bottom: 0, width: '2px',
           background: isFirst
@@ -512,17 +528,39 @@ const EventSection = ({ event, isFirst, isLast }) => {
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', position: 'relative', zIndex: 1 }}>
           {/* Month label */}
           <span
-            ref={monthRef}
-            style={{ fontSize: '0.52rem', fontWeight: 800, color: 'rgba(0,229,255,0.72)', letterSpacing: '0.14em', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.4, maxWidth: '72px', wordBreak: 'break-word' }}
+            style={{
+              fontSize: '0.52rem',
+              fontWeight: 800,
+              color: 'rgba(0,229,255,0.72)',
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              textAlign: 'center',
+              lineHeight: 1.4,
+              maxWidth: '72px',
+              wordBreak: 'break-word',
+              opacity: isRevealed ? 1 : 0,
+              transform: isRevealed ? 'translateY(0)' : 'translateY(-10px)',
+              transition: 'opacity 0.5s ease, transform 0.5s ease',
+            }}
           >
             {event.monthLabel}
           </span>
           {/* Short connector */}
           <div style={{ width: '2px', height: '18px', background: 'rgba(0,229,255,0.4)' }} />
-          {/* Glowing node */}
+          {/* Glowing node - pulses independently, smoothly transitions in */}
           <div
-            ref={nodeRef}
-            style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 0 3px rgba(0,229,255,0.15), 0 0 18px rgba(0,229,255,0.70)', flexShrink: 0, position: 'relative' }}
+            style={{
+              width: '14px',
+              height: '14px',
+              borderRadius: '50%',
+              background: '#00E5FF',
+              boxShadow: '0 0 0 3px rgba(0,229,255,0.15), 0 0 18px rgba(0,229,255,0.70)',
+              flexShrink: 0,
+              position: 'relative',
+              opacity: isRevealed ? 1 : 0.4,
+              transform: isRevealed ? 'scale(1)' : 'scale(0.6)',
+              transition: 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+            }}
           >
             <div className="etd-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(0,229,255,0.35)' }} />
           </div>
@@ -530,8 +568,16 @@ const EventSection = ({ event, isFirst, isLast }) => {
           <div style={{ width: '2px', height: '8px', background: 'rgba(0,229,255,0.4)' }} />
           {/* Category pill */}
           <Glass
-            ref={pillRef}
-            style={{ padding: '7px 9px', borderRadius: '9px', textAlign: 'center', border: '1px solid rgba(0,229,255,0.18)', maxWidth: '72px' }}
+            style={{
+              padding: '7px 9px',
+              borderRadius: '9px',
+              textAlign: 'center',
+              border: '1px solid rgba(0,229,255,0.18)',
+              maxWidth: '72px',
+              opacity: isRevealed ? 1 : 0,
+              transform: isRevealed ? 'scale(1)' : 'scale(0.85)',
+              transition: 'opacity 0.5s ease, transform 0.5s ease',
+            }}
           >
             <p style={{ fontSize: '0.5rem', fontWeight: 700, color: '#00E5FF', margin: 0, lineHeight: 1.4, wordBreak: 'break-word' }}>◈ {event.category}</p>
             <p style={{ fontSize: '0.46rem', color: 'rgba(148,163,184,0.62)', margin: '3px 0 0', lineHeight: 1.3 }}>
@@ -543,8 +589,17 @@ const EventSection = ({ event, isFirst, isLast }) => {
 
       {/* ── RIGHT: Carousel + Quote ───────────────────────────────────── */}
       <div
-        ref={rightRef}
-        style={{ paddingLeft: '32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '16px' }}
+        style={{
+          paddingLeft: '32px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: '16px',
+          opacity: isRevealed ? 1 : 0,
+          transform: isRevealed ? 'translateX(0)' : 'translateX(45px)',
+          transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
+          willChange: 'opacity, transform',
+        }}
       >
         <EventCarousel images={event.images} />
         {/* Quote card */}
