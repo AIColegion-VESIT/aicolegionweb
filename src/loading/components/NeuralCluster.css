@@ -1,6 +1,6 @@
 /* src/loading/components/NeuralCluster.css */
 
-/* ─── Root container ─────────────────────────────────────────────────────── */
+/* ─── Root: fills the entire screen as a background layer ───────────────── */
 .nc-root {
   position: absolute;
   inset: 0;
@@ -9,80 +9,80 @@
   z-index: 0;
 }
 
-/* ─── Ambient vignette ───────────────────────────────────────────────────── */
-.nc-vignette {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 70% at 70% 45%, transparent 30%, #0A0514 85%);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* ─── Cluster image ──────────────────────────────────────────────────────── */
+/* ─── The cluster image ─────────────────────────────────────────────────── */
+/* Fills the full viewport. mix-blend-mode:screen removes the white bg.
+   Edge-fade is achieved with a CSS mask gradient, not a vignette div.     */
 .nc-image {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fills every pixel of the viewport */
+  object-position: center;
 
-  /* Desktop: cluster takes up right ~60% of screen, slightly behind center */
-  width: clamp(520px, 60vw, 960px);
-  height: auto;
-  top: 50%;
-  right: -4vw;
-  transform: translateY(-48%);
-
-  /* Start invisible; opacity is driven by JS GSAP animation */
+  /* Start invisible; GSAP drives opacity */
   opacity: 0;
 
-  /* Dark background means we want the white "paper" gone — screen blend
-     makes the transparent-on-white image look transparent-on-dark */
+  /* screen blend drops the white paper, leaving only the glowing network */
   mix-blend-mode: screen;
 
-  /* Hue-rotate slightly toward blue/violet to match the dark palette */
+  /* Shift palette into deep blue/violet to match the reference.
+     The source image is already blue/purple so we nudge it colder. */
   filter:
-    hue-rotate(200deg)
-    saturate(1.4)
-    brightness(0.95)
-    contrast(1.1);
+    hue-rotate(210deg)
+    saturate(1.5)
+    brightness(0.85)
+    contrast(1.15);
 
-  /* GPU layer hint */
-  will-change: opacity, transform;
+  /* Fade toward all four edges using a radial mask.
+     Center stays bright; perimeter dissolves into the dark bg. */
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 75% at 55% 50%,
+    black 20%,
+    rgba(0,0,0,0.7) 50%,
+    rgba(0,0,0,0.15) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 75% at 55% 50%,
+    black 20%,
+    rgba(0,0,0,0.7) 50%,
+    rgba(0,0,0,0.15) 75%,
+    transparent 100%
+  );
+
+  will-change: opacity;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* ─── Glow halo behind the cluster ──────────────────────────────────────── */
+/* ─── Ambient glow halo (behind the cluster center) ────────────────────── */
 .nc-halo {
   position: absolute;
-
-  width: clamp(380px, 48vw, 720px);
-  height: clamp(280px, 36vw, 540px);
-
-  top: 50%;
-  right: 2vw;
-  transform: translateY(-50%);
-
-  border-radius: 50%;
+  inset: 0;
   background: radial-gradient(
-    ellipse at center,
-    rgba(99, 102, 241, 0.18) 0%,
-    rgba(139, 92, 246, 0.10) 40%,
+    ellipse 55% 50% at 55% 50%,
+    rgba(56, 100, 240, 0.12) 0%,
+    rgba(120, 60, 220, 0.07) 45%,
     transparent 70%
   );
-  filter: blur(40px);
+  filter: blur(60px);
   opacity: 0;
   will-change: opacity;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .nc-halo--pulse {
-  animation: nc-halo-breathe 3.5s ease-in-out infinite;
+  animation: nc-halo-breathe 4s ease-in-out infinite;
 }
 
 @keyframes nc-halo-breathe {
-  0%, 100% { opacity: 0.6; transform: translateY(-50%) scale(1); }
-  50%       { opacity: 1.0; transform: translateY(-50%) scale(1.06); }
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%       { opacity: 0.90; transform: scale(1.04); }
 }
 
-/* ─── Scanlines ──────────────────────────────────────────────────────────── */
+/* ─── Very subtle scanlines for depth ──────────────────────────────────── */
 .nc-scanlines {
   position: absolute;
   inset: 0;
@@ -90,63 +90,36 @@
     to bottom,
     transparent,
     transparent 3px,
-    rgba(0, 0, 0, 0.04) 3px,
-    rgba(0, 0, 0, 0.04) 4px
+    rgba(0, 0, 0, 0.03) 3px,
+    rgba(0, 0, 0, 0.03) 4px
   );
   pointer-events: none;
   z-index: 3;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
-/* ─── Tablet ─────────────────────────────────────────────────────────────── */
-@media (max-width: 1023px) and (min-width: 640px) {
-  .nc-image {
-    width: clamp(380px, 72vw, 620px);
-    right: -8vw;
-    top: 44%;
-  }
-
-  .nc-halo {
-    width: clamp(300px, 60vw, 520px);
-    height: clamp(220px, 44vw, 380px);
-    right: -2vw;
-  }
-
-  .nc-vignette {
-    background:
-      radial-gradient(ellipse 55% 65% at 72% 42%, transparent 25%, #0A0514 80%);
-  }
-}
-
-/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+/* ─── Mobile: shift mask center to work with top cluster position ───────── */
 @media (max-width: 639px) {
   .nc-image {
-    width: clamp(280px, 92vw, 440px);
-    top: 8%;
-    right: 50%;
-    transform: translateX(50%);
-    /* Center the cluster above the text on mobile */
-  }
-
-  .nc-halo {
-    width: clamp(200px, 80vw, 380px);
-    height: clamp(160px, 60vw, 300px);
-    top: 22%;
-    right: 50%;
-    transform: translateX(50%);
-  }
-
-  .nc-vignette {
-    background:
-      radial-gradient(ellipse 80% 50% at 50% 30%, transparent 20%, #0A0514 72%),
-      linear-gradient(to bottom, transparent 50%, #0A0514 80%);
+    object-position: center 30%;
+    -webkit-mask-image: radial-gradient(
+      ellipse 100% 60% at 50% 35%,
+      black 15%,
+      rgba(0,0,0,0.6) 50%,
+      rgba(0,0,0,0.1) 75%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 100% 60% at 50% 35%,
+      black 15%,
+      rgba(0,0,0,0.6) 50%,
+      rgba(0,0,0,0.1) 75%,
+      transparent 100%
+    );
   }
 }
 
-/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .nc-halo--pulse {
-    animation: none;
-    opacity: 0.6;
-  }
+  .nc-halo--pulse { animation: none; opacity: 0.55; }
 }
