@@ -56,7 +56,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: '20th & 21st August 2025',
     monthLabel: 'AUGUST · 2025',
-    title: 'MIND MESH',
+    title: 'Mind Mesh',
     subtitle: 'AI MEMORY ENGINE WORKSHOP',
     category: 'The RAG Workshop',
     description: 'A hands-on workshop on Agentic RAG where participants explored RAG concepts, embeddings, vector databases, and built real-world projects with PDF loaders, retrievers, live chat systems, and collaborative AI agents for complex tasks.',
@@ -83,7 +83,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'Mid 2025',
     monthLabel: 'MID · 2025',
-    title: 'NVIDIA DL FUNDAMENTALS',
+    title: 'NVIDIA DL Fundamentals',
     subtitle: 'DEEP LEARNING CERTIFICATION WORKSHOP',
     category: 'NVIDIA Workshop',
     description: 'Held with the AI & DS Department, this NVIDIA-certified workshop for TE AI & DS students covered deep learning concepts, CNNs, PyTorch, transfer learning, and NLP. Students built a hands-on fruit classification project and earned recognized certification.',
@@ -110,7 +110,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'March 2025',
     monthLabel: 'MARCH · 2025',
-    title: 'HACK-AI-THON 3',
+    title: 'Hack-AI-Thon 3',
     subtitle: 'AI / ML HACKATHON 3.0',
     category: 'Hackathon 3.0',
     description: 'An AI/ML hackathon with two advanced tracks: The AI Entity Awakens — real-time voice, text, and avatar interaction — and The AI Sentinel of Knowledge — ERP-integrated intelligent knowledge bots. Teams competed across abstract, prototype, and jury presentation rounds.',
@@ -137,7 +137,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'February 2025',
     monthLabel: 'FEBRUARY · 2025',
-    title: 'SKILL DEV PROGRAM',
+    title: 'Skill Dev Program',
     subtitle: 'FLUTTER & SUPABASE MOBILE BOOTCAMP',
     category: 'Flutter & Supabase',
     description: 'A two-day mobile app development workshop covering Flutter UI/UX design and Supabase backend integration. Students built a fully functional expense tracker from scratch, learning the complete process from design to deployment of scalable mobile apps.',
@@ -164,7 +164,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'January 2025',
     monthLabel: 'JANUARY · 2025',
-    title: 'WINTER SCHOOL',
+    title: 'Winter School',
     subtitle: 'ML FOUNDATIONS BOOTCAMP',
     category: 'ML Foundation',
     description: "A two-day Machine Learning workshop covering Regression, Classification, and Clustering through hands-on projects: laptop price prediction and a Spotify song recommender. Beginner-friendly, certified sessions that built confidence in building and deploying ML models.",
@@ -191,7 +191,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'January 2025',
     monthLabel: 'JANUARY · 2025',
-    title: 'CLASH OF CODERS',
+    title: 'Clash of Coders',
     subtitle: 'DSA CODING CONTEST ON HACKERRANK',
     category: 'DSA Coding Contest',
     description: 'A competitive DSA coding contest on HackerRank for AI & DS students, strengthening problem-solving, DSA fundamentals, and interview preparation. Easy-to-medium challenges in a competitive arena, with Certificates of Achievement for top performers.',
@@ -218,7 +218,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'October 2024',
     monthLabel: 'OCTOBER · 2024',
-    title: 'VIRTUAL MINDS',
+    title: 'Virtual Minds',
     subtitle: 'AI AGENT DEVELOPMENT WORKSHOP',
     category: 'AI Agent Workshop',
     description: "Participants explored AI agent fundamentals, Crew AI, and how agents differ from conversational AI. Through hands-on projects with multiple LLMs and tools, attendees gained practical experience building real-world AI agent pipelines and applications.",
@@ -245,7 +245,7 @@ const EVENTS = [
     status: 'past',
     dateBadge: 'September 2024',
     monthLabel: 'SEPTEMBER · 2024',
-    title: 'SUCCESS DIARIES',
+    title: 'Success Diaries',
     subtitle: 'CAREER GUIDANCE & ROADMAP SESSION',
     category: 'Career Guidance',
     description: 'An interactive guidance session with final-year speakers sharing career paths: GSoC, GATE, and placements. Participants gained resume strategies, portfolio building tips, and interview preparation through a highly engaging Q&A with senior students and alumni.',
@@ -397,13 +397,13 @@ const EventSection = ({ event, isFirst, isLast }) => {
     <section
       ref={sectionRef}
       style={{
-        minHeight: '100vh',
+        minHeight: isFirst ? 'auto' : '100vh',
         display: 'grid',
         gridTemplateColumns: '1fr 48px 1fr',
         alignItems: 'stretch',
         maxWidth: '1380px',
         margin: '0 auto',
-        padding: '72px 40px',
+        padding: isFirst ? '16px 40px 56px' : '56px 40px',
         boxSizing: 'border-box',
         position: 'relative',
       }}
@@ -625,10 +625,10 @@ export default function EventsDashboardPage() {
           <div style={{ position: 'absolute', bottom: '-140px', left: '-180px', width: '640px', height: '640px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%)', filter: 'blur(70px)' }} />
         </div>
 
-        {/* ── Page header (Center-aligned, concise, bold script font) ──── */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '56px 24px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 8px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h1 style={{
-            fontSize: 'clamp(2.6rem, 5vw, 4.2rem)',
+            fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
             fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
             fontWeight: 400,
             lineHeight: 1.15,
@@ -638,9 +638,14 @@ export default function EventsDashboardPage() {
           }}>
             Events &amp; Workshops
           </h1>
-          <p style={{ marginTop: '10px', fontSize: '0.9rem', color: '#94A3B8', maxWidth: '520px', lineHeight: 1.6 }}>
+          <p style={{ marginTop: '8px', fontSize: '0.9rem', color: '#94A3B8', maxWidth: '520px', lineHeight: 1.6 }}>
             A complete timeline of AI CoLegion workshops, hackathons, and masterclasses.
           </p>
+          {/* Subtle glowing connector to timeline spine */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '14px', gap: '3px' }}>
+            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 10px rgba(0,229,255,0.85)' }} />
+            <div style={{ width: '2px', height: '22px', background: 'linear-gradient(to bottom, rgba(0,229,255,0.7), rgba(0,229,255,0.25))' }} />
+          </div>
         </div>
 
         {/* ── Timeline sections ───────────────────────────────────────── */}
