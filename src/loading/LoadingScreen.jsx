@@ -72,210 +72,225 @@ const LoadingScreen = ({ onComplete }) => {
     const tl = gsap.timeline();
     tlRef.current = tl;
 
-    // ── Hard initial state (GSAP controls everything from here) ────────────
+    // ── Hard initial state — everything invisible from frame zero ──────────
     tl.set(root, { opacity: 1, y: 0 });
-    tl.set('.nc-image',        { opacity: 0,   scale: 1.045, filter: 'blur(4px)' });
+    tl.set('.nc-image',        { opacity: 0,   scale: 1.05, filter: 'blur(5px)' });
     tl.set('.nc-halo',         { opacity: 0 });
-    tl.set('#ll-wordmark',     { opacity: 0,   y: 12 });
-    tl.set('#ll-overline',     { opacity: 0,   y: 7,  filter: 'blur(3px)' });
-    tl.set('#loading-tagline', { opacity: 0,   y: 5,  filter: 'blur(2px)' });
+    tl.set('#ll-wordmark',     { opacity: 0,   y: 14 });
+    tl.set('#ll-overline',     { opacity: 0,   y: 8,  filter: 'blur(3px)' });
+    tl.set('#loading-tagline', { opacity: 0,   y: 6,  filter: 'blur(2px)' });
     tl.set('#loading-progress-bar', { opacity: 0 });
     tl.set('.ls-particle--1',  { opacity: 0 });
     tl.set('.ls-particle--2',  { opacity: 0 });
 
-    // ── 0.15s — First signals: cluster ghost-in ────────────────────────────
-    tl.to('.nc-image', {
-      opacity: 0.10,
-      scale:   1.030,
-      filter:  'blur(2.8px)',
-      duration: 0.55,
-      ease:    'sine.in',
-    }, 0.15 * ts);
+    // ══════════════════════════════════════════════════════════════════
+    //  PHASE 1 — Background awakens (0.45s – 1.80s)
+    //  Pure black until 0.45s, then the cluster very gradually emerges.
+    // ══════════════════════════════════════════════════════════════════
 
-    // ── 0.30s — Neural structure emerges ──────────────────────────────────
+    // 0.45s — First whisper of the cluster (almost invisible)
     tl.to('.nc-image', {
-      opacity: 0.28,
-      scale:   1.018,
-      filter:  'blur(1.8px)',
-      duration: 0.62,
+      opacity: 0.08,
+      scale:   1.038,
+      filter:  'blur(3.8px)',
+      duration: 0.75,
+      ease:    'sine.in',
+    }, 0.45 * ts);
+
+    // 0.80s — Particles begin to emerge, structure more readable
+    tl.to('.nc-image', {
+      opacity: 0.24,
+      scale:   1.022,
+      filter:  'blur(2.4px)',
+      duration: 0.80,
       ease:    'sine.inOut',
-    }, 0.30 * ts);
+    }, 0.80 * ts);
 
     tl.to('.nc-halo', {
-      opacity: 0.22,
-      duration: 0.80,
+      opacity: 0.18,
+      duration: 1.0,
       ease: 'power1.in',
-    }, 0.30 * ts);
+    }, 0.80 * ts);
 
-    // ── 0.50s — Progress appears; particle #1 begins its drift ────────────
+    // 1.10s — Progress bar drifts in; particle 1 begins its journey
     tl.to('#loading-progress-bar', {
       opacity: 1,
-      duration: 0.55,
-      ease: 'power1.out',
-    }, 0.50 * ts);
-
-    // Particle 1: lower-left → drifts right and slightly upward
-    tl.to('.ls-particle--1', {
-      opacity: 1,
-      duration: 0.50,
-      ease: 'sine.in',
-    }, 0.50 * ts);
-    tl.to('.ls-particle--1', {
-      x: '24vw',
-      y: '-11vh',
-      duration: 2.10,
-      ease: 'power1.inOut',
-    }, 0.50 * ts);
-    tl.to('.ls-particle--1', {
-      opacity: 0,
-      duration: 0.70,
-      ease: 'sine.out',
-    }, 1.60 * ts);
-
-    tl.to('#lp-fill', {
-      width: '28%',
-      duration: 0.70,
-      ease: 'sine.inOut',
-    }, 0.50 * ts);
-
-    // ── 0.70s — Cluster more visible ──────────────────────────────────────
-    tl.to('.nc-image', {
-      opacity: 0.54,
-      scale:   1.008,
-      filter:  'blur(0.9px)',
       duration: 0.65,
-      ease:    'sine.inOut',
-    }, 0.70 * ts);
-
-    tl.to('#lp-fill', {
-      width: '44%',
-      duration: 0.55,
-      ease: 'sine.inOut',
-    }, 0.70 * ts);
-
-    // ── 0.90s — AiCoLegion begins materialising ───────────────────────────
-    // Stage A: ghost-in at low opacity, still displaced
-    tl.to('#ll-wordmark', {
-      opacity: 0.20,
-      y:       6,
-      duration: 0.55,
-      ease:    'power1.out',
-    }, 0.90 * ts);
-
-    // ── 1.10s — Logo reaches primary visibility ───────────────────────────
-    // Stage B: settle to full opacity and position; cluster sharpens
-    tl.to('#ll-wordmark', {
-      opacity: 1,
-      y:       0,
-      duration: 0.70,
-      ease:    'power2.out',
+      ease: 'power1.out',
     }, 1.10 * ts);
 
+    // Particle 1: lower-left → slowly right and slightly upward (3s journey)
+    tl.to('.ls-particle--1', {
+      opacity: 1,
+      duration: 0.60,
+      ease: 'sine.in',
+    }, 1.10 * ts);
+    tl.to('.ls-particle--1', {
+      x: '26vw',
+      y: '-12vh',
+      duration: 3.00,
+      ease: 'power1.inOut',
+    }, 1.10 * ts);
+    tl.to('.ls-particle--1', {
+      opacity: 0,
+      duration: 0.85,
+      ease: 'sine.out',
+    }, 2.80 * ts);
+
+    tl.to('#lp-fill', {
+      width: '24%',
+      duration: 0.90,
+      ease: 'sine.inOut',
+    }, 1.10 * ts);
+
+    // 1.40s — Cluster settles into mid-opacity
+    tl.to('.nc-image', {
+      opacity: 0.50,
+      scale:   1.010,
+      filter:  'blur(1.2px)',
+      duration: 0.80,
+      ease:    'sine.inOut',
+    }, 1.40 * ts);
+
+    tl.to('#lp-fill', {
+      width: '40%',
+      duration: 0.65,
+      ease: 'sine.inOut',
+    }, 1.40 * ts);
+
+    // ══════════════════════════════════════════════════════════════════
+    //  PHASE 2 — Identity emerges (1.80s – 2.50s)
+    //  AiCoLegion materialises gradually.
+    // ══════════════════════════════════════════════════════════════════
+
+    // 1.80s — Wordmark ghost-in: very faint, still displaced
+    tl.to('#ll-wordmark', {
+      opacity: 0.18,
+      y:       7,
+      duration: 0.65,
+      ease:    'power1.out',
+    }, 1.80 * ts);
+
+    // 2.05s — Cluster sharpens fully; wordmark comes to life
     tl.to('.nc-image', {
       opacity: 0.74,
       scale:   1.0,
       filter:  'blur(0px)',
-      duration: 0.70,
+      duration: 0.80,
       ease:    'sine.out',
-    }, 1.10 * ts);
+    }, 2.05 * ts);
 
-    tl.to('#lp-fill', {
-      width: '60%',
-      duration: 0.50,
-      ease: 'sine.inOut',
-    }, 1.10 * ts);
-
-    // ── 1.25s — Overline appears with subtle blur→sharp ───────────────────
-    tl.to('#ll-overline', {
+    tl.to('#ll-wordmark', {
       opacity: 1,
       y:       0,
-      filter:  'blur(0px)',
-      duration: 0.55,
-      ease:    'power1.out',
-    }, 1.25 * ts);
+      duration: 0.80,
+      ease:    'power2.out',
+    }, 2.05 * ts);
 
     tl.to('#lp-fill', {
-      width: '74%',
-      duration: 0.40,
+      width: '58%',
+      duration: 0.60,
       ease: 'sine.inOut',
-    }, 1.25 * ts);
+    }, 2.05 * ts);
 
-    // ── 1.40s — Tagline appears ───────────────────────────────────────────
-    tl.to('#loading-tagline', {
+    // 2.25s — Overline drifts in (blur → sharp)
+    tl.to('#ll-overline', {
       opacity: 1,
       y:       0,
       filter:  'blur(0px)',
       duration: 0.65,
       ease:    'power1.out',
-    }, 1.40 * ts);
+    }, 2.25 * ts);
+
+    tl.to('#lp-fill', {
+      width: '73%',
+      duration: 0.48,
+      ease: 'sine.inOut',
+    }, 2.25 * ts);
+
+    // ══════════════════════════════════════════════════════════════════
+    //  PHASE 3 — Completion (2.45s – 2.70s)
+    //  Tagline, particle 2, progress 100%, brief stillness.
+    // ══════════════════════════════════════════════════════════════════
+
+    // 2.45s — Tagline drifts in (blur → sharp)
+    tl.to('#loading-tagline', {
+      opacity: 1,
+      y:       0,
+      filter:  'blur(0px)',
+      duration: 0.70,
+      ease:    'power1.out',
+    }, 2.45 * ts);
 
     tl.to('#lp-fill', {
       width: '86%',
-      duration: 0.45,
+      duration: 0.50,
       ease: 'sine.inOut',
-    }, 1.40 * ts);
+    }, 2.45 * ts);
 
-    // ── 1.50s — Particle #2 begins its drift ──────────────────────────────
-    // upper-right → drifts slowly left and slightly downward
+    // 2.50s — Particle 2 begins drift (upper-right → left and down)
     tl.to('.ls-particle--2', {
       opacity: 1,
-      duration: 0.48,
+      duration: 0.55,
       ease: 'sine.in',
-    }, 1.50 * ts);
+    }, 2.50 * ts);
     tl.to('.ls-particle--2', {
-      x: '-22vw',
-      y:  '9vh',
-      duration: 2.30,
+      x: '-24vw',
+      y:  '10vh',
+      duration: 2.80,
       ease: 'power1.inOut',
-    }, 1.50 * ts);
+    }, 2.50 * ts);
     tl.to('.ls-particle--2', {
       opacity: 0,
-      duration: 0.85,
+      duration: 1.0,
       ease: 'sine.out',
-    }, 2.30 * ts);
+    }, 3.80 * ts);
 
-    // ── 1.70s — Progress completes; halo begins breathing ─────────────────
+    // 2.62s — Progress bar fills to 100%
     tl.to('#lp-fill', {
       width: '100%',
-      duration: 0.30,
+      duration: 0.35,
       ease: 'power1.out',
-    }, 1.70 * ts);
+    }, 2.62 * ts);
 
     tl.call(() => {
       document.querySelector('.nc-halo')?.classList.add('nc-halo--pulse');
-    }, [], 1.70 * ts);
+    }, [], 2.62 * ts);
 
-    // ── 1.80s — Pre-curtain: fade progress bar out, add atmospheric mask ──
+    // ══════════════════════════════════════════════════════════════════
+    //  PHASE 4 — Curtain rises (2.70s → 3.60s)
+    //  Progress bar fades, atmospheric mask activates, panel slides up.
+    // ══════════════════════════════════════════════════════════════════
+
+    // 2.70s — Progress bar fades out
     tl.to('#loading-progress-bar', {
       opacity: 0,
-      duration: 0.22,
+      duration: 0.25,
       ease: 'power1.in',
-    }, 1.80 * ts);
+    }, 2.70 * ts);
 
-    // Apply atmospheric bottom-edge mask just before curtain rises
+    // Atmospheric bottom-edge mask applied just before the slide
     tl.call(() => {
       root.classList.add('ls-curtain');
-    }, [], 1.83 * ts);
+    }, [], 2.74 * ts);
 
-    // ── 1.85–2.45s — Curtain rises: loading screen slides upward ──────────
-    // Bottom corners round out simultaneously as the slide begins,
-    // giving the rising panel a cinematic curved bottom edge.
+    // 2.76s — Bottom corners round out as the panel starts to lift
     tl.to(root, {
       borderBottomLeftRadius:  '28px',
       borderBottomRightRadius: '28px',
-      duration: 0.30,
+      duration: 0.35,
       ease: 'power2.out',
-    }, 1.85 * ts);
+    }, 2.76 * ts);
 
+    // 2.76s — Curtain: loading panel slides upward over 0.90s
     tl.to(root, {
       y:        '-100%',
-      duration: 0.72,
+      duration: 0.90,
       ease:     'power2.inOut',
       onComplete: () => {
-        // Unmount the loading screen from React once it's fully off-screen
         onComplete?.();
       },
-    }, 1.85 * ts);
+    }, 2.76 * ts);
 
     return () => { tl.kill(); };
   }, [onComplete]);
@@ -294,6 +309,11 @@ const LoadingScreen = ({ onComplete }) => {
       {/* Independent drift particles — z-index 6 */}
       <div className="ls-particle ls-particle--1" aria-hidden="true" />
       <div className="ls-particle ls-particle--2" aria-hidden="true" />
+
+      {/* CSS micro-clusters — autonomous drift animations, mix-blend-mode: screen */}
+      <div className="ls-cluster ls-cluster--a" aria-hidden="true" />
+      <div className="ls-cluster ls-cluster--b" aria-hidden="true" />
+      <div className="ls-cluster ls-cluster--c" aria-hidden="true" />
 
       {/* Corner interface markers */}
       <CornerMarker pos="tl" />
