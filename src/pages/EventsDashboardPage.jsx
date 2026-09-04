@@ -157,9 +157,8 @@ const EVENTS = [
     quote: 'From idea to app in two days — the power of modern mobile development stacks.',
     attribution: "AI Colegion Events '25",
     images: [
-      { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80', alt: 'Skill Dev Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&auto=format&fit=crop&q=80', alt: 'Workshop', caption: 'Workshop Session' },
-      { url: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&auto=format&fit=crop&q=80', alt: 'App Demo', caption: 'App Demos' },
+      { url: '/events/skill-dev-program-poster.png', alt: 'Skill Development Program Flutter Poster', caption: 'Event Poster' },
+      { url: '/events/skill-dev-program-workshop.png', alt: 'Skill Development Program Workshop Session', caption: 'Workshop Session' },
     ],
   },
   {

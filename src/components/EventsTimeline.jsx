@@ -128,12 +128,12 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
+        url: '/events/skill-dev-program-poster.png',
         alt: 'Skill Development Program Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&auto=format&fit=crop&q=80',
+        url: '/events/skill-dev-program-workshop.png',
         alt: 'Skill Development Program Photo'
       }
     ],
