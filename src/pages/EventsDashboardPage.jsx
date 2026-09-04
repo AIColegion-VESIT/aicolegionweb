@@ -459,39 +459,47 @@ const EventSection = ({ event, isFirst, isLast }) => {
           {event.description}
         </p>
 
-        {/* Feature chips */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '9px' }}>
+        {/* Feature chips (Higher visibility / opacity) */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
           {event.features.map(({ icon: Icon, label, color, bg }, fi) => (
-            <Glass
+            <div
               key={label}
               style={{
-                padding: '11px 14px',
+                padding: '12px 15px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '10px',
-                borderRadius: '11px',
+                gap: '11px',
+                borderRadius: '12px',
+                background: 'rgba(15, 23, 42, 0.80)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
                 cursor: 'default',
                 transition: 'background 0.2s, border-color 0.2s, opacity 0.5s ease, transform 0.5s ease',
                 transitionDelay: isRevealed ? `${0.1 + fi * 0.06}s` : '0s',
                 opacity: isRevealed ? 1 : 0,
                 transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.07)'; e.currentTarget.style.borderColor = `${color}44`; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'; }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(30, 41, 59, 0.90)'; e.currentTarget.style.borderColor = color; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.80)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)'; }}
             >
-              <div style={{ width: '30px', height: '30px', borderRadius: '7px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg }}>
-                <Icon size={15} color={color} />
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg, border: `1px solid ${color}33` }}>
+                <Icon size={16} color={color} />
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#CBD5E1', lineHeight: 1.3 }}>{label}</span>
-            </Glass>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#F1F5F9', lineHeight: 1.3 }}>{label}</span>
+            </div>
           ))}
         </div>
 
-        {/* Stats bar */}
-        <Glass
+        {/* Stats bar (Higher visibility / opacity) */}
+        <div
           style={{
-            padding: '14px 20px',
-            borderRadius: '12px',
+            padding: '15px 22px',
+            borderRadius: '13px',
+            background: 'rgba(15, 23, 42, 0.84)',
+            border: '1px solid rgba(255, 255, 255, 0.15)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
             opacity: isRevealed ? 1 : 0,
             transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
             transition: 'opacity 0.6s ease, transform 0.6s ease',
@@ -500,35 +508,63 @@ const EventSection = ({ event, isFirst, isLast }) => {
         >
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {event.stats.map(({ icon: Icon, value, label }, si) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '9px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.07)' : 'none', paddingRight: si < event.stats.length - 1 ? '14px' : 0, paddingLeft: si > 0 ? '14px' : 0 }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: 'rgba(0,229,255,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon size={13} color="#00E5FF" />
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.10)' : 'none', paddingRight: si < event.stats.length - 1 ? '16px' : 0, paddingLeft: si > 0 ? '16px' : 0 }}>
+                <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'rgba(0,229,255,0.12)', border: '1px solid rgba(0,229,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon size={14} color="#00E5FF" />
                 </div>
                 <div>
-                  <p style={{ fontSize: '1rem', fontWeight: 800, color: '#F1F5F9', margin: 0, lineHeight: 1 }}>{value}</p>
-                  <p style={{ fontSize: '0.6rem', color: '#64748B', margin: 0, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</p>
+                  <p style={{ fontSize: '1.05rem', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1 }}>{value}</p>
+                  <p style={{ fontSize: '0.62rem', color: '#94A3B8', margin: 0, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</p>
                 </div>
               </div>
             ))}
           </div>
-        </Glass>
+        </div>
 
-        {/* CTAs */}
+        {/* CTAs (No glowing effect, simple normal button with clean hover overlay) */}
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <a
             href="#"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 22px', borderRadius: '999px', background: 'linear-gradient(135deg, #00E5FF, #0EA5E9)', color: '#0B0F1A', fontWeight: 700, fontSize: '0.8125rem', textDecoration: 'none', letterSpacing: '0.02em', boxShadow: '0 0 20px rgba(0,229,255,0.32)', transition: 'box-shadow 0.25s, transform 0.2s' }}
-            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 36px rgba(0,229,255,0.55)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(0,229,255,0.32)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '11px 24px',
+              borderRadius: '999px',
+              background: '#00E5FF',
+              color: '#0B0F1A',
+              fontWeight: 700,
+              fontSize: '0.8125rem',
+              textDecoration: 'none',
+              letterSpacing: '0.02em',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'background 0.2s ease, transform 0.2s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = '#38BDF8'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = '#00E5FF'; }}
           >
             View Gallery <ArrowRight size={14} />
           </a>
           <button
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 22px', borderRadius: '11px', background: 'rgba(255,255,255,0.04)', border: '1.5px solid rgba(255,255,255,0.12)', color: '#CBD5E1', fontWeight: 600, fontSize: '0.8125rem', cursor: 'pointer', transition: 'background 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '11px 22px',
+              borderRadius: '11px',
+              background: 'rgba(15, 23, 42, 0.80)',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
+              color: '#F1F5F9',
+              fontWeight: 600,
+              fontSize: '0.8125rem',
+              cursor: 'pointer',
+              transition: 'background 0.2s ease, border-color 0.2s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.80)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)'; }}
           >
-            <FileText size={13} /> Event Resources
+            <FileText size={14} /> Event Resources
           </button>
         </div>
       </div>
