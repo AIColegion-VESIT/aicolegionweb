@@ -373,6 +373,37 @@ const EventSection = ({ event, isFirst, isLast }) => {
       setIsRevealed(true);
     }
   }, [isRevealed]);
+    const ctx = gsap.context(() => {
+      const trigger = { trigger: sectionRef.current, start: 'top 85%', once: true };
+      const easeCustom = 'power2.out';
+
+      // Month label
+      gsap.fromTo(monthRef.current, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 88%' } });
+      // Node
+      gsap.fromTo(nodeRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { ...trigger, start: 'top 86%' } });
+      // Category pill
+      gsap.fromTo(pillRef.current, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 85%' } });
+      // Left card
+      gsap.fromTo(leftRef.current, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: easeCustom, scrollTrigger: trigger });
+      // Right card
+      gsap.fromTo(rightRef.current, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: easeCustom, scrollTrigger: trigger });
+      // Feature chips stagger
+      const chips = chipsRef.current.filter(Boolean);
+      if (chips.length) {
+        gsap.fromTo(chips, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 80%' } });
+      }
+      // Stats bar
+      gsap.fromTo(statsRef.current, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: easeCustom, scrollTrigger: { ...trigger, start: 'top 78%' } });
+
+      // Node pulse on center-viewport
+      ScrollTrigger.create({
+        trigger: nodeRef.current,
+        start: 'top 55%',
+        onEnter: () => gsap.fromTo(nodeRef.current, { scale: 1 }, { scale: 1.35, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.inOut' }),
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   const isUpcoming = event.status === 'upcoming';
 

@@ -173,6 +173,105 @@ a {
   position: relative;
 }
 
+/* Static artwork with SVG clockwork overlays. */
+.mandala-gears {
+  background: #0A0514;
+  border: 1px solid #2A1F45;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.mandala-gears-bar {
+  align-items: center;
+  border-bottom: 1px solid #2A1F45;
+  color: #6B6680;
+  display: flex;
+  font-family: Inter, var(--font-primary);
+  font-size: 11px;
+  font-weight: 500;
+  justify-content: space-between;
+  letter-spacing: 0.12em;
+  padding: 10px 16px;
+  text-transform: uppercase;
+}
+
+.mandala-gears-stage {
+  aspect-ratio: 16 / 9;
+  background: #0A0514;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.mandala-vector,
+.mandala-vector svg {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.mandala-vector { pointer-events: none; z-index: 0; }
+.mandala-vector svg { display: block; }
+.mandala-vector [data-motion-ring] { transform-box: view-box; transform-origin: 688px 384px; will-change: transform; }
+
+.mandala-title-plate {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 2;
+}
+.mandala-title-name {
+  fill: #f4c77d;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 78px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  stroke: #a77450;
+  stroke-width: 1px;
+  paint-order: stroke;
+}
+.mandala-title-subtitle {
+  fill: #f4c77d;
+  font-family: Inter, var(--font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.mandala-corner {
+  align-items: center;
+  border: 1px solid #3B82F6;
+  border-radius: 50%;
+  color: #3B82F6;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0.7;
+  position: absolute;
+  width: 16px;
+  z-index: 3;
+}
+.mandala-corner-tl { left: 12px; top: 12px; }.mandala-corner-tr { right: 12px; top: 12px; }
+.mandala-corner-bl { bottom: 12px; left: 12px; }.mandala-corner-br { bottom: 12px; right: 12px; }
+
+@media (max-width: 767px) {
+  .mandala-gears-bar { font-size: 9px; padding: 8px 10px; }
+  .mandala-title-name { font-size: 72px; }
+  .mandala-title-subtitle { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandala-vector [data-motion-ring] { transform: none !important; }
+}
+
 /* =============================================
    BUTTONS
    ============================================= */

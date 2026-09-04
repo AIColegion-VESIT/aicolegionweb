@@ -6,6 +6,7 @@ import { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap, ScrollTrigger } from '../utils/gsapConfig';
 import MagneticButton from './MagneticButton';
+import MandalaGears from './MandalaGears';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 
 // ── Decorative corner glyph
@@ -401,56 +402,8 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Circuit Folk Artwork Banner */}
-          <div
-            className="hero-folk-content"
-            style={{
-              border: '2px solid rgba(224,144,28,0.6)',
-              borderRadius: '12px',
-              overflow: 'hidden',
-              background: '#0E071A',
-              marginBottom: '24px',
-            }}
-          >
-            {/* Banner Header */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '8px 16px',
-                background: '#140824',
-                borderBottom: '1px solid #3D1B68',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.625rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                letterSpacing: '0.14em',
-                color: '#E0901C',
-              }}
-            >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                ✦ CIRCUIT FOLK ICONOGRAPHY • ARCHITECTURE
-              </span>
-              <span style={{ color: 'rgba(229,216,192,0.7)', fontWeight: 600 }}>VESIT AI COUNCIL</span>
-            </div>
-            {/* Artwork Image */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0E071A', maxHeight: '400px', overflow: 'hidden' }}>
-              <img
-                src="/logo.png"
-                alt="AI CoLegion Circuit Folk Art"
-                onError={(e) => { e.target.style.display = 'none'; }}
-                style={{
-                  width: '100%',
-                  maxWidth: '600px',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  padding: '24px',
-                  filter: 'drop-shadow(0 0 40px rgba(224,144,28,0.3)) hue-rotate(0deg)',
-                  userSelect: 'none',
-                }}
-              />
-            </div>
+          <div className="hero-folk-content" style={{ marginBottom: '24px' }}>
+            <MandalaGears />
           </div>
 
           {/* Bottom micro-strip */}
