@@ -611,7 +611,7 @@ export default function EventsDashboardPage() {
       <Navbar />
       <main
         style={{
-          background: '#0B0F1A',
+          background: '#070B14',
           color: '#E2E8F0',
           fontFamily: "'Inter', 'Outfit', sans-serif",
           position: 'relative',
@@ -619,10 +619,26 @@ export default function EventsDashboardPage() {
           minHeight: '100vh',
         }}
       >
-        {/* Fixed background gradient blobs */}
+        {/* Fixed high-visibility background image (60% opacity) */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundImage: 'url(/events-bg.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            opacity: 0.60,
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+
+        {/* Ambient atmospheric lighting overlays */}
         <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: '-120px', right: '-160px', width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.09) 0%, transparent 70%)', filter: 'blur(60px)' }} />
-          <div style={{ position: 'absolute', bottom: '-140px', left: '-180px', width: '640px', height: '640px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%)', filter: 'blur(70px)' }} />
+          <div style={{ position: 'absolute', top: '-120px', right: '-160px', width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.14) 0%, transparent 70%)', filter: 'blur(60px)' }} />
+          <div style={{ position: 'absolute', bottom: '-140px', left: '-180px', width: '640px', height: '640px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)', filter: 'blur(70px)' }} />
         </div>
 
         {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}

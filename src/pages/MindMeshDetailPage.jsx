@@ -97,6 +97,22 @@ export default function MindMeshDetailPage() {
           flexDirection: 'column',
         }}
       >
+        {/* Fixed high-visibility background image (60% opacity) */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'url(/events-bg.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            opacity: 0.60,
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+
         {/* Gradient blobs */}
         <div aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: '-100px', right: '-140px', width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.11) 0%, transparent 70%)', filter: 'blur(50px)' }} />
