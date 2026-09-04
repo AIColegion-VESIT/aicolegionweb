@@ -1,0 +1,77 @@
+/* src/loading/components/LoadingProgress.css */
+
+.lp-root {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 40px);
+  left: clamp(24px, 4vw, 60px);
+  right: clamp(24px, 4vw, 60px);
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  z-index: 10;
+
+  /* Starts invisible; GSAP will fade in early */
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ─── Labels ─────────────────────────────────────────────────────────────── */
+.lp-label {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.48rem, 0.7vw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(180, 190, 255, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── Track + fill ───────────────────────────────────────────────────────── */
+.lp-track {
+  flex: 1;
+  height: 1px;
+  background: rgba(99, 120, 255, 0.12);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.lp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 130, 255, 0.5) 0%,
+    rgba(139, 92, 246, 0.8) 50%,
+    rgba(99, 130, 255, 0.5) 100%
+  );
+  border-radius: 1px;
+  will-change: width;
+
+  /* Very subtle shimmer */
+  background-size: 200% 100%;
+  animation: lp-shimmer 2s linear infinite;
+}
+
+@keyframes lp-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .lp-label--left {
+    display: none; /* Save space on tiny screens */
+  }
+
+  .lp-root {
+    left: 20px;
+    right: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-fill { animation: none; }
+}
