@@ -220,13 +220,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
+        url: '/events/success-diaries-poster.jpg',
         alt: 'Success Diaries Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80',
-        alt: 'Success Diaries Photo'
+        url: '/events/success-diaries-auditorium.png',
+        alt: 'Success Diaries Auditorium Session'
       }
     ],
     registrationLink: null

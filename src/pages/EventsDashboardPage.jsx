@@ -265,8 +265,8 @@ const EVENTS = [
     quote: 'Success leaves clues — every story shared here is a map for those who follow.',
     attribution: "AI Colegion Events '24",
     images: [
-      { url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&auto=format&fit=crop&q=80', alt: 'Success Diaries Poster', caption: 'Event Poster' },
-      { url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&auto=format&fit=crop&q=80', alt: 'Speaker Session', caption: 'Speaker Session' },
+      { url: '/events/success-diaries-poster.jpg', alt: 'Success Diaries Career Guidance Poster', caption: 'Event Poster' },
+      { url: '/events/success-diaries-auditorium.png', alt: 'Success Diaries Auditorium Speaker Session', caption: 'Auditorium Session' },
     ],
   },
 ];
