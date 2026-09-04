@@ -111,7 +111,7 @@ export default function MindMeshDetailPage() {
             position: 'relative', zIndex: 1,
             flex: 1,
             display: 'grid',
-            gridTemplateColumns: '1fr 72px 1fr',
+            gridTemplateColumns: '1fr 48px 1fr',
             maxWidth: '1320px',
             width: '100%',
             margin: '0 auto',
@@ -125,33 +125,28 @@ export default function MindMeshDetailPage() {
           {/* ══════════════════ LEFT ══════════════════ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingRight: '24px' }}>
 
-            {/* Back nav */}
-            <Link
-              to="/"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(148,163,184,0.5)', fontSize: '0.8125rem', fontWeight: 500, textDecoration: 'none', width: 'fit-content', transition: 'color 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.color = '#00E5FF'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(148,163,184,0.5)'}
-            >
-              <ArrowLeft size={13} /> All Events
-            </Link>
-
-            {/* Date + pill row */}
+            {/* Date row (Removed 'All Events' and 'Add Events Type' buttons) */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 13px', borderRadius: '7px', border: '1.5px solid rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.06)', fontSize: '0.75rem', fontWeight: 600, color: '#00E5FF' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 14px', borderRadius: '8px', border: '1.5px solid rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.06)', fontSize: '0.75rem', fontWeight: 600, color: '#00E5FF' }}>
                 <Calendar size={12} color="#00E5FF" />
                 20th &amp; 21st August 2025
-              </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 13px', borderRadius: '999px', background: 'rgba(168,85,247,0.10)', border: '1px solid rgba(168,85,247,0.26)', fontSize: '0.75rem', fontWeight: 600, color: '#C084FC' }}>
-                <span style={{ fontSize: '0.6rem' }}>◈</span> The RAG Workshop
               </div>
             </div>
 
             {/* Title */}
             <div>
-              <h1 style={{ fontSize: 'clamp(2.4rem, 4.5vw, 4rem)', fontWeight: 900, letterSpacing: '-0.025em', lineHeight: 1.0, margin: 0, background: 'linear-gradient(135deg, #FFFFFF 40%, #00E5FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                MIND MESH
+              <h1 style={{
+                fontSize: 'clamp(2.5rem, 4.2vw, 4rem)',
+                fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+                fontWeight: 400,
+                letterSpacing: '0.01em',
+                lineHeight: 1.15,
+                margin: 0,
+                color: '#FFFFFF',
+              }}>
+                Mind Mesh
               </h1>
-              <p style={{ marginTop: '6px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.6)', textTransform: 'uppercase' }}>
+              <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.62)', textTransform: 'uppercase' }}>
                 AI MEMORY ENGINE WORKSHOP
               </p>
             </div>
@@ -215,22 +210,17 @@ export default function MindMeshDetailPage() {
             </div>
           </div>
 
-          {/* ══════════════════ CENTER spine ══════════════════ */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', paddingTop: '8px' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.18em', color: 'rgba(0,229,255,0.65)', textTransform: 'uppercase', marginBottom: '10px', textAlign: 'center', whiteSpace: 'nowrap', writingMode: 'initial' }}>
-              AUG 2025
-            </span>
-            <div style={{ width: '2px', height: '36px', background: 'linear-gradient(to bottom, transparent, rgba(0,229,255,0.35))' }} />
-            {/* Glowing node */}
-            <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 0 3px rgba(0,229,255,0.15), 0 0 16px rgba(0,229,255,0.65)', flexShrink: 0, position: 'relative', zIndex: 2 }}>
-              <div className="mm-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(0,229,255,0.35)' }} />
+          {/* ══════════════════ CENTER spine (Concise, minimal space) ══════════════════ */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'center', position: 'relative' }}>
+            <div aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, width: '2px', background: 'rgba(0,229,255,0.28)', zIndex: 0 }} />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', position: 'relative', zIndex: 1 }}>
+              <span style={{ fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.12em', color: 'rgba(0,229,255,0.85)', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.3, whiteSpace: 'nowrap' }}>
+                AUG · 2025
+              </span>
+              <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 0 3px rgba(0,229,255,0.20), 0 0 18px rgba(0,229,255,0.80)', flexShrink: 0, position: 'relative' }}>
+                <div className="mm-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(0,229,255,0.40)' }} />
+              </div>
             </div>
-            {/* Mini pill */}
-            <Glass style={{ marginTop: '12px', padding: '8px 10px', borderRadius: '9px', textAlign: 'center', border: '1px solid rgba(0,229,255,0.15)', maxWidth: '68px' }}>
-              <p style={{ fontSize: '0.52rem', fontWeight: 700, color: '#00E5FF', margin: 0, letterSpacing: '0.05em', lineHeight: 1.4 }}>The RAG Workshop</p>
-              <p style={{ fontSize: '0.48rem', color: 'rgba(148,163,184,0.6)', margin: '3px 0 0', lineHeight: 1.3 }}>Completed chapter</p>
-            </Glass>
-            <div style={{ flex: 1, width: '2px', background: 'linear-gradient(to bottom, rgba(0,229,255,0.28), transparent)', marginTop: '12px' }} />
           </div>
 
           {/* ══════════════════ RIGHT ══════════════════ */}
