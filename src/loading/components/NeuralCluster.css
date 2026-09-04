@@ -1,0 +1,152 @@
+/* src/loading/components/NeuralCluster.css */
+
+/* ─── Root container ─────────────────────────────────────────────────────── */
+.nc-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ─── Ambient vignette ───────────────────────────────────────────────────── */
+.nc-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 45%, transparent 30%, #0A0514 85%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ─── Cluster image ──────────────────────────────────────────────────────── */
+.nc-image {
+  position: absolute;
+
+  /* Desktop: cluster takes up right ~60% of screen, slightly behind center */
+  width: clamp(520px, 60vw, 960px);
+  height: auto;
+  top: 50%;
+  right: -4vw;
+  transform: translateY(-48%);
+
+  /* Start invisible; opacity is driven by JS GSAP animation */
+  opacity: 0;
+
+  /* Dark background means we want the white "paper" gone — screen blend
+     makes the transparent-on-white image look transparent-on-dark */
+  mix-blend-mode: screen;
+
+  /* Hue-rotate slightly toward blue/violet to match the dark palette */
+  filter:
+    hue-rotate(200deg)
+    saturate(1.4)
+    brightness(0.95)
+    contrast(1.1);
+
+  /* GPU layer hint */
+  will-change: opacity, transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ─── Glow halo behind the cluster ──────────────────────────────────────── */
+.nc-halo {
+  position: absolute;
+
+  width: clamp(380px, 48vw, 720px);
+  height: clamp(280px, 36vw, 540px);
+
+  top: 50%;
+  right: 2vw;
+  transform: translateY(-50%);
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(99, 102, 241, 0.18) 0%,
+    rgba(139, 92, 246, 0.10) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.nc-halo--pulse {
+  animation: nc-halo-breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes nc-halo-breathe {
+  0%, 100% { opacity: 0.6; transform: translateY(-50%) scale(1); }
+  50%       { opacity: 1.0; transform: translateY(-50%) scale(1.06); }
+}
+
+/* ─── Scanlines ──────────────────────────────────────────────────────────── */
+.nc-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.04) 3px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.5;
+}
+
+/* ─── Tablet ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) and (min-width: 640px) {
+  .nc-image {
+    width: clamp(380px, 72vw, 620px);
+    right: -8vw;
+    top: 44%;
+  }
+
+  .nc-halo {
+    width: clamp(300px, 60vw, 520px);
+    height: clamp(220px, 44vw, 380px);
+    right: -2vw;
+  }
+
+  .nc-vignette {
+    background:
+      radial-gradient(ellipse 55% 65% at 72% 42%, transparent 25%, #0A0514 80%);
+  }
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .nc-image {
+    width: clamp(280px, 92vw, 440px);
+    top: 8%;
+    right: 50%;
+    transform: translateX(50%);
+    /* Center the cluster above the text on mobile */
+  }
+
+  .nc-halo {
+    width: clamp(200px, 80vw, 380px);
+    height: clamp(160px, 60vw, 300px);
+    top: 22%;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .nc-vignette {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 30%, transparent 20%, #0A0514 72%),
+      linear-gradient(to bottom, transparent 50%, #0A0514 80%);
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .nc-halo--pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+}

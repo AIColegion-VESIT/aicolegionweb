@@ -1,0 +1,99 @@
+/* src/loading/components/LoadingLogo.css */
+
+/* ─── Root ───────────────────────────────────────────────────────────────── */
+.ll-root {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+
+  /* Start invisible; GSAP will drive opacity in */
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ─── Overline ───────────────────────────────────────────────────────────── */
+.ll-overline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.55rem, 0.85vw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(139, 165, 255, 0.55);
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+/* ─── Wordmark ───────────────────────────────────────────────────────────── */
+.ll-wordmark {
+  /* Override global heading styles */
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+
+  font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+/* "Ai" — slightly warm white, same weight */
+.ll-wordmark-ai {
+  color: #ffffff;
+}
+
+/* "Co" — accent marigold-gold to match brand */
+.ll-wordmark-co {
+  color: #E0901C;
+}
+
+/* "Legion" — back to white */
+.ll-wordmark-legion {
+  color: #ffffff;
+}
+
+/* ─── Tagline ─────────────────────────────────────────────────────────────── */
+.ll-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.5rem, 0.8vw, 0.65rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(200, 200, 255, 0.45);
+  margin-top: 14px;
+  line-height: 1;
+
+  /* Starts hidden; GSAP will fade in at stage 8 */
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ─── Tablet ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) and (min-width: 640px) {
+  .ll-root {
+    align-items: flex-start;
+  }
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .ll-root {
+    align-items: flex-start;
+    /* On mobile the cluster is above; text is at bottom half */
+  }
+
+  .ll-overline {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+  }
+
+  .ll-tagline {
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    margin-top: 10px;
+  }
+}
