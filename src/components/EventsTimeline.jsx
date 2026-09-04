@@ -82,13 +82,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80',
-        alt: 'NVIDIA Fundamentals Poster'
+        url: '/events/nvidia-deep-learning-poster.jpg',
+        alt: 'NVIDIA Fundamentals of Deep Learning Workshop Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
-        alt: 'NVIDIA Fundamentals Photo'
+        url: '/events/nvidia-deep-learning-session.png',
+        alt: 'NVIDIA Fundamentals of Deep Learning Session with Prof. Sangeeta Oswal'
       }
     ],
     registrationLink: null
@@ -105,13 +105,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&auto=format&fit=crop&q=80',
+        url: '/events/hack-ai-thon-3-poster.jpg',
         alt: 'HACK-AI-THON 3 Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&auto=format&fit=crop&q=80',
-        alt: 'HACK-AI-THON 3 Photo'
+        url: '/events/hack-ai-thon-3-presentation.png',
+        alt: 'HACK-AI-THON 3 Presentation'
       }
     ],
     registrationLink: null
@@ -128,12 +128,12 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
+        url: '/events/skill-dev-program-poster.png',
         alt: 'Skill Development Program Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&auto=format&fit=crop&q=80',
+        url: '/events/skill-dev-program-workshop.png',
         alt: 'Skill Development Program Photo'
       }
     ],
@@ -151,13 +151,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+        url: '/events/winter-school-poster.png',
         alt: 'Winter School Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format&fit=crop&q=80',
-        alt: 'Winter School Photo'
+        url: '/events/winter-school-session.png',
+        alt: 'Winter School Session'
       }
     ],
     registrationLink: null
@@ -174,13 +174,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80',
+        url: '/events/clash-of-coders-poster.png',
         alt: 'Clash of Coders Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80',
-        alt: 'Clash of Coders Photo'
+        url: '/events/clash-of-coders-platform.png',
+        alt: 'Clash of Coders Platform'
       }
     ],
     registrationLink: null
@@ -197,12 +197,12 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80',
+        url: '/events/virtual-minds-poster.png',
         alt: 'Virtual Minds Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&auto=format&fit=crop&q=80',
+        url: '/events/virtual-minds-lab.png',
         alt: 'Virtual Minds Photo'
       }
     ],
@@ -220,13 +220,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
+        url: '/events/success-diaries-poster.jpg',
         alt: 'Success Diaries Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80',
-        alt: 'Success Diaries Photo'
+        url: '/events/success-diaries-auditorium.png',
+        alt: 'Success Diaries Auditorium Session'
       }
     ],
     registrationLink: null
