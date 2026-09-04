@@ -79,14 +79,13 @@
 .ls-particle--1 {
   left: 8%;
   top: 62%;
-  /* 36px diameter — the core+halo gradient creates an atmospheric node */
   width: 36px;
   height: 36px;
   background: radial-gradient(
     circle at center,
-    rgba(120, 200, 255, 0.65)  0%,
-    rgba(90,  165, 255, 0.22)  28%,
-    rgba(70,  130, 255, 0.06)  55%,
+    rgba(120, 200, 255, 0.38)  0%,
+    rgba(90,  165, 255, 0.12)  28%,
+    rgba(70,  130, 255, 0.03)  55%,
     transparent                80%
   );
   filter: blur(0.9px);
@@ -100,9 +99,9 @@
   height: 28px;
   background: radial-gradient(
     circle at center,
-    rgba(155, 175, 255, 0.55)  0%,
-    rgba(130, 148, 255, 0.18)  30%,
-    rgba(110, 125, 255, 0.05)  58%,
+    rgba(155, 175, 255, 0.32)  0%,
+    rgba(130, 148, 255, 0.10)  30%,
+    rgba(110, 125, 255, 0.02)  58%,
     transparent                80%
   );
   filter: blur(0.7px);
@@ -149,16 +148,16 @@
      Layer 3: soft nebula cloud wrapping both nodes               */
   background:
     radial-gradient(circle 5px at 62% 38%,
-      rgba(110, 210, 255, 0.72) 0%,
-      rgba(85,  180, 255, 0.22) 55%,
+      rgba(110, 210, 255, 0.42) 0%,
+      rgba(85,  180, 255, 0.12) 55%,
       transparent 100%),
     radial-gradient(circle 3px at 25% 70%,
-      rgba(80, 165, 255, 0.50) 0%,
-      rgba(60, 140, 255, 0.12) 60%,
+      rgba(80, 165, 255, 0.28) 0%,
+      rgba(60, 140, 255, 0.06) 60%,
       transparent 100%),
     radial-gradient(ellipse 88% 82% at 46% 52%,
-      rgba(50, 125, 255, 0.13) 0%,
-      rgba(30,  90, 255, 0.04) 52%,
+      rgba(50, 125, 255, 0.07) 0%,
+      rgba(30,  90, 255, 0.02) 52%,
       transparent 80%);
 
   filter: blur(0.7px);
@@ -185,16 +184,16 @@
 
   background:
     radial-gradient(circle 4px at 48% 32%,
-      rgba(165, 130, 255, 0.68) 0%,
-      rgba(140, 108, 255, 0.20) 52%,
+      rgba(165, 130, 255, 0.40) 0%,
+      rgba(140, 108, 255, 0.11) 52%,
       transparent 100%),
     radial-gradient(circle 2px at 72% 65%,
-      rgba(130, 100, 255, 0.45) 0%,
-      rgba(110,  80, 255, 0.10) 58%,
+      rgba(130, 100, 255, 0.26) 0%,
+      rgba(110,  80, 255, 0.05) 58%,
       transparent 100%),
     radial-gradient(ellipse 84% 90% at 55% 50%,
-      rgba(115,  75, 238, 0.11) 0%,
-      rgba( 90,  55, 210, 0.04) 52%,
+      rgba(115,  75, 238, 0.06) 0%,
+      rgba( 90,  55, 210, 0.02) 52%,
       transparent 80%);
 
   filter: blur(0.9px);
@@ -221,15 +220,15 @@
 
   background:
     radial-gradient(circle 4px at 50% 44%,
-      rgba(95, 192, 255, 0.62) 0%,
-      rgba(72, 162, 255, 0.16) 52%,
+      rgba(95, 192, 255, 0.36) 0%,
+      rgba(72, 162, 255, 0.09) 52%,
       transparent 100%),
     radial-gradient(circle 2px at 74% 24%,
-      rgba(70, 150, 255, 0.42) 0%,
+      rgba(70, 150, 255, 0.24) 0%,
       transparent 100%),
     radial-gradient(ellipse 80% 78% at 50% 50%,
-      rgba(45, 110, 255, 0.09) 0%,
-      rgba(28,  85, 255, 0.03) 52%,
+      rgba(45, 110, 255, 0.05) 0%,
+      rgba(28,  85, 255, 0.01) 52%,
       transparent 80%);
 
   filter: blur(0.5px);

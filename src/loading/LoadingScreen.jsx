@@ -90,7 +90,7 @@ const LoadingScreen = ({ onComplete }) => {
 
     // 0.45s — First whisper of the cluster (almost invisible)
     tl.to('.nc-image', {
-      opacity: 0.08,
+      opacity: 0.06,
       scale:   1.038,
       filter:  'blur(3.8px)',
       duration: 0.75,
@@ -99,7 +99,7 @@ const LoadingScreen = ({ onComplete }) => {
 
     // 0.80s — Particles begin to emerge, structure more readable
     tl.to('.nc-image', {
-      opacity: 0.24,
+      opacity: 0.18,
       scale:   1.022,
       filter:  'blur(2.4px)',
       duration: 0.80,
@@ -145,7 +145,7 @@ const LoadingScreen = ({ onComplete }) => {
 
     // 1.40s — Cluster settles into mid-opacity
     tl.to('.nc-image', {
-      opacity: 0.50,
+      opacity: 0.38,
       scale:   1.010,
       filter:  'blur(1.2px)',
       duration: 0.80,
@@ -173,7 +173,7 @@ const LoadingScreen = ({ onComplete }) => {
 
     // 2.05s — Cluster sharpens fully; wordmark comes to life
     tl.to('.nc-image', {
-      opacity: 0.74,
+      opacity: 0.56,
       scale:   1.0,
       filter:  'blur(0px)',
       duration: 0.80,
