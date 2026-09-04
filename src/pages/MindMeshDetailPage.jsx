@@ -148,8 +148,16 @@ export default function MindMeshDetailPage() {
 
             {/* Title */}
             <div>
-              <h1 style={{ fontSize: 'clamp(2.4rem, 4.5vw, 4rem)', fontWeight: 900, letterSpacing: '-0.025em', lineHeight: 1.0, margin: 0, background: 'linear-gradient(135deg, #FFFFFF 40%, #00E5FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                MIND MESH
+              <h1 style={{
+                fontSize: 'clamp(2.5rem, 4.2vw, 3.8rem)',
+                fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+                fontWeight: 400,
+                letterSpacing: '0.01em',
+                lineHeight: 1.15,
+                margin: 0,
+                color: '#FFFFFF',
+              }}>
+                Mind Mesh
               </h1>
               <p style={{ marginTop: '6px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.6)', textTransform: 'uppercase' }}>
                 AI MEMORY ENGINE WORKSHOP
