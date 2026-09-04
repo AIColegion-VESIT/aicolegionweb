@@ -53,8 +53,6 @@ const STATS = [
 const IMAGES = [
   { url: '/events/mind-mesh-poster.png', fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=1200&auto=format&fit=crop&q=80', alt: 'Mind Mesh Poster',      caption: 'Official Poster' },
   { url: '/events/mind-mesh-photo.png',  fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop&q=80', alt: 'Live Session',         caption: 'Live Session' },
-  { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80', alt: 'Hands-on Projects', caption: 'Projects' },
-  { url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&auto=format&fit=crop&q=80', alt: 'Team Collaboration', caption: 'Collaboration' },
 ];
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
@@ -99,6 +97,22 @@ export default function MindMeshDetailPage() {
           flexDirection: 'column',
         }}
       >
+        {/* Fixed high-visibility background image (60% opacity) */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'url(/events-bg.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            opacity: 0.60,
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+
         {/* Gradient blobs */}
         <div aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: '-100px', right: '-140px', width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.11) 0%, transparent 70%)', filter: 'blur(50px)' }} />
@@ -111,7 +125,7 @@ export default function MindMeshDetailPage() {
             position: 'relative', zIndex: 1,
             flex: 1,
             display: 'grid',
-            gridTemplateColumns: '1fr 72px 1fr',
+            gridTemplateColumns: '1fr 48px 1fr',
             maxWidth: '1320px',
             width: '100%',
             margin: '0 auto',
@@ -125,24 +139,11 @@ export default function MindMeshDetailPage() {
           {/* ══════════════════ LEFT ══════════════════ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingRight: '24px' }}>
 
-            {/* Back nav */}
-            <Link
-              to="/"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(148,163,184,0.5)', fontSize: '0.8125rem', fontWeight: 500, textDecoration: 'none', width: 'fit-content', transition: 'color 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.color = '#00E5FF'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(148,163,184,0.5)'}
-            >
-              <ArrowLeft size={13} /> All Events
-            </Link>
-
-            {/* Date + pill row */}
+            {/* Date row (Removed 'All Events' and 'Add Events Type' buttons) */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 13px', borderRadius: '7px', border: '1.5px solid rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.06)', fontSize: '0.75rem', fontWeight: 600, color: '#00E5FF' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 14px', borderRadius: '8px', border: '1.5px solid rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.06)', fontSize: '0.75rem', fontWeight: 600, color: '#00E5FF' }}>
                 <Calendar size={12} color="#00E5FF" />
                 20th &amp; 21st August 2025
-              </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 13px', borderRadius: '999px', background: 'rgba(168,85,247,0.10)', border: '1px solid rgba(168,85,247,0.26)', fontSize: '0.75rem', fontWeight: 600, color: '#C084FC' }}>
-                <span style={{ fontSize: '0.6rem' }}>◈</span> The RAG Workshop
               </div>
             </div>
 
@@ -159,7 +160,7 @@ export default function MindMeshDetailPage() {
               }}>
                 Mind Mesh
               </h1>
-              <p style={{ marginTop: '6px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.6)', textTransform: 'uppercase' }}>
+              <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.62)', textTransform: 'uppercase' }}>
                 AI MEMORY ENGINE WORKSHOP
               </p>
             </div>
@@ -169,76 +170,120 @@ export default function MindMeshDetailPage() {
               A hands-on workshop on Agentic RAG — participants explored embeddings, vector DBs, and built real-world projects with PDF loaders, retrievers, and collaborative AI agents.
             </p>
 
-            {/* Feature cards 2×2 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '9px' }}>
+            {/* Feature cards 2×2 (Higher visibility / opacity) */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
               {FEATURES.map(({ icon: Icon, label, color, bg }) => (
-                <Glass
+                <div
                   key={label}
-                  style={{ padding: '10px 13px', display: 'flex', alignItems: 'center', gap: '10px', borderRadius: '11px', cursor: 'default', transition: 'background 0.2s' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.07)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
+                  style={{
+                    padding: '12px 14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '11px',
+                    borderRadius: '12px',
+                    background: 'rgba(15, 23, 42, 0.80)',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    cursor: 'default',
+                    transition: 'background 0.2s, border-color 0.2s',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(30, 41, 59, 0.90)'; e.currentTarget.style.borderColor = color; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.80)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)'; }}
                 >
-                  <div style={{ width: '30px', height: '30px', borderRadius: '7px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg }}>
-                    <Icon size={15} color={color} />
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg, border: `1px solid ${color}33` }}>
+                    <Icon size={16} color={color} />
                   </div>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#CBD5E1', lineHeight: 1.3 }}>{label}</span>
-                </Glass>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#F1F5F9', lineHeight: 1.3 }}>{label}</span>
+                </div>
               ))}
             </div>
 
-            {/* Stats bar */}
-            <Glass style={{ padding: '13px 18px', borderRadius: '12px' }}>
+            {/* Stats bar (Higher visibility / opacity) */}
+            <div
+              style={{
+                padding: '15px 22px',
+                borderRadius: '13px',
+                background: 'rgba(15, 23, 42, 0.84)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+              }}
+            >
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 {STATS.map(({ icon: Icon, value, label }, i) => (
-                  <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '9px', flex: 1, borderRight: i < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none', paddingRight: i < 2 ? '14px' : 0, paddingLeft: i > 0 ? '14px' : 0 }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: 'rgba(0,229,255,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Icon size={13} color="#00E5FF" />
+                  <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, borderRight: i < 2 ? '1px solid rgba(255,255,255,0.10)' : 'none', paddingRight: i < 2 ? '16px' : 0, paddingLeft: i > 0 ? '16px' : 0 }}>
+                    <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'rgba(0,229,255,0.12)', border: '1px solid rgba(0,229,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Icon size={14} color="#00E5FF" />
                     </div>
                     <div>
-                      <p style={{ fontSize: '0.9375rem', fontWeight: 800, color: '#F1F5F9', margin: 0 }}>{value}</p>
-                      <p style={{ fontSize: '0.6rem', color: '#64748B', margin: 0, letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</p>
+                      <p style={{ fontSize: '1.05rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>{value}</p>
+                      <p style={{ fontSize: '0.62rem', color: '#94A3B8', margin: 0, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</p>
                     </div>
                   </div>
                 ))}
               </div>
-            </Glass>
+            </div>
 
-            {/* CTAs */}
+            {/* CTAs (No glowing effect, simple normal button with clean hover overlay) */}
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a
                 href="#"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 22px', borderRadius: '999px', background: 'linear-gradient(135deg, #00E5FF, #0EA5E9)', color: '#0B0F1A', fontWeight: 700, fontSize: '0.8125rem', textDecoration: 'none', letterSpacing: '0.02em', boxShadow: '0 0 20px rgba(0,229,255,0.32)', transition: 'box-shadow 0.25s, transform 0.2s' }}
-                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 36px rgba(0,229,255,0.52)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(0,229,255,0.32)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '11px 24px',
+                  borderRadius: '999px',
+                  background: '#00E5FF',
+                  color: '#0B0F1A',
+                  fontWeight: 700,
+                  fontSize: '0.8125rem',
+                  textDecoration: 'none',
+                  letterSpacing: '0.02em',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'background 0.2s ease',
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = '#38BDF8'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = '#00E5FF'; }}
               >
                 View Gallery <ArrowRight size={14} />
               </a>
               <button
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 22px', borderRadius: '11px', background: 'rgba(255,255,255,0.04)', border: '1.5px solid rgba(255,255,255,0.12)', color: '#CBD5E1', fontWeight: 600, fontSize: '0.8125rem', cursor: 'pointer', transition: 'background 0.2s' }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '11px 22px',
+                  borderRadius: '11px',
+                  background: 'rgba(15, 23, 42, 0.80)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#F1F5F9',
+                  fontWeight: 600,
+                  fontSize: '0.8125rem',
+                  cursor: 'pointer',
+                  transition: 'background 0.2s ease, border-color 0.2s ease',
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.80)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)'; }}
               >
-                <FileText size={13} /> Event Resources
+                <FileText size={14} /> Event Resources
               </button>
             </div>
           </div>
 
-          {/* ══════════════════ CENTER spine ══════════════════ */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', paddingTop: '8px' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.18em', color: 'rgba(0,229,255,0.65)', textTransform: 'uppercase', marginBottom: '10px', textAlign: 'center', whiteSpace: 'nowrap', writingMode: 'initial' }}>
-              AUG 2025
-            </span>
-            <div style={{ width: '2px', height: '36px', background: 'linear-gradient(to bottom, transparent, rgba(0,229,255,0.35))' }} />
-            {/* Glowing node */}
-            <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 0 3px rgba(0,229,255,0.15), 0 0 16px rgba(0,229,255,0.65)', flexShrink: 0, position: 'relative', zIndex: 2 }}>
-              <div className="mm-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(0,229,255,0.35)' }} />
+          {/* ══════════════════ CENTER spine (Concise, minimal space) ══════════════════ */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'center', position: 'relative' }}>
+            <div aria-hidden="true" style={{ position: 'absolute', top: 0, bottom: 0, width: '2px', background: 'rgba(0,229,255,0.28)', zIndex: 0 }} />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', position: 'relative', zIndex: 1 }}>
+              <span style={{ fontSize: '0.55rem', fontWeight: 800, letterSpacing: '0.12em', color: 'rgba(0,229,255,0.85)', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.3, whiteSpace: 'nowrap' }}>
+                AUG · 2025
+              </span>
+              <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#00E5FF', boxShadow: '0 0 0 3px rgba(0,229,255,0.20), 0 0 18px rgba(0,229,255,0.80)', flexShrink: 0, position: 'relative' }}>
+                <div className="mm-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(0,229,255,0.40)' }} />
+              </div>
             </div>
-            {/* Mini pill */}
-            <Glass style={{ marginTop: '12px', padding: '8px 10px', borderRadius: '9px', textAlign: 'center', border: '1px solid rgba(0,229,255,0.15)', maxWidth: '68px' }}>
-              <p style={{ fontSize: '0.52rem', fontWeight: 700, color: '#00E5FF', margin: 0, letterSpacing: '0.05em', lineHeight: 1.4 }}>The RAG Workshop</p>
-              <p style={{ fontSize: '0.48rem', color: 'rgba(148,163,184,0.6)', margin: '3px 0 0', lineHeight: 1.3 }}>Completed chapter</p>
-            </Glass>
-            <div style={{ flex: 1, width: '2px', background: 'linear-gradient(to bottom, rgba(0,229,255,0.28), transparent)', marginTop: '12px' }} />
           </div>
 
           {/* ══════════════════ RIGHT ══════════════════ */}
