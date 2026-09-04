@@ -103,9 +103,8 @@ const EVENTS = [
     quote: 'From pixels to predictions — mastering the art of deep learning with NVIDIA.',
     attribution: "AI Colegion × NVIDIA '25",
     images: [
-      { url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&auto=format&fit=crop&q=80', alt: 'NVIDIA Workshop Poster', caption: 'Workshop Poster' },
-      { url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80', alt: 'Lab Session', caption: 'Lab Session' },
-      { url: 'https://images.unsplash.com/photo-1516110833967-0b5716ca1387?w=1200&auto=format&fit=crop&q=80', alt: 'Certification', caption: 'Certification Day' },
+      { url: '/events/nvidia-deep-learning-poster.jpg', alt: 'NVIDIA Fundamentals of Deep Learning Workshop Poster', caption: 'Workshop Poster' },
+      { url: '/events/nvidia-deep-learning-session.png', alt: 'NVIDIA Deep Learning Session with Prof. Sangeeta Oswal', caption: 'Online Session' },
     ],
   },
   {

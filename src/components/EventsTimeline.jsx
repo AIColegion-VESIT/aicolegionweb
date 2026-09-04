@@ -82,13 +82,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80',
-        alt: 'NVIDIA Fundamentals Poster'
+        url: '/events/nvidia-deep-learning-poster.jpg',
+        alt: 'NVIDIA Fundamentals of Deep Learning Workshop Poster'
       },
       {
         type: 'Photo',
-        url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
-        alt: 'NVIDIA Fundamentals Photo'
+        url: '/events/nvidia-deep-learning-session.png',
+        alt: 'NVIDIA Fundamentals of Deep Learning Session with Prof. Sangeeta Oswal'
       }
     ],
     registrationLink: null
