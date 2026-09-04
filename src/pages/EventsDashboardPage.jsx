@@ -76,8 +76,6 @@ const EVENTS = [
     images: [
       { url: '/events/mind-mesh-poster.png', fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=1200&auto=format&fit=crop&q=80', alt: 'Mind Mesh Poster', caption: 'Official Poster' },
       { url: '/events/mind-mesh-photo.png', fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop&q=80', alt: 'Live Session', caption: 'Live Session' },
-      { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80', alt: 'Projects', caption: 'Hands-on Projects' },
-      { url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&auto=format&fit=crop&q=80', alt: 'Collaboration', caption: 'Team Collaboration' },
     ],
   },
   {
@@ -629,10 +627,6 @@ export default function EventsDashboardPage() {
 
         {/* ── Page header (Center-aligned, concise, bold script font) ──── */}
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '56px 24px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 14px', borderRadius: '999px', background: 'rgba(0,229,255,0.08)', border: '1px solid rgba(0,229,255,0.22)', fontSize: '0.72rem', fontWeight: 700, color: '#00E5FF', letterSpacing: '0.06em', marginBottom: '12px' }}>
-            <Sparkles size={11} />
-            {EVENTS.length} Events &amp; Workshops
-          </div>
           <h1 style={{
             fontSize: 'clamp(2.6rem, 5vw, 4.2rem)',
             fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',

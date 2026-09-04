@@ -53,8 +53,6 @@ const STATS = [
 const IMAGES = [
   { url: '/events/mind-mesh-poster.png', fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=1200&auto=format&fit=crop&q=80', alt: 'Mind Mesh Poster',      caption: 'Official Poster' },
   { url: '/events/mind-mesh-photo.png',  fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop&q=80', alt: 'Live Session',         caption: 'Live Session' },
-  { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80', alt: 'Hands-on Projects', caption: 'Projects' },
-  { url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&auto=format&fit=crop&q=80', alt: 'Team Collaboration', caption: 'Collaboration' },
 ];
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
