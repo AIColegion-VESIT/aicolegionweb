@@ -2,11 +2,14 @@
 // Dedicated Events Page at /events — Circuit Folk palette
 
 import Navbar from '../components/Navbar';
-import EventsTimeline from '../components/EventsTimeline';
+import EventsSection from '../components/EventsSection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const EventsPage = () => {
+  const headerRef = useScrollAnimation({ y: 20, duration: 0.7 });
+
   return (
     <>
       <Navbar />
