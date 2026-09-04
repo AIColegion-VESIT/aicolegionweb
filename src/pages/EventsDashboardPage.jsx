@@ -432,7 +432,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
 
         {/* Title */}
         <div>
-          <h2 style={{ fontSize: 'clamp(2.4rem, 4vw, 4.2rem)', fontWeight: 900, letterSpacing: '-0.025em', lineHeight: 1.0, margin: 0, background: 'linear-gradient(135deg, #FFFFFF 35%, #00E5FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+          <h2 style={{ fontSize: 'clamp(2.6rem, 4.2vw, 4.5rem)', fontWeight: 900, fontFamily: '"Fredoka", sans-serif', letterSpacing: '0.01em', lineHeight: 0.9, margin: 0, textTransform: 'uppercase', background: 'linear-gradient(135deg, #FFFFFF 35%, #00E5FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             {event.title}
           </h2>
           <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(148,163,184,0.62)', textTransform: 'uppercase' }}>
@@ -599,7 +599,7 @@ export default function EventsDashboardPage() {
             All Events
           </Link>
           <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 900, letterSpacing: '-0.02em', color: '#F1F5F9', margin: 0 }}>
+            <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 900, fontFamily: '"Fredoka", sans-serif', letterSpacing: '0.01em', lineHeight: 0.95, color: '#F1F5F9', margin: 0, textTransform: 'uppercase' }}>
               Events &amp; Workshops
             </h1>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 13px', borderRadius: '999px', background: 'rgba(0,229,255,0.08)', border: '1px solid rgba(0,229,255,0.22)', fontSize: '0.7rem', fontWeight: 700, color: '#00E5FF', letterSpacing: '0.06em' }}>
