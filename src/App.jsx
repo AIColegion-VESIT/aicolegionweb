@@ -10,11 +10,8 @@ import AboutPage from './pages/AboutPage';
 import TeamPage from './pages/TeamPage';
 import RegisterPage from './pages/RegisterPage';
 import EventDetailsPage from './pages/EventDetailsPage';
-<<<<<<< HEAD
-import LoadingScreen from './loading/LoadingScreen';
-=======
 import MindMeshDetailPage from './pages/MindMeshDetailPage';
->>>>>>> 002751aa24ec6db3215fbc7d78943ff82c1e7ad7
+import LoadingScreen from './loading/LoadingScreen';
 
 // Scroll to top and refresh ScrollTrigger on route change
 const ScrollReset = () => {
@@ -80,7 +77,6 @@ const NotFoundPage = () => (
   </div>
 );
 
-<<<<<<< HEAD
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
@@ -91,10 +87,11 @@ const App = () => {
         <ScrollReset />
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/events" element={<EventsPage />} />
+          <Route path="/events" element={<EventsDashboardPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/events/mind-mesh" element={<MindMeshDetailPage />} />
           <Route path="/events/:eventId" element={<EventDetailsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -102,22 +99,5 @@ const App = () => {
     </>
   );
 };
-=======
-const App = () => (
-  <BrowserRouter>
-    <ScrollReset />
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/events" element={<EventsDashboardPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/team" element={<TeamPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/events/mind-mesh" element={<MindMeshDetailPage />} />
-      <Route path="/events/:eventId" element={<EventDetailsPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  </BrowserRouter>
-);
->>>>>>> 002751aa24ec6db3215fbc7d78943ff82c1e7ad7
 
 export default App;
