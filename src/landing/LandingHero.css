@@ -267,6 +267,7 @@
   color: var(--landing-accent-beige);
   background: linear-gradient(135deg, #F5F5F1 0%, #DCC9A6 60%, #B9B6B6 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.01em;
 }
