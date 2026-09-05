@@ -4,7 +4,7 @@
 
 import logoImg from './logo.png';
 
-const Logo = ({ className = '', style = {} }) => {
+const Logo = ({ className = '', style = {}, imgStyle = {} }) => {
   return (
     <div
       className={`ai-colegion-logo ${className}`}
@@ -13,7 +13,7 @@ const Logo = ({ className = '', style = {} }) => {
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        filter: 'drop-shadow(0 0 22px rgba(168, 85, 247, 0.5))',
+        filter: 'drop-shadow(0 0 16px rgba(220, 201, 166, 0.35))',
         overflow: 'visible',
         ...style,
       }}
@@ -27,6 +27,7 @@ const Logo = ({ className = '', style = {} }) => {
           objectFit: 'contain',
           mixBlendMode: 'screen',
           display: 'block',
+          ...imgStyle,
         }}
       />
     </div>

@@ -1,5 +1,5 @@
 // src/pages/AboutPage.jsx
-// Dedicated About Page at /about
+// Dedicated About Page at /about — Circuit Folk dark violet / marigold theme
 
 import AboutSection from '../components/AboutSection';
 import WhyJoinSection from '../components/WhyJoinSection';
@@ -7,119 +7,234 @@ import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Cpu, Award, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Users, Lightbulb } from 'lucide-react';
+
+/* ── Hero pillars shown beneath the headline ── */
+const PILLARS = [
+  { icon: <Users size={18} color="#E0901C" />, label: 'Student-Led' },
+  { icon: <BookOpen size={18} color="#E0901C" />, label: 'Hands-On Learning' },
+  { icon: <Lightbulb size={18} color="#E0901C" />, label: 'Real-World AI' },
+];
 
 const AboutPage = () => {
-  const headerRef = useScrollAnimation({ y: 20, duration: 0.7 });
+  const headerRef  = useScrollAnimation({ y: 28, duration: 0.8 });
+  const pillarsRef = useScrollAnimation({ stagger: true, staggerAmount: 0.1, delay: 0.25 });
 
   return (
+<<<<<<< HEAD
+    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
+
+      {/* ── Sticky Navbar ── */}
+      <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
+        <Navbar />
+      </header>
+
+      <main>
+        {/* ══════════════════════════════════════════
+            PAGE HERO
+        ══════════════════════════════════════════ */}
+=======
     <div style={{ minHeight: '100vh', background: '#07050d', color: '#ffffff', overflowX: 'hidden' }}>
 
       <main style={{ paddingTop: '88px', paddingBottom: '100px' }}>
         {/* Page Hero / Header */}
+>>>>>>> 524cdd4bf1358332f95df84be4a6cb8ed037542b
         <section
           style={{
             position: 'relative',
-            padding: '60px 20px 48px',
+            padding: 'clamp(80px, 10vw, 128px) 20px clamp(64px, 8vw, 104px)',
             textAlign: 'center',
-            background: 'radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 70%)',
+            overflow: 'hidden',
           }}
-          aria-label="About page header"
+          aria-label="About page hero"
         >
-          <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-            <div ref={headerRef}>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '6px 16px',
-                  borderRadius: '9999px',
-                  background: 'rgba(168, 85, 247, 0.12)',
-                  border: '1px solid rgba(168, 85, 247, 0.3)',
-                  color: '#c084fc',
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  marginBottom: '16px',
-                }}
-              >
-                <Sparkles size={14} /> The Council &amp; Mission
-              </div>
+          {/* Radial glow — marigold top centre */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+            background: 'radial-gradient(ellipse 72% 52% at 50% -4%, rgba(224,144,28,0.14) 0%, transparent 72%)',
+          }} />
+          {/* Radial glow — terracotta warm hint */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+            background: 'radial-gradient(ellipse 42% 32% at 50% 4%, rgba(178,58,24,0.08) 0%, transparent 68%)',
+          }} />
+          {/* Subtle dot-grid overlay */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+            backgroundImage: `
+              linear-gradient(rgba(224,144,28,0.04) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(224,144,28,0.04) 1px, transparent 1px)
+            `,
+            backgroundSize: '56px 56px',
+          }} />
 
-              <h1
-                style={{
-                  fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
-                  fontWeight: 800,
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.15,
-                  background: 'linear-gradient(135deg, #ffffff 0%, #d8b4fe 50%, #38bdf8 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  marginBottom: '16px',
-                }}
-              >
-                About AI CoLegion
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '880px', margin: '0 auto' }}>
+            <div ref={headerRef}>
+              {/* Eyebrow badge */}
+              <span className="eyebrow" style={{ marginBottom: '24px' }}>
+                The Council &amp; Mission
+              </span>
+
+              {/* Main headline */}
+              <h1 style={{
+                fontFamily: 'var(--font-heading)',
+                fontWeight: 800,
+                fontSize: 'clamp(2.8rem, 5.5vw, 4.4rem)',
+                letterSpacing: '-0.005em',
+                lineHeight: 1.1,
+                color: 'var(--text-primary)',
+                marginBottom: '0',
+                textTransform: 'uppercase',
+              }}>
+                About{' '}
+                <span style={{ position: 'relative', display: 'inline-block', color: '#E0901C' }}>
+                  AI CoLegion
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '-6px',
+                    left: 0,
+                    right: 0,
+                    height: '3px',
+                    background: 'linear-gradient(90deg, #B23A18 0%, #E0901C 50%, #B23A18 100%)',
+                    borderRadius: '2px',
+                  }} />
+                </span>
               </h1>
 
-              <p
-                style={{
-                  fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
-                  color: '#94a3b8',
-                  maxWidth: '680px',
-                  margin: '0 auto',
-                  lineHeight: 1.65,
-                }}
-              >
-                The official Artificial Intelligence Council of Vivekanand Education Society&apos;s Institute of Technology (VESIT), Mumbai. Building, learning, and pioneering real-world AI applications together.
+              {/* Sub-headline */}
+              <p style={{
+                marginTop: '32px',
+                fontSize: 'clamp(1rem, 1.9vw, 1.2rem)',
+                color: 'var(--text-secondary)',
+                maxWidth: '700px',
+                margin: '32px auto 0',
+                lineHeight: 1.75,
+                fontFamily: 'var(--font-primary)',
+              }}>
+                The official Artificial Intelligence Council of Vivekanand Education
+                Society&apos;s Institute of Technology (VESIT), Mumbai — bridging academic
+                theory and real-world AI, one project at a time.
               </p>
             </div>
-          </div>
-        </section>
 
-        {/* Mission & Stats Section */}
-        <AboutSection />
-
-        {/* Why Join Section */}
-        <WhyJoinSection />
-
-        {/* Call to Action Bar */}
-        <section
-          className="section-pad"
-          style={{
-            background: 'var(--bg-secondary)',
-            borderTop: '1px solid var(--border)',
-            textAlign: 'center',
-          }}
-        >
-          <div className="container-site" style={{ maxWidth: '640px' }}>
-            <h2
+            {/* Pillar chips */}
+            <div
+              ref={pillarsRef}
               style={{
-                fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.02em',
-                color: 'var(--text-primary)',
-                marginBottom: '14px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                gap: '14px',
+                marginTop: '44px',
               }}
             >
+              {PILLARS.map((p) => (
+                <div
+                  key={p.label}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '9px',
+                    padding: '9px 22px',
+                    borderRadius: '999px',
+                    background: 'rgba(224,144,28,0.08)',
+                    border: '1px solid rgba(224,144,28,0.32)',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.725rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  {p.icon}
+                  {p.label}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom fade into body */}
+          <div aria-hidden="true" style={{
+            position: 'absolute',
+            bottom: 0, left: 0, right: 0,
+            height: '72px',
+            background: 'linear-gradient(to bottom, transparent, var(--bg-primary))',
+            pointerEvents: 'none', zIndex: 1,
+          }} />
+        </section>
+
+        {/* ══════════════════════════════════════════
+            MISSION + STATS SECTION
+        ══════════════════════════════════════════ */}
+        <AboutSection />
+
+        {/* ══════════════════════════════════════════
+            WHY JOIN SECTION
+        ══════════════════════════════════════════ */}
+        <WhyJoinSection />
+
+        {/* ══════════════════════════════════════════
+            CALL TO ACTION BAR
+        ══════════════════════════════════════════ */}
+        <section
+          className="section-pad"
+          style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)' }}
+          aria-label="Call to action"
+        >
+          <div className="container-site" style={{ maxWidth: '680px', textAlign: 'center' }}>
+            {/* Decorative rule */}
+            <div style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              gap: '16px', marginBottom: '36px',
+            }}>
+              <span style={{ flex: 1, height: '1px', background: 'rgba(224,144,28,0.28)' }} />
+              <span style={{
+                fontFamily: 'var(--font-mono)', fontSize: '0.625rem', fontWeight: 700,
+                letterSpacing: '0.22em', textTransform: 'uppercase', color: '#E0901C',
+              }}>
+                ✦ Join the Council ✦
+              </span>
+              <span style={{ flex: 1, height: '1px', background: 'rgba(224,144,28,0.28)' }} />
+            </div>
+
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontWeight: 800,
+              fontSize: 'clamp(1.75rem, 3.5vw, 2.6rem)',
+              letterSpacing: '0.03em',
+              textTransform: 'uppercase',
+              color: 'var(--text-primary)',
+              marginBottom: '16px',
+            }}>
               Ready to Shape the Future?
             </h2>
-            <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginBottom: '32px', lineHeight: 1.6 }}>
-              Join our community of student researchers, competitive coders, and AI enthusiasts. Attend an upcoming workshop or register for our next flagship hackathon.
+
+            <p style={{
+              fontSize: '1rem',
+              color: 'var(--text-secondary)',
+              lineHeight: 1.72,
+              maxWidth: '520px',
+              margin: '0 auto 36px',
+            }}>
+              Join our community of student researchers, competitive coders, and AI enthusiasts.
+              Attend an upcoming workshop or register for our flagship hackathon.
             </p>
+
             <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/register" className="btn btn-primary" style={{ fontSize: '1rem', padding: '14px 32px' }}>
+              <Link to="/register" className="btn btn-primary" style={{ fontSize: '0.9rem', padding: '14px 32px' }}>
                 Register for an Event
-                <ArrowRight size={18} />
+                <ArrowRight size={17} />
               </Link>
-              <Link to="/events" className="btn btn-secondary" style={{ fontSize: '1rem', padding: '14px 32px' }}>
+              <Link to="/events" className="btn btn-secondary" style={{ fontSize: '0.9rem', padding: '14px 32px' }}>
                 Explore Events
               </Link>
             </div>
           </div>
         </section>
       </main>
+
       <Footer />
       <ScrollToTop />
     </div>
