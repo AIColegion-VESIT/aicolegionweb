@@ -21,24 +21,10 @@ const AboutPage = () => {
   const pillarsRef = useScrollAnimation({ stagger: true, staggerAmount: 0.1, delay: 0.25 });
 
   return (
-<<<<<<< HEAD
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
-
-      {/* ── Sticky Navbar ── */}
-      <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
-        <Navbar />
-      </header>
-
-      <main>
-        {/* ══════════════════════════════════════════
-            PAGE HERO
-        ══════════════════════════════════════════ */}
-=======
     <div style={{ minHeight: '100vh', background: '#07050d', color: '#ffffff', overflowX: 'hidden' }}>
 
       <main style={{ paddingTop: '88px', paddingBottom: '100px' }}>
         {/* Page Hero / Header */}
->>>>>>> 524cdd4bf1358332f95df84be4a6cb8ed037542b
         <section
           style={{
             position: 'relative',

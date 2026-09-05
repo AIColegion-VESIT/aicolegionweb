@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* =============================================
-   CIRCUIT FOLK DESIGN TOKENS — DARK VIOLET / TERRACOTTA
+   EDITORIAL OBSIDIAN DESIGN TOKENS
    ============================================= */
 :root {
-  /* Backgrounds — Deep Violet Stack */
-  --bg-primary: #0A0514;
-  --bg-secondary: #180B2B;
-  --bg-tertiary: #0E071A;
-  --bg-card: #1F0D38;
-  --bg-card-high: #261142;
-  --bg-surface: #140824;
+  /* Backgrounds — Deep Obsidian Dark Stack */
+  --bg-primary: #08080A;
+  --bg-secondary: #121215;
+  --bg-tertiary: #0D0E11;
+  --bg-card: #141418;
+  --bg-card-high: #1A1A20;
+  --bg-surface: #101014;
 
   /* Accents */
   --accent-primary: #E0901C;   /* Marigold */
