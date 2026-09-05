@@ -105,13 +105,13 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: '/events/hack-ai-thon-3-poster.jpg',
+        url: '/events/hack-ai-thon-3-presentation.png',
         alt: 'HACK-AI-THON 3 Poster'
       },
       {
         type: 'Photo',
-        url: '/events/hack-ai-thon-3-presentation.png',
-        alt: 'HACK-AI-THON 3 Presentation'
+        url: '/events/hack-ai-thon-3-poster.jpg',
+        alt: 'HACK-AI-THON 3 Jury Presentation'
       }
     ],
     registrationLink: null
@@ -220,12 +220,12 @@ export const EVENTS_DATA = [
     images: [
       {
         type: 'Poster',
-        url: '/events/success-diaries-poster.jpg',
+        url: '/events/success-diaries-auditorium.png',
         alt: 'Success Diaries Poster'
       },
       {
         type: 'Photo',
-        url: '/events/success-diaries-auditorium.png',
+        url: '/events/success-diaries-poster.jpg',
         alt: 'Success Diaries Auditorium Session'
       }
     ],
