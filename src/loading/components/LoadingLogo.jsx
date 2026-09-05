@@ -1,23 +1,26 @@
 // src/loading/components/LoadingLogo.jsx
 // Centered AiCoLegion wordmark for the loading screen.
-// Each sub-element has an ID so the GSAP timeline in LoadingScreen.jsx
-// can reveal them independently at different times.
+// Overline: ARTIFICIAL INTELLIGENCE × DATA SCIENCE
+// Main: AiCoLegion
+// Tagline: BUILDING THE INTELLIGENCE OF TOMORROW
 
 import './LoadingLogo.css';
 
 const LoadingLogo = () => (
   <div className="ll-root" id="loading-logo" aria-label="AiCoLegion">
-    {/* Overline — appears after the wordmark */}
+    {/* Overline with flanking geometric lines */}
     <p className="ll-overline" id="ll-overline" aria-hidden="true">
-      ARTIFICIAL INTELLIGENCE × DATA SCIENCE
+      <span className="ll-overline-line" />
+      <span className="ll-overline-text">ARTIFICIAL INTELLIGENCE × DATA SCIENCE</span>
+      <span className="ll-overline-line" />
     </p>
 
-    {/* Main wordmark — Space Grotesk, gradient colour treatment */}
+    {/* Main wordmark — Space Grotesk, warm platinum-gold gradient */}
     <h1 className="ll-wordmark" id="ll-wordmark">
       AiCoLegion
     </h1>
 
-    {/* Tagline — appears last, "INTELLIGENCE" is subtly accented */}
+    {/* Tagline — BUILDING THE INTELLIGENCE OF TOMORROW */}
     <p className="ll-tagline" id="loading-tagline">
       BUILDING THE{' '}
       <span className="ll-tagline-accent">INTELLIGENCE</span>

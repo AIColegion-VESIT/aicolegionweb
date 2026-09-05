@@ -1,8 +1,8 @@
 // src/loading/components/LoadingProgress.jsx
-// Bottom-of-screen progress indicator:
-// Left anchor:  "LOADING A BRIGHTER TOMORROW" with a thin line
-// Right anchor: "AI COLEGION"
-// Middle line grows from 0 → 100% during the animation
+// Bottom-of-screen progress indicator with exact text:
+// Left: "LOADING A BRIGHTER TOMORROW"
+// Center: Animated Progress line
+// Right: "AI COLEGION"
 
 import './LoadingProgress.css';
 

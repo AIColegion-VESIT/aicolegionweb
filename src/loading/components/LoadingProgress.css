@@ -2,59 +2,62 @@
 
 .lp-root {
   position: absolute;
-  bottom: clamp(22px, 3.5vh, 40px);
-  left: clamp(20px, 3.5vw, 48px);
-  right: clamp(20px, 3.5vw, 48px);
+  bottom: clamp(22px, 3.8vh, 44px);
+  left: clamp(20px, 3.8vw, 54px);
+  right: clamp(20px, 3.8vw, 54px);
 
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 
   z-index: 10;
-
-  /* Starts invisible; GSAP fades it in at stage 4 */
   opacity: 0;
   will-change: opacity;
+  pointer-events: none;
 }
 
 /* ─── Labels ─────────────────────────────────────────────────────────────── */
 .lp-label {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.44rem, 0.65vw, 0.58rem);
+  font-family: 'Space Grotesk', 'Inter', monospace, sans-serif;
+  font-size: clamp(0.46rem, 0.68vw, 0.60rem);
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(140, 180, 255, 0.32);
+  color: rgba(212, 165, 116, 0.65);
   white-space: nowrap;
   flex-shrink: 0;
+  text-shadow: 0 0 12px rgba(212, 165, 116, 0.25);
 }
 
 /* ─── Track + fill ───────────────────────────────────────────────────────── */
 .lp-track {
   flex: 1;
-  height: 1px;
-  background: rgba(80, 130, 255, 0.10);
+  height: 2px;
+  background: rgba(200, 149, 108, 0.15);
   overflow: hidden;
-  border-radius: 1px;
+  border-radius: 2px;
+  position: relative;
 }
 
 .lp-fill {
   height: 100%;
   width: 0%;
 
-  /* Blue-to-purple gradient matching the cluster nodes */
+  /* Warm gold to amber coral gradient */
   background: linear-gradient(
     90deg,
-    rgba(56, 120, 255, 0.45) 0%,
-    rgba(100, 180, 255, 0.90) 50%,
-    rgba(140, 80, 240, 0.55) 100%
+    rgba(200, 149, 108, 0.5) 0%,
+    rgba(212, 165, 116, 0.95) 45%,
+    rgba(224, 120, 80, 0.95) 85%,
+    rgba(240, 180, 130, 1) 100%
   );
-  border-radius: 1px;
+  border-radius: 2px;
   will-change: width;
+  box-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
 
-  /* Subtle shimmer on the fill */
+  /* Subtle shimmer animation */
   background-size: 200% 100%;
-  animation: lp-shimmer 2.5s linear infinite;
+  animation: lp-shimmer 2.2s linear infinite;
 }
 
 @keyframes lp-shimmer {
@@ -62,17 +65,25 @@
   100% { background-position: -200% 0; }
 }
 
-/* ─── Mobile: hide left label to save space ─────────────────────────────── */
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 639px) {
   .lp-label--left {
-    display: none;
+    font-size: 0.44rem;
+    letter-spacing: 0.16em;
+  }
+  .lp-label--right {
+    font-size: 0.44rem;
+    letter-spacing: 0.16em;
   }
   .lp-root {
     left: 18px;
     right: 18px;
+    gap: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-fill { animation: none; }
+  .lp-fill {
+    animation: none;
+  }
 }
