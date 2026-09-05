@@ -1,0 +1,290 @@
+/* src/landing/LandingHero.css */
+/* Hero Section Styles — Premium Purple & Dark Aesthetic */
+
+:root {
+  --landing-bg-dark: #07050d;
+  --landing-bg-card: rgba(15, 10, 25, 0.65);
+  --landing-purple-main: #a855f7;
+  --landing-purple-glow: rgba(168, 85, 247, 0.4);
+  --landing-purple-light: #c084fc;
+  --landing-text-white: #ffffff;
+  --landing-text-muted: #cbd5e1;
+  --landing-border-purple: rgba(168, 85, 247, 0.25);
+  --landing-font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base Hero Section Layout */
+.landing-hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--landing-bg-dark);
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(126, 34, 206, 0.08) 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--landing-font-sans);
+  color: var(--landing-text-white);
+}
+
+/* ── 1. Floating Top Navigation ── */
+.landing-nav-container {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.landing-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--landing-bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--landing-border-purple);
+  border-radius: 9999px;
+  padding: 5px 7px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(168, 85, 247, 0.12);
+  max-width: 92vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.landing-nav-pill::-webkit-scrollbar {
+  display: none;
+}
+
+.landing-nav-item {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 7px 20px;
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.landing-nav-item:hover {
+  color: var(--landing-text-white);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.landing-nav-item.active {
+  color: var(--landing-text-white);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(126, 34, 206, 0.25));
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+}
+
+/* ── 2. Left-Aligned Hero Main Content ── */
+.landing-hero-content-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 880px;
+  width: 100%;
+  margin: auto auto auto 8%;
+  transform: translateY(-10px);
+  padding: 20px 16px 20px;
+}
+
+/* Logo Animation/Styling */
+.landing-logo-wrapper {
+  margin-bottom: 20px;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.landing-logo-wrapper:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* Top Dash Accent */
+.landing-top-dash {
+  width: 32px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+/* 3-Line Headline */
+.landing-hero-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 16px 0;
+  line-height: 1.02;
+  font-family: var(--landing-font-sans) !important;
+}
+
+.headline-line1 {
+  font-size: clamp(2.0rem, 4.4vw, 3.6rem);
+  font-weight: 300; /* Ultra-light / thin */
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase !important;
+}
+
+.headline-line2 {
+  font-size: clamp(2.4rem, 5.3vw, 4.3rem);
+  font-weight: 800; /* Bold */
+  background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 30%, #c084fc 65%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.45));
+  letter-spacing: 0.03em;
+  text-transform: uppercase !important;
+}
+
+.headline-line3 {
+  font-size: clamp(2.4rem, 5.3vw, 4.3rem);
+  font-weight: 800; /* Bold */
+  background: linear-gradient(135deg, #ffffff 0%, #d8b4fe 30%, #a855f7 65%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.4));
+  letter-spacing: 0.03em;
+  text-transform: uppercase !important;
+}
+
+/* Sub-strip */
+.landing-hero-substrip {
+  font-size: clamp(0.72rem, 1.2vw, 0.85rem);
+  font-weight: 500;
+  color: #94a3b8;
+  letter-spacing: 0.28em;
+  margin: 20px 0 36px 0;
+  text-transform: uppercase !important;
+}
+
+.landing-hero-substrip .separator {
+  color: #64748b;
+  margin: 0 10px;
+  font-weight: 300;
+}
+
+/* CTA Buttons Container */
+.landing-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Base Button Styles */
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.landing-btn .arrow-icon {
+  transition: transform 0.25s ease;
+}
+
+.landing-btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Primary CTA Button (Gradient Border Pill) */
+.landing-btn-primary-gradient {
+  background: rgba(15, 10, 25, 0.75);
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(rgba(15, 10, 25, 0.75), rgba(15, 10, 25, 0.75)), linear-gradient(135deg, #c084fc, #38bdf8);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 12px 28px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.landing-btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.4);
+}
+
+/* Secondary CTA Button (Underline Text) */
+.landing-btn-secondary-underline {
+  background: transparent;
+  color: #ffffff;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0;
+  padding: 8px 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.landing-btn-secondary-underline:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+/* ── 3. Responsive Adaptations ── */
+@media (max-width: 640px) {
+  .landing-hero-section {
+    padding: 16px 16px 36px;
+  }
+
+  .landing-nav-pill {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .landing-nav-item {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+  }
+
+  .landing-hero-content-wrapper {
+    margin: 20px auto 0 5%;
+    padding: 16px 8px 16px;
+  }
+
+  .headline-line1 {
+    font-size: 1.8rem;
+  }
+
+  .headline-line2,
+  .headline-line3 {
+    font-size: 2.1rem;
+  }
+
+  .landing-hero-substrip {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .landing-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
