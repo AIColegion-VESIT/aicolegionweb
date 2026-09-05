@@ -554,8 +554,15 @@ export default function EventsDashboardPage() {
         fontFamily: "'Inter', sans-serif",
       }}
     >
-      {/* Subtle atmospheric spark chamber background */}
-      <SparkChamber bgColor="#07080A" opacity={0.35} blur="3px" />
+      {/* Atmospheric spark chamber background & ambient lighting */}
+      <SparkChamber bgColor="#07080A" opacity={0.78} emissionRate={1.05} fieldStrength={1.1} blur="1px" />
+
+      {/* Atmospheric Ambient Glow Accents */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute -top-[10%] left-1/4 w-[700px] h-[700px] rounded-full bg-[#F59E0B]/[0.09] blur-[140px]" />
+        <div className="absolute top-1/2 -right-[5%] w-[600px] h-[600px] rounded-full bg-[#D97706]/[0.08] blur-[130px]" />
+        <div className="absolute bottom-[10%] left-[5%] w-[650px] h-[650px] rounded-full bg-[#B45309]/[0.07] blur-[150px]" />
+      </div>
 
       {/* ── Main Editorial Showcase Hero ───────────────────────────────────── */}
       <main
@@ -781,17 +788,17 @@ export default function EventsDashboardPage() {
           </h2>
         </div>
 
-        {/* Timeline Cards Grid (Spacious, Equal Spacing: Image, Name, Gist, Date) */}
+        {/* Timeline Cards Grid (Center-Aligned & Spacious: Image, Name, Gist, Date) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 lg:gap-10">
           {EVENTS.map((evt) => (
             <div
               key={evt.id}
               onClick={() => setSelectedEvent(evt)}
-              className="group flex flex-col justify-between p-6 sm:p-7 rounded-[28px] bg-[#111216]/90 hover:bg-[#16171D] border border-white/[0.08] hover:border-[#E8BD8C]/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] cursor-pointer"
+              className="group flex flex-col justify-between items-center text-center p-6 sm:p-7 rounded-[28px] bg-[#111216]/90 hover:bg-[#16171D] border border-white/[0.08] hover:border-[#E8BD8C]/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] cursor-pointer"
             >
-              <div className="flex flex-col flex-1">
+              <div className="flex flex-col items-center text-center flex-1 w-full">
                 {/* 1. Top Image Banner */}
-                <div className="relative w-full h-[210px] sm:h-[230px] rounded-2xl overflow-hidden bg-black/60 mb-6 sm:mb-7 border border-white/[0.06] flex items-center justify-center">
+                <div className="relative w-full h-[210px] sm:h-[230px] rounded-2xl overflow-hidden bg-black/60 mb-7 border border-white/[0.06] flex items-center justify-center">
                   <SafeImg
                     src={evt.images[0]?.url}
                     fallback={evt.images[0]?.fallback}
@@ -801,18 +808,18 @@ export default function EventsDashboardPage() {
                 </div>
 
                 {/* 2. Name */}
-                <h3 className="text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug mb-3.5 group-hover:text-[#FBBF24] transition-colors">
+                <h3 className="text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug mb-4 group-hover:text-[#FBBF24] transition-colors text-center">
                   {evt.title}
                 </h3>
 
                 {/* 3. Small Gist */}
-                <p className="text-[14.5px] text-[#94A3B8] leading-[1.75] line-clamp-3 mb-6 flex-1">
+                <p className="text-[14.5px] text-[#94A3B8] leading-[1.8] line-clamp-3 mb-7 flex-1 max-w-[340px] mx-auto text-center">
                   {evt.shortDesc || evt.description}
                 </p>
               </div>
 
               {/* 4. Date */}
-              <div className="pt-4.5 pb-0.5 border-t border-white/[0.08] mt-auto">
+              <div className="w-full text-center flex items-center justify-center pt-5 pb-1 border-t border-white/[0.08] mt-auto">
                 <span className="text-xs sm:text-[13px] font-semibold text-[#E8BD8C] tracking-wider">{evt.dateBadge}</span>
               </div>
             </div>
