@@ -468,7 +468,7 @@ export default function EventsDashboardPage() {
             maxWidth: '1380px',
             margin: '0 auto',
             width: '100%',
-            padding: '0 24px sm:0 40px',
+            padding: '0 24px',
             boxSizing: 'border-box',
           }}
         >
@@ -744,10 +744,10 @@ export default function EventsDashboardPage() {
         /* Editorial Showcase Grid */
         .editorial-showcase-grid {
           display: grid;
-          grid-template-columns: 1fr 1.25fr;
+          grid-template-columns: 1.05fr 1.25fr;
           align-items: center;
-          gap: 40px;
-          min-height: 560px;
+          gap: 48px;
+          min-height: 640px;
         }
 
         /* Left Column */
@@ -755,7 +755,8 @@ export default function EventsDashboardPage() {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          justify-content: center;
+          justify-content: space-between;
+          min-height: 610px;
           z-index: 10;
         }
 
@@ -765,13 +766,13 @@ export default function EventsDashboardPage() {
           letter-spacing: 0.25em;
           text-transform: uppercase;
           color: #A39688;
-          margin-bottom: 18px;
+          margin-bottom: 12px;
         }
 
         .editorial-headline {
           display: flex;
           flex-direction: column;
-          margin: 0 0 20px 0;
+          margin: 0 0 16px 0;
           line-height: 1.05;
           letter-spacing: -0.02em;
         }
@@ -794,8 +795,8 @@ export default function EventsDashboardPage() {
         }
 
         .editorial-active-event-block {
-          margin: 12px 0 28px 0;
-          min-height: 104px;
+          margin: 8px 0 20px 0;
+          min-height: 96px;
         }
 
         .editorial-event-info {
@@ -846,7 +847,7 @@ export default function EventsDashboardPage() {
         }
 
         .editorial-cta-wrap {
-          margin-bottom: 36px;
+          margin-bottom: 28px;
         }
 
         .editorial-btn-explore {
@@ -919,15 +920,15 @@ export default function EventsDashboardPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          min-height: 570px;
+          min-height: 640px;
           perspective: 1200px;
         }
 
         .carousel-3d-stage {
           position: relative;
           width: 100%;
-          max-width: 580px;
-          height: 550px;
+          max-width: 640px;
+          height: 610px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -935,9 +936,9 @@ export default function EventsDashboardPage() {
 
         .carousel-card-layer {
           position: absolute;
-          width: 320px;
-          height: 510px;
-          border-radius: 20px;
+          width: 360px;
+          height: 590px;
+          border-radius: 22px;
           transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
                       opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
                       filter 0.5s ease;
@@ -958,26 +959,26 @@ export default function EventsDashboardPage() {
         }
 
         .layer-prev {
-          transform: translateX(-125px) scale(0.86) translateZ(0px) rotateY(8deg);
+          transform: translateX(-140px) scale(0.88) translateZ(0px) rotateY(8deg);
           opacity: 0.65;
           z-index: 5;
         }
 
         .layer-next {
-          transform: translateX(125px) scale(0.86) translateZ(0px) rotateY(-8deg);
+          transform: translateX(140px) scale(0.88) translateZ(0px) rotateY(-8deg);
           opacity: 0.65;
           z-index: 5;
         }
 
         .layer-far-prev {
-          transform: translateX(-215px) scale(0.72) translateZ(-40px) rotateY(14deg);
+          transform: translateX(-240px) scale(0.74) translateZ(-40px) rotateY(14deg);
           opacity: 0.30;
           z-index: 2;
           pointer-events: none;
         }
 
         .layer-far-next {
-          transform: translateX(215px) scale(0.72) translateZ(-40px) rotateY(-14deg);
+          transform: translateX(240px) scale(0.74) translateZ(-40px) rotateY(-14deg);
           opacity: 0.30;
           z-index: 2;
           pointer-events: none;
@@ -987,7 +988,7 @@ export default function EventsDashboardPage() {
         .carousel-card-inner {
           width: 100%;
           height: 100%;
-          border-radius: 20px;
+          border-radius: 22px;
           overflow: hidden;
           background: #0E0E12;
           border: 1px solid rgba(255, 255, 255, 0.12);
