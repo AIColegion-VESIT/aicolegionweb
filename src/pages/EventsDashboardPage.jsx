@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
+import SparkChamber from '../components/SparkChamber';
 import {
   ArrowLeft, ArrowRight, Calendar, Clock, MapPin,
   Users, Database, FileText, Laptop, ExternalLink,
@@ -642,40 +643,23 @@ const EventSection = ({ event, isFirst, isLast }) => {
 // ─── Main Dashboard Page ──────────────────────────────────────────────────────
 export default function EventsDashboardPage() {
   return (
-    <div style={{ minHeight: '100vh', background: '#070B14', color: '#E2E8F0', overflowX: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: '#070B14', color: '#E2E8F0', overflowX: 'hidden', position: 'relative' }}>
+      {/* Spark Chamber Particle Canvas Background */}
+      <SparkChamber />
+
       <main
         style={{
-          background: '#070B14',
+          background: 'transparent',
           color: '#E2E8F0',
           fontFamily: "'Inter', 'Outfit', sans-serif",
           position: 'relative',
+          zIndex: 1,
           overflow: 'hidden',
           minHeight: '100vh',
           paddingTop: '88px',
           paddingBottom: '100px',
         }}
       >
-        {/* Fixed high-visibility background image (60% opacity) */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundImage: 'url(/events-bg.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            opacity: 0.60,
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        />
-
-        {/* Ambient atmospheric lighting overlays */}
-        <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: '-120px', right: '-160px', width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.14) 0%, transparent 70%)', filter: 'blur(60px)' }} />
-          <div style={{ position: 'absolute', bottom: '-140px', left: '-180px', width: '640px', height: '640px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)', filter: 'blur(70px)' }} />
-        </div>
 
         {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 8px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -687,10 +671,11 @@ export default function EventsDashboardPage() {
             color: '#FFFFFF',
             margin: 0,
             letterSpacing: '0.01em',
+            textShadow: '0 2px 16px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 0, 0, 0.95)',
           }}>
             Events &amp; Workshops
           </h1>
-          <p style={{ marginTop: '8px', fontSize: '0.9rem', color: '#94A3B8', maxWidth: '520px', lineHeight: 1.6 }}>
+          <p style={{ marginTop: '8px', fontSize: '0.9rem', color: '#CBD5E1', maxWidth: '520px', lineHeight: 1.6, textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)' }}>
             A complete timeline of AI CoLegion workshops, hackathons, and masterclasses.
           </p>
           {/* Subtle glowing connector to timeline spine */}
