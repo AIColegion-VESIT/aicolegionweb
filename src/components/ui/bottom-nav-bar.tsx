@@ -64,7 +64,7 @@ export function BottomNavBar({
       transition={{ ...SPRING, stiffness: 300, damping: 22, delay: 0.06 }}
       className={cn(
         "relative h-[52px] rounded-full",
-        "min-w-[300px] max-w-[92vw]",
+        "w-max max-w-[94vw] min-w-[280px]",
         // Glass surface — outer shell only
         "bg-[rgba(10,10,10,0.92)] backdrop-blur-2xl",
         "border border-white/[0.08]",

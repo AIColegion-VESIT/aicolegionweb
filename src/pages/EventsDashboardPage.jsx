@@ -286,7 +286,7 @@ const EventCarousel = ({ images }) => {
 
   const cur = images[idx];
   return (
-    <Glass style={{ padding: '22px', borderRadius: '22px', background: 'rgba(12, 12, 12, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column', height: '100%', minHeight: '520px', justifyContent: 'space-between', boxSizing: 'border-box' }}>
+    <Glass className="event-carousel-card" style={{ padding: '22px', borderRadius: '22px', background: 'rgba(12, 12, 12, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column', height: '100%', minHeight: '520px', justifyContent: 'space-between', boxSizing: 'border-box' }}>
       {/* Header row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -317,6 +317,7 @@ const EventCarousel = ({ images }) => {
       {/* Image Container */}
       <div
         ref={imgWrapRef}
+        className="event-carousel-img-wrap"
         style={{
           borderRadius: '16px',
           overflow: 'hidden',
@@ -376,8 +377,8 @@ const EventSection = ({ event, isFirst, isLast }) => {
           });
         },
         {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.10,
+          rootMargin: '0px 0px -30px 0px',
         }
       );
 
@@ -396,10 +397,9 @@ const EventSection = ({ event, isFirst, isLast }) => {
   return (
     <section
       ref={sectionRef}
+      className={`event-section-row ${isFirst ? 'event-section-first' : ''}`}
       style={{
         minHeight: isFirst ? 'auto' : '100vh',
-        display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1fr) 48px minmax(0, 1fr)',
         alignItems: 'stretch',
         maxWidth: '1380px',
         margin: '0 auto',
@@ -408,8 +408,19 @@ const EventSection = ({ event, isFirst, isLast }) => {
         position: 'relative',
       }}
     >
-      {/* ── LEFT: Event Detail Card ──────────────────────────────────── */}
+      {/* ── MOBILE TIMELINE HEADER (Visible only on mobile/tablet) ────── */}
+      <div className="event-mobile-header" style={{ display: 'none', flexDirection: 'column', alignItems: 'flex-start', gap: '8px', width: '100%', marginBottom: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px rgba(245,158,11,0.85)', flexShrink: 0 }} />
+          <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#FBBF24', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            {event.monthLabel}
+          </span>
+        </div>
+      </div>
+
+      {/* ── LEFT / MAIN: Event Detail Card ──────────────────────────── */}
       <div
+        className="event-left-card"
         style={{
           minWidth: 0,
           paddingRight: '32px',
@@ -418,7 +429,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
           justifyContent: 'center',
           gap: '18px',
           opacity: isRevealed ? 1 : 0,
-          transform: isRevealed ? 'translateX(0)' : 'translateX(-45px)',
+          transform: isRevealed ? 'translateX(0)' : 'translateX(-30px)',
           transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
           willChange: 'opacity, transform',
         }}
@@ -439,19 +450,22 @@ const EventSection = ({ event, isFirst, isLast }) => {
 
         {/* Title */}
         <div>
-          <h2 style={{
-            fontSize: 'clamp(2.5rem, 4.2vw, 4rem)',
-            fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
-            fontWeight: 400,
-            letterSpacing: '0.01em',
-            lineHeight: 1.15,
-            margin: 0,
-            color: '#FFFFFF',
-            textShadow: '0 2px 14px rgba(0, 0, 0, 0.9)',
-          }}>
+          <h2
+            className="event-title-heading"
+            style={{
+              fontSize: 'clamp(2.4rem, 4.2vw, 4rem)',
+              fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+              fontWeight: 400,
+              letterSpacing: '0.01em',
+              lineHeight: 1.15,
+              margin: 0,
+              color: '#FFFFFF',
+              textShadow: '0 2px 14px rgba(0, 0, 0, 0.9)',
+            }}
+          >
             {event.title}
           </h2>
-          <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(245,158,11,0.75)', textTransform: 'uppercase' }}>
+          <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(245,158,11,0.85)', textTransform: 'uppercase' }}>
             {event.subtitle}
           </p>
         </div>
@@ -461,13 +475,13 @@ const EventSection = ({ event, isFirst, isLast }) => {
           {event.description}
         </p>
 
-        {/* Feature chips (Higher visibility / opacity) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
+        {/* Feature chips */}
+        <div className="event-features-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
           {event.features.map(({ icon: Icon, label, color, bg }, fi) => (
             <div
               key={label}
               style={{
-                padding: '12px 15px',
+                padding: '12px 14px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '11px',
@@ -493,8 +507,9 @@ const EventSection = ({ event, isFirst, isLast }) => {
           ))}
         </div>
 
-        {/* Stats bar (Higher visibility / opacity) */}
+        {/* Stats bar */}
         <div
+          className="event-stats-bar"
           style={{
             padding: '15px 22px',
             borderRadius: '13px',
@@ -508,9 +523,9 @@ const EventSection = ({ event, isFirst, isLast }) => {
             transitionDelay: isRevealed ? '0.3s' : '0s',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div className="event-stats-inner" style={{ display: 'flex', alignItems: 'center' }}>
             {event.stats.map(({ icon: Icon, value, label }, si) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.10)' : 'none', paddingRight: si < event.stats.length - 1 ? '16px' : 0, paddingLeft: si > 0 ? '16px' : 0 }}>
+              <div key={label} className="event-stat-item" style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.10)' : 'none', paddingRight: si < event.stats.length - 1 ? '16px' : 0, paddingLeft: si > 0 ? '16px' : 0 }}>
                 <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Icon size={14} color="#FBBF24" />
                 </div>
@@ -524,12 +539,14 @@ const EventSection = ({ event, isFirst, isLast }) => {
         </div>
 
         {/* CTAs */}
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="event-btn-group" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <a
             href="#"
+            className="event-btn-primary"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '8px',
               padding: '11px 24px',
               borderRadius: '999px',
@@ -556,9 +573,11 @@ const EventSection = ({ event, isFirst, isLast }) => {
             View Gallery <ArrowRight size={14} />
           </a>
           <button
+            className="event-btn-secondary"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '8px',
               padding: '11px 22px',
               borderRadius: '11px',
@@ -578,9 +597,9 @@ const EventSection = ({ event, isFirst, isLast }) => {
         </div>
       </div>
 
-      {/* ── CENTER: Slim, Concise Timeline Spine ───────────────────────── */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', width: '48px', minWidth: '48px' }}>
-        {/* Full-height spine behind everything - ALWAYS continuously visible and perfectly centered */}
+      {/* ── CENTER: Desktop Spine (Hidden on mobile) ────────────────── */}
+      <div className="event-spine-col" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', width: '48px', minWidth: '48px' }}>
+        {/* Full-height spine behind everything - ALWAYS continuously visible and centered */}
         <div aria-hidden="true" style={{
           position: 'absolute', top: 0, bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '2px',
           background: 'rgba(245, 158, 11, 0.30)',
@@ -606,7 +625,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
           >
             {event.monthLabel}
           </span>
-          {/* Glowing node - pulses independently */}
+          {/* Glowing node */}
           <div
             style={{
               width: '14px',
@@ -626,8 +645,9 @@ const EventSection = ({ event, isFirst, isLast }) => {
         </div>
       </div>
 
-      {/* ── RIGHT: Extended Image Gallery ─────────────────────────────── */}
+      {/* ── RIGHT: Image Gallery (Moves below info on mobile) ────────── */}
       <div
+        className="event-gallery-col"
         style={{
           minWidth: 0,
           paddingLeft: '32px',
@@ -635,13 +655,20 @@ const EventSection = ({ event, isFirst, isLast }) => {
           flexDirection: 'column',
           justifyContent: 'center',
           opacity: isRevealed ? 1 : 0,
-          transform: isRevealed ? 'translateX(0)' : 'translateX(45px)',
+          transform: isRevealed ? 'translateX(0)' : 'translateX(30px)',
           transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
           willChange: 'opacity, transform',
         }}
       >
         <EventCarousel images={event.images} />
       </div>
+
+      {/* ── MOBILE SECTION CONNECTOR LINE (Between events on mobile) ─── */}
+      {!isLast && (
+        <div className="event-mobile-divider" style={{ display: 'none', justifyContent: 'center', width: '100%', marginTop: '24px' }}>
+          <div style={{ width: '2px', height: '36px', background: 'linear-gradient(to bottom, rgba(245,158,11,0.4), rgba(245,158,11,0.1))' }} />
+        </div>
+      )}
     </section>
   );
 };
@@ -668,12 +695,12 @@ export default function EventsDashboardPage() {
       >
 
         {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 0px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className="events-page-header" style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 0px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h1 style={{
-            fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
+            fontSize: 'clamp(2.2rem, 6.5vw, 3.8rem)',
             fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
             fontWeight: 400,
-            lineHeight: 1.15,
+            lineHeight: 1.18,
             color: '#FFFFFF',
             margin: 0,
             letterSpacing: '0.01em',
@@ -681,7 +708,7 @@ export default function EventsDashboardPage() {
           }}>
             Events &amp; Workshops
           </h1>
-          <p style={{ marginTop: '8px', fontSize: '0.9rem', color: '#CBD5E1', maxWidth: '520px', lineHeight: 1.6, textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)' }}>
+          <p style={{ marginTop: '8px', fontSize: '0.875rem', color: '#CBD5E1', maxWidth: '480px', lineHeight: 1.6, textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)', padding: '0 8px' }}>
             A complete timeline of AI CoLegion workshops, hackathons, and masterclasses.
           </p>
           {/* Subtle glowing connector to timeline spine */}
@@ -692,10 +719,11 @@ export default function EventsDashboardPage() {
         </div>
 
         {/* ── Timeline sections with continuous unified spine ─────────── */}
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: '1380px', margin: '0 auto' }}>
-          {/* Continuous unbroken spine running full height of all events */}
+        <div className="events-timeline-container" style={{ position: 'relative', zIndex: 1, maxWidth: '1380px', margin: '0 auto' }}>
+          {/* Continuous unbroken spine running full height of all events on desktop */}
           <div
             aria-hidden="true"
+            className="events-desktop-spine"
             style={{
               position: 'absolute',
               top: 0,
@@ -720,15 +748,15 @@ export default function EventsDashboardPage() {
         </div>
 
         {/* ── Footer spacer line ──────────────────────────────────────── */}
-        <div style={{ maxWidth: '1380px', margin: '0 auto', padding: '0 40px 60px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '16px 24px', borderRadius: '12px', background: 'rgba(245,158,11,0.04)', border: '1px solid rgba(245,158,11,0.15)' }}>
-            <MapPin size={14} color="#F59E0B" />
+        <div style={{ maxWidth: '1380px', margin: '0 auto', padding: '0 24px 60px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '14px 20px', borderRadius: '12px', background: 'rgba(245,158,11,0.04)', border: '1px solid rgba(245,158,11,0.15)', textAlign: 'center' }}>
+            <MapPin size={14} color="#F59E0B" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '0.8125rem', color: '#94A3B8' }}>AI &amp; DS Department, VESIT · Chembur, Mumbai</span>
           </div>
         </div>
       </main>
 
-      {/* Animation styles */}
+      {/* Responsive & Animation Styles */}
       <style>{`
         @keyframes etd-pulse-anim {
           0%   { transform: scale(1);    opacity: 0.65; }
@@ -737,9 +765,108 @@ export default function EventsDashboardPage() {
         }
         .etd-pulse { animation: etd-pulse-anim 2.5s ease-out infinite; }
 
-        @media (max-width: 860px) {
-          section[data-etd="true"] {
+        /* Desktop layout (>= 901px) */
+        @media (min-width: 901px) {
+          .event-section-row {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) !important;
+          }
+          .event-spine-col {
+            display: flex !important;
+          }
+          .event-mobile-header {
+            display: none !important;
+          }
+          .event-mobile-divider {
+            display: none !important;
+          }
+          .events-desktop-spine {
+            display: block !important;
+          }
+        }
+
+        /* Tablet & Mobile layout (<= 900px) */
+        @media (max-width: 900px) {
+          .event-section-row {
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 32px 20px 40px !important;
+            gap: 20px !important;
+            min-height: auto !important;
+          }
+          .event-section-first {
+            padding-top: 16px !important;
+          }
+          .event-spine-col {
+            display: none !important;
+          }
+          .events-desktop-spine {
+            display: none !important;
+          }
+          .event-mobile-header {
+            display: flex !important;
+          }
+          .event-mobile-divider {
+            display: flex !important;
+          }
+          .event-left-card {
+            padding-right: 0 !important;
+            width: 100% !important;
+            transform: none !important;
+          }
+          .event-gallery-col {
+            padding-left: 0 !important;
+            width: 100% !important;
+            transform: none !important;
+          }
+          .event-carousel-card {
+            min-height: auto !important;
+            padding: 16px !important;
+            border-radius: 18px !important;
+          }
+          .event-carousel-img-wrap {
+            min-height: 260px !important;
+            max-height: 380px !important;
+          }
+        }
+
+        /* Small Mobile layout (<= 520px) */
+        @media (max-width: 520px) {
+          .event-section-row {
+            padding: 24px 16px 36px !important;
+            gap: 16px !important;
+          }
+          .events-page-header {
+            padding: 20px 14px 0px !important;
+          }
+          .event-features-grid {
             grid-template-columns: 1fr !important;
+            gap: 8px !important;
+          }
+          .event-stats-inner {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 6px !important;
+          }
+          .event-stat-item {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border-right: none !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 6px !important;
+          }
+          .event-btn-group {
+            flex-direction: column !important;
+            width: 100% !important;
+          }
+          .event-btn-primary, .event-btn-secondary {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .event-carousel-img-wrap {
+            min-height: 220px !important;
+            max-height: 320px !important;
           }
         }
       `}</style>
