@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 export default function SparkChamber({
-  bgColor = '#070B14',
+  bgColor = '#060606',
   emissionRate = 0.85,
   fieldStrength = 1.0,
   blur = '3px',
@@ -529,7 +529,7 @@ export default function SparkChamber({
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(ellipse at center, rgba(7, 11, 20, 0.4) 0%, rgba(7, 11, 20, 0.75) 100%)',
+            background: 'radial-gradient(ellipse at center, rgba(6, 6, 6, 0.4) 0%, rgba(6, 6, 6, 0.8) 100%)',
             pointerEvents: 'none',
           }}
         />
