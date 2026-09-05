@@ -22,7 +22,7 @@ const DefaultBellIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export type NavItem = {
   id: string | number;
-  icon: React.ReactElement;
+  icon: React.ReactElement<any>;
   label?: string;
   onClick?: () => void;
   href?: string;
@@ -117,17 +117,19 @@ export const LimelightNav = ({
           <button
             key={id}
             type="button"
-            ref={el => (navItemRefs.current[index] = el)}
+            ref={el => {
+              navItemRefs.current[index] = el;
+            }}
             className={`relative z-20 flex h-full cursor-pointer items-center justify-center gap-2 px-3 md:px-5 py-2 rounded-full transition-all duration-200 select-none bg-transparent border-none ${
               isCurrent ? 'text-white' : 'text-slate-400 hover:text-slate-200'
             } ${iconContainerClassName}`}
             onClick={() => handleItemClick(index, onClick)}
             aria-label={label}
           >
-            {cloneElement(icon, {
+            {cloneElement(icon as React.ReactElement<{ className?: string }>, {
               className: `w-5 h-5 transition-all duration-200 ${
                 isCurrent ? 'opacity-100 scale-110 text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]' : 'opacity-60 text-slate-400'
-              } ${(icon.props as any)?.className || ''} ${iconClassName}`,
+              } ${(icon.props as { className?: string })?.className || ''} ${iconClassName}`,
             })}
             {showLabels && label && (
               <span
