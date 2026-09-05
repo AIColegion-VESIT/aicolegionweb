@@ -2,7 +2,7 @@
 // Main Landing Hero Component
 
 import { Link } from 'react-router-dom';
-import Navbar from './Navbar';
+
 import Logo from './Logo';
 import ParticleWaveCanvas from './ParticleWaveCanvas';
 import './LandingHero.css';
@@ -10,8 +10,7 @@ import './LandingHero.css';
 const LandingHero = () => {
   return (
     <section id="home" className="landing-hero-section" aria-label="Landing Hero">
-      {/* ── Top Navigation Bar ── */}
-      <Navbar />
+
 
       {/* ── Interactive Galaxy Background Canvas ── */}
       <ParticleWaveCanvas />

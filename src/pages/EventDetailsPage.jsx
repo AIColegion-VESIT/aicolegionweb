@@ -3,7 +3,6 @@
 
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Calendar, MapPin, Trophy, Users, Clock, ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import { getEventById } from '../data/events';
@@ -50,8 +49,7 @@ const EventDetailsPage = () => {
 
   return (
     <>
-      <Navbar />
-      <main style={{ paddingTop: '68px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <main style={{ paddingTop: '88px', paddingBottom: '100px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
 
         {/* Event Banner */}
         <div

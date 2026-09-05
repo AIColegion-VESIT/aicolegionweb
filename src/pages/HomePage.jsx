@@ -12,14 +12,14 @@ import ScrollToTop from '../components/ScrollToTop';
 const HomePage = () => {
   return (
     <>
-      <main>
+      <main style={{ paddingTop: '88px', paddingBottom: '100px' }}>
         <LandingHero />
         <AboutSection />
         <EventsSection />
         <WhyJoinSection />
         <TeamSection />
       </main>
-      <Footer />
+      <Footer style={{ paddingBottom: '100px' }} />
       <ScrollToTop />
     </>
   );
