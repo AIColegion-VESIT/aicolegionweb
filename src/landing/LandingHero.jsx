@@ -1,6 +1,7 @@
 // src/landing/LandingHero.jsx
 // Main Landing Hero Component
 
+import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import Logo from './Logo';
 import ParticleWaveCanvas from './ParticleWaveCanvas';
@@ -39,14 +40,14 @@ const LandingHero = () => {
 
         {/* CTA Buttons */}
         <div className="landing-hero-actions">
-          <a href="#events" className="landing-btn landing-btn-primary-gradient">
+          <Link to="/events" className="landing-btn landing-btn-primary-gradient">
             EXPLORE EVENTS
             <span className="arrow-icon" aria-hidden="true">→</span>
-          </a>
+          </Link>
 
-          <a href="#council" className="landing-btn landing-btn-secondary-underline">
+          <Link to="/council" className="landing-btn landing-btn-secondary-underline">
             MEET THE COUNCIL
-          </a>
+          </Link>
         </div>
       </div>
     </section>

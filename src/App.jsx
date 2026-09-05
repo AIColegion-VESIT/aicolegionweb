@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import AboutPage from './pages/AboutPage';
 import TeamPage from './pages/TeamPage';
+import ContactPage from './pages/ContactPage';
 import RegisterPage from './pages/RegisterPage';
 import EventDetailsPage from './pages/EventDetailsPage';
 import MindMeshDetailPage from './pages/MindMeshDetailPage';
@@ -97,9 +98,11 @@ const App = () => {
         <ScrollReset />
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/events" element={<EventsDashboardPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/events" element={<EventsDashboardPage />} />
+          <Route path="/council" element={<TeamPage />} />
           <Route path="/team" element={<TeamPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/events/mind-mesh" element={<MindMeshDetailPage />} />
           <Route path="/events/:eventId" element={<EventDetailsPage />} />
