@@ -1,0 +1,48 @@
+/* src/loading/components/FlowField.css */
+
+.ff-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: auto; /* allow mouse movement tracking */
+  z-index: 1;
+}
+
+.ff-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Subtle warm ambient center glow */
+.ff-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(212, 165, 116, 0.08) 0%,
+    rgba(224, 120, 80, 0.04) 40%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Edge vignette for deep cinema feel */
+.ff-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(10, 10, 10, 0.4) 75%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
