@@ -6,7 +6,6 @@ import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
-import Navbar from '../landing/Navbar';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import {
@@ -644,9 +643,6 @@ const EventSection = ({ event, isFirst, isLast }) => {
 export default function EventsDashboardPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#070B14', color: '#E2E8F0', overflowX: 'hidden' }}>
-      <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
-        <Navbar />
-      </header>
       <main
         style={{
           background: '#070B14',
@@ -655,6 +651,7 @@ export default function EventsDashboardPage() {
           position: 'relative',
           overflow: 'hidden',
           minHeight: '100vh',
+          paddingBottom: '100px',
         }}
       >
         {/* Fixed high-visibility background image (60% opacity) */}

@@ -2,7 +2,6 @@
 // Event registration page
 
 import { useSearchParams } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import RegistrationForm from '../components/RegistrationForm';
@@ -16,8 +15,7 @@ const RegisterPage = () => {
 
   return (
     <>
-      <Navbar />
-      <main style={{ paddingTop: '68px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <main style={{ paddingTop: '24px', paddingBottom: '100px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
         {/* Page Header */}
         <section
           style={{

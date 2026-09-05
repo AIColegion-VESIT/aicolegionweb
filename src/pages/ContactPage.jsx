@@ -2,7 +2,6 @@
 // Dedicated Contact Page at /contact
 
 import { useState } from 'react';
-import Navbar from '../landing/Navbar';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import { siteConfig } from '../data/siteConfig';
@@ -56,12 +55,8 @@ const ContactPage = () => {
 
   return (
     <div style={{ minHeight: '100vh', background: '#07050d', color: '#ffffff', overflowX: 'hidden' }}>
-      {/* Top Floating Navbar */}
-      <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
-        <Navbar />
-      </header>
 
-      <main style={{ paddingBottom: '80px' }}>
+      <main style={{ paddingBottom: '100px' }}>
         {/* Page Hero Header */}
         <section
           style={{
