@@ -399,7 +399,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
       style={{
         minHeight: isFirst ? 'auto' : '100vh',
         display: 'grid',
-        gridTemplateColumns: '1fr 48px 1fr',
+        gridTemplateColumns: 'minmax(0, 1fr) 48px minmax(0, 1fr)',
         alignItems: 'stretch',
         maxWidth: '1380px',
         margin: '0 auto',
@@ -411,6 +411,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
       {/* ── LEFT: Event Detail Card ──────────────────────────────────── */}
       <div
         style={{
+          minWidth: 0,
           paddingRight: '32px',
           display: 'flex',
           flexDirection: 'column',
@@ -578,15 +579,11 @@ const EventSection = ({ event, isFirst, isLast }) => {
       </div>
 
       {/* ── CENTER: Slim, Concise Timeline Spine ───────────────────────── */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-        {/* Full-height spine behind everything - ALWAYS continuously visible */}
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', width: '48px', minWidth: '48px' }}>
+        {/* Full-height spine behind everything - ALWAYS continuously visible and perfectly centered */}
         <div aria-hidden="true" style={{
-          position: 'absolute', top: 0, bottom: 0, width: '2px',
-          background: isFirst
-            ? 'linear-gradient(to bottom, transparent 0%, rgba(245,158,11,0.35) 12%, rgba(245,158,11,0.35) 100%)'
-            : isLast
-            ? 'linear-gradient(to bottom, rgba(245,158,11,0.35) 0%, rgba(245,158,11,0.35) 88%, transparent 100%)'
-            : 'rgba(245,158,11,0.30)',
+          position: 'absolute', top: 0, bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '2px',
+          background: 'rgba(245, 158, 11, 0.30)',
           zIndex: 0,
         }} />
         {/* Content centered on spine */}
@@ -632,6 +629,7 @@ const EventSection = ({ event, isFirst, isLast }) => {
       {/* ── RIGHT: Extended Image Gallery ─────────────────────────────── */}
       <div
         style={{
+          minWidth: 0,
           paddingLeft: '32px',
           display: 'flex',
           flexDirection: 'column',
@@ -670,7 +668,7 @@ export default function EventsDashboardPage() {
       >
 
         {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 8px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 0px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h1 style={{
             fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
             fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
@@ -689,12 +687,28 @@ export default function EventsDashboardPage() {
           {/* Subtle glowing connector to timeline spine */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '14px', gap: '3px' }}>
             <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px rgba(245,158,11,0.85)' }} />
-            <div style={{ width: '2px', height: '22px', background: 'linear-gradient(to bottom, rgba(245,158,11,0.7), rgba(245,158,11,0.25))' }} />
+            <div style={{ width: '2px', height: '32px', background: 'linear-gradient(to bottom, rgba(245,158,11,0.8), rgba(245,158,11,0.30))' }} />
           </div>
         </div>
 
-        {/* ── Timeline sections ───────────────────────────────────────── */}
-        <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* ── Timeline sections with continuous unified spine ─────────── */}
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '1380px', margin: '0 auto' }}>
+          {/* Continuous unbroken spine running full height of all events */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '2px',
+              background: 'linear-gradient(to bottom, rgba(245,158,11,0.30) 0%, rgba(245,158,11,0.30) 96%, transparent 100%)',
+              zIndex: 0,
+              pointerEvents: 'none',
+            }}
+          />
+
           {EVENTS.map((evt, i) => (
             <EventSection
               key={evt.id}

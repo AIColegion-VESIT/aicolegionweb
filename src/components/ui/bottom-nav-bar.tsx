@@ -66,10 +66,10 @@ export function BottomNavBar({
         "relative h-[52px] rounded-full",
         "min-w-[300px] max-w-[92vw]",
         // Glass surface — outer shell only
-        "bg-[rgba(11,6,22,0.90)] backdrop-blur-2xl",
+        "bg-[rgba(10,10,10,0.92)] backdrop-blur-2xl",
         "border border-white/[0.08]",
         // Outer glow + depth shadow (NOT clipped by overflow:hidden on inner)
-        "shadow-[0_0_0_1px_rgba(168,85,247,0.14),0_8px_32px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.05)]",
+        "shadow-[0_0_0_1px_rgba(245,158,11,0.20),0_8px_32px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]",
         stickyBottom && "fixed inset-x-0 bottom-5 mx-auto z-50",
         className,
       )}
@@ -99,9 +99,9 @@ export function BottomNavBar({
                 "min-w-[44px] h-[42px]",
                 "px-3 rounded-full",
                 "cursor-pointer select-none",
-                isActive ? "text-white" : "text-white/40 hover:text-white/65",
+                isActive ? "text-white" : "text-white/40 hover:text-white/70",
                 "transition-colors duration-150",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/50",
+                "focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50",
               )}
             >
               {/* Active pill background — layoutId slides between buttons */}
@@ -111,8 +111,8 @@ export function BottomNavBar({
                   className={cn(
                     // Inset slightly from button edges so it doesn't touch nav border
                     "absolute inset-[1px] rounded-full",
-                    "bg-gradient-to-br from-purple-500/35 via-purple-600/22 to-sky-500/12",
-                    "border border-purple-400/30",
+                    "bg-gradient-to-br from-amber-500/35 via-yellow-600/22 to-amber-700/15",
+                    "border border-amber-400/40 shadow-[inset_0_1px_0_rgba(254,240,138,0.20)]",
                   )}
                   transition={SPRING}
                 />
@@ -127,7 +127,7 @@ export function BottomNavBar({
                   className={cn(
                     "transition-all duration-200",
                     isActive
-                      ? "text-purple-200 drop-shadow-[0_0_8px_rgba(192,132,252,0.85)]"
+                      ? "text-amber-200 drop-shadow-[0_0_8px_rgba(245,158,11,0.85)]"
                       : "text-white/40",
                   )}
                 />
