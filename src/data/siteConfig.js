@@ -13,8 +13,8 @@ export const siteConfig = {
   },
   social: {
     github: 'https://github.com/AIColegion-VESIT',
-    instagram: 'https://www.instagram.com/aicolegion',
-    linkedin: 'https://www.linkedin.com/company/aicolegion-vesit',
+    instagram: 'https://www.instagram.com/aicolegion_vesit/',
+    linkedin: 'https://www.linkedin.com/company/ai-colegion-vesit/posts/?feedView=all',
   },
   nav: [
     { label: 'Home', href: '/' },
