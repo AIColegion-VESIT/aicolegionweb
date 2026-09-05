@@ -781,50 +781,41 @@ export default function EventsDashboardPage() {
           </h2>
         </div>
 
-        {/* Timeline Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
-          {EVENTS.map((evt, i) => (
-            <Glass
+        {/* Timeline Cards Grid (Spacious, Equal Spacing: Image, Name, Gist, Date) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 lg:gap-10">
+          {EVENTS.map((evt) => (
+            <div
               key={evt.id}
-              style={{
-                padding: '24px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                borderRadius: '20px',
-                transition: 'transform 0.25s ease, border-color 0.25s ease',
-              }}
-              className="hover:border-[#E8BD8C]/40 hover:-translate-y-1 cursor-pointer"
               onClick={() => setSelectedEvent(evt)}
+              className="group flex flex-col justify-between p-6 sm:p-7 rounded-[28px] bg-[#111216]/90 hover:bg-[#16171D] border border-white/[0.08] hover:border-[#E8BD8C]/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] cursor-pointer"
             >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#FBBF24', background: 'rgba(245,158,11,0.10)', border: '1px solid rgba(245,158,11,0.25)', padding: '4px 10px', borderRadius: '6px' }}>
-                    {evt.dateBadge}
-                  </span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94A3B8' }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+              <div className="flex flex-col flex-1">
+                {/* 1. Top Image Banner */}
+                <div className="relative w-full h-[210px] sm:h-[230px] rounded-2xl overflow-hidden bg-black/60 mb-6 sm:mb-7 border border-white/[0.06] flex items-center justify-center">
+                  <SafeImg
+                    src={evt.images[0]?.url}
+                    fallback={evt.images[0]?.fallback}
+                    alt={evt.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
 
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
+                {/* 2. Name */}
+                <h3 className="text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug mb-3.5 group-hover:text-[#FBBF24] transition-colors">
                   {evt.title}
                 </h3>
-                <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#E8BD8C', marginBottom: '12px' }}>
-                  {evt.subtitle}
-                </p>
-                <p style={{ fontSize: '0.85rem', color: '#94A3B8', lineHeight: 1.6, marginBottom: '18px' }}>
+
+                {/* 3. Small Gist */}
+                <p className="text-[14.5px] text-[#94A3B8] leading-[1.75] line-clamp-3 mb-6 flex-1">
                   {evt.shortDesc || evt.description}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                <span style={{ fontSize: '0.75rem', color: '#64748B' }}>{evt.stats[0]?.value} {evt.stats[0]?.label}</span>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#E8BD8C', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  View Details <ArrowRight size={13} />
-                </span>
+              {/* 4. Date */}
+              <div className="pt-4.5 pb-0.5 border-t border-white/[0.08] mt-auto">
+                <span className="text-xs sm:text-[13px] font-semibold text-[#E8BD8C] tracking-wider">{evt.dateBadge}</span>
               </div>
-            </Glass>
+            </div>
           ))}
         </div>
 
