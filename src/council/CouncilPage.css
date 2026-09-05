@@ -441,13 +441,47 @@
 /* ══════════════════════════════════════════════════════════════════════════
    MEMBER GRID — 4 columns, portrait cards
    ══════════════════════════════════════════════════════════════════════════ */
+/* ── All teams category grouping ─────────────────────────────────────────── */
+.council-page .cp-all-teams-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin-bottom: 120px;
+}
+
+.council-page .cp-category-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.council-page .cp-category-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.council-page .cp-category-title {
+  font-family: var(--cp-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cp-gold-light);
+  background: rgba(220, 201, 166, 0.06);
+  border: 1px solid rgba(220, 201, 166, 0.18);
+  border-radius: 9999px;
+  padding: 5px 16px;
+  display: inline-block;
+}
+
 .council-page .cp-members-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  max-width: 980px;
-  margin: 0 auto 120px;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 /* ── Empty state ─────────────────────────────────────────────────────────── */
@@ -477,7 +511,7 @@
    STUDENT CARD — portrait style (like the inspo)
    ══════════════════════════════════════════════════════════════════════════ */
 .council-page .cp-card {
-  width: 230px;
+  width: 195px;
   background: var(--cp-card-bg);
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 8px;

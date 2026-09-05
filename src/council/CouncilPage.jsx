@@ -3,7 +3,7 @@
 // Scope: ALL changes confined to src/council/. No external files modified.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { Image, Users } from 'lucide-react';
 
 import Footer from '../components/Footer';
@@ -85,6 +85,14 @@ const CouncilPage = () => {
 
   const yearData = councilData[activeYear];
   const members  = yearData?.[activeCouncil] ?? [];
+
+  // Filter out CORE TEAM for SE Council
+  const visibleTeamFilters = useMemo(() => {
+    if (activeCouncil === 'se') {
+      return TEAM_FILTERS.filter((f) => f.key !== 'CORE TEAM');
+    }
+    return TEAM_FILTERS;
+  }, [activeCouncil]);
 
   // Year change → reset council + team
   const handleYearChange = useCallback((year) => {
@@ -180,7 +188,7 @@ const CouncilPage = () => {
               <div className="cp-filter-group">
                 <span className="cp-controls-label" style={{ textAlign: 'right' }}>Team</span>
                 <div className="cp-filter-rail" role="group" aria-label="Team filter">
-                  {TEAM_FILTERS.map(({ key, label }) => (
+                  {visibleTeamFilters.map(({ key, label }) => (
                     <button
                       key={key}
                       aria-pressed={activeTeam === key}
