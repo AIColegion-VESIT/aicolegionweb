@@ -1,319 +1,335 @@
 // src/components/AboutSection.jsx
-// Circuit Folk About — full-bleed, two-column layout with premium stat panel
+// About Section â€” luxury editorial design: near-black bg, warm gold, cream serif typography
 
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import StatCounter from './StatCounter';
 import { siteConfig } from '../data/siteConfig';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
-/* ── Decorative SVG orbit rings (matches screenshot aesthetic) ── */
+/* â”€â”€â”€ Design tokens matching the reference image exactly â”€â”€â”€ */
+const T = {
+  bg:      '#0A0807',   // near-black warm
+  gold:    '#C9A96E',   // warm champagne gold
+  goldDim: 'rgba(201,169,110,0.55)',
+  cream:   '#EDE5D0',   // warm ivory
+  body:    '#AFA090',   // warm medium grey
+  label:   '#6A6055',   // dark warm grey
+  rule:    'rgba(201,169,110,0.35)',
+};
+
+/* â”€â”€â”€ SVG Orbit Rings â€” exact aesthetic from the image â”€â”€â”€ */
 const OrbitRings = () => (
   <svg
-    viewBox="0 0 360 280"
+    viewBox="0 0 520 380"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    style={{ width: '100%', maxWidth: '360px', opacity: 0.65 }}
+    style={{ width: '100%', maxWidth: '500px', display: 'block' }}
     aria-hidden="true"
   >
-    {/* Outer ellipse */}
+    {/* Outer orbit ellipse */}
     <ellipse
-      cx="180" cy="140"
-      rx="168" ry="120"
-      stroke="#E0901C"
-      strokeWidth="1"
-      strokeDasharray="4 6"
-      transform="rotate(-20 180 140)"
+      cx="248" cy="192"
+      rx="228" ry="144"
+      stroke={T.gold}
+      strokeWidth="0.85"
+      transform="rotate(-23 248 192)"
+      opacity="0.72"
     />
-    {/* Inner ellipse */}
+    {/* Inner orbit ellipse */}
     <ellipse
-      cx="180" cy="140"
-      rx="108" ry="76"
-      stroke="#B23A18"
-      strokeWidth="0.8"
-      strokeDasharray="3 8"
-      transform="rotate(15 180 140)"
+      cx="248" cy="192"
+      rx="182" ry="122"
+      stroke={T.gold}
+      strokeWidth="0.75"
+      transform="rotate(13 248 192)"
+      opacity="0.65"
     />
-    {/* Orbit dots */}
-    <circle cx="318" cy="108" r="4" fill="#E0901C" />
-    <circle cx="68"  cy="192" r="3" fill="#B23A18" />
-    <circle cx="255" cy="226" r="2.5" fill="#F7EAD2" opacity="0.6" />
-    {/* Cross-hair centre */}
-    <line x1="176" y1="140" x2="184" y2="140" stroke="#E0901C" strokeWidth="1.2" />
-    <line x1="180" y1="136" x2="180" y2="144" stroke="#E0901C" strokeWidth="1.2" />
+    {/* Orbit dot â€” far right (large) */}
+    <circle cx="454" cy="176" r="5.5" fill={T.gold} />
+    {/* Orbit dot â€” bottom left (medium) */}
+    <circle cx="80"  cy="288" r="3.5" fill={T.gold} opacity="0.88" />
+    {/* Orbit dot â€” bottom right (small) */}
+    <circle cx="332" cy="308" r="2.5" fill={T.gold} opacity="0.7" />
   </svg>
 );
 
-/* ── Pillar tag ── */
-const Pillar = ({ symbol, label, color }) => (
-  <span
-    style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      fontFamily: 'var(--font-mono)',
-      fontSize: '0.65rem',
-      fontWeight: 700,
-      letterSpacing: '0.12em',
-      textTransform: 'uppercase',
-      color: 'var(--text-muted)',
-    }}
-  >
-    <span style={{ color }}>{symbol}</span>
-    {label}
-  </span>
-);
+/* â”€â”€â”€ Tag row: PEOPLE Ã— IDEAS Ã— TECHNOLOGY Ã— IMPACT â”€â”€â”€ */
+const TAGS = ['PEOPLE', 'IDEAS', 'TECHNOLOGY', 'IMPACT'];
 
 const AboutSection = () => {
-  const leftRef  = useScrollAnimation({ y: 32, duration: 0.85 });
-  const rightRef = useScrollAnimation({ y: 32, duration: 0.85, delay: 0.15 });
-  const statsRef = useScrollAnimation({ stagger: true, staggerAmount: 0.12, delay: 0.3 });
+  const leftRef  = useScrollAnimation({ y: 28, duration: 0.9 });
+  const rightRef = useScrollAnimation({ y: 28, duration: 0.9, delay: 0.18 });
 
   return (
-    <>
-      {/* ── Folk divider ── */}
-      <div className="folk-divider" style={{ padding: '8px 24px' }}>
-        <div className="folk-divider-pill">
-          <span style={{ color: '#B23A18', fontSize: '1.1rem', fontWeight: 700 }}>❁</span>
-          FOLK • TECH
-          <span style={{ color: '#B23A18', fontSize: '1.1rem', fontWeight: 700 }}>❁</span>
+    <section
+      id="about"
+      style={{
+        background: T.bg,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: '0',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+      aria-label="About AI CoLegion"
+    >
+      {/* â”€â”€ TOP: "â”€â”€ ABOUT â”€â”€" label â”€â”€ */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '14px',
+          padding: 'clamp(48px, 7vw, 80px) 0 clamp(36px, 5vw, 60px)',
+        }}
+      >
+        <span style={{ flex: '0 0 48px', height: '1px', background: T.rule }} />
+        <span
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.6rem',
+            letterSpacing: '0.32em',
+            color: T.cream,
+            opacity: 0.75,
+            textTransform: 'uppercase',
+          }}
+        >
+          ABOUT
+        </span>
+        <span style={{ flex: '0 0 48px', height: '1px', background: T.rule }} />
+      </div>
+
+      {/* â”€â”€ MAIN CONTENT: two-column â”€â”€ */}
+      <div
+        style={{
+          flex: 1,
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
+          gap: 'clamp(40px, 6vw, 80px)',
+          padding: '0 clamp(24px, 5vw, 80px)',
+          alignItems: 'center',
+        }}
+        className="about-two-col"
+      >
+        {/* â•â•â•â• LEFT â€” Text content â•â•â•â• */}
+        <div
+          ref={leftRef}
+          style={{ display: 'flex', gap: 'clamp(16px, 2.5vw, 28px)', alignItems: 'flex-start' }}
+        >
+          {/* Thin vertical gold bar */}
+          <div
+            style={{
+              flexShrink: 0,
+              width: '2px',
+              height: 'clamp(160px, 20vw, 220px)',
+              background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
+              opacity: 0.75,
+              marginTop: '8px',
+            }}
+          />
+
+          <div>
+            {/* â”€â”€ Main serif heading â”€â”€ */}
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
+                fontWeight: 400,
+                fontSize: 'clamp(2.8rem, 5.5vw, 5rem)',
+                lineHeight: 1.12,
+                letterSpacing: '-0.01em',
+                marginBottom: 'clamp(16px, 2.5vw, 28px)',
+                textTransform: 'none',
+              }}
+            >
+              <span style={{ color: T.cream, display: 'block' }}>
+                Curiosity
+              </span>
+              <em
+                style={{
+                  color: T.gold,
+                  fontStyle: 'italic',
+                  display: 'block',
+                  fontWeight: 400,
+                }}
+              >
+                Builds What&apos;s Next.
+              </em>
+            </h2>
+
+            {/* â”€â”€ Body text â”€â”€ */}
+            <p
+              style={{
+                fontFamily: 'var(--font-primary)',
+                fontSize: 'clamp(0.875rem, 1.4vw, 1rem)',
+                color: T.body,
+                lineHeight: 1.8,
+                maxWidth: '460px',
+                marginBottom: 'clamp(20px, 3vw, 32px)',
+                fontWeight: 400,
+              }}
+            >
+              {siteConfig.aboutText[0]}
+            </p>
+
+            {/* â”€â”€ Short gold rule â”€â”€ */}
+            <div
+              style={{
+                width: '36px',
+                height: '1px',
+                background: T.gold,
+                opacity: 0.7,
+                marginBottom: 'clamp(16px, 2.5vw, 24px)',
+              }}
+            />
+
+            {/* â”€â”€ Tag row â”€â”€ */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0',
+                alignItems: 'center',
+                marginBottom: 'clamp(28px, 4vw, 44px)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.595rem',
+                letterSpacing: '0.18em',
+                color: T.label,
+                textTransform: 'uppercase',
+              }}
+            >
+              {TAGS.map((tag, i) => (
+                <span key={tag} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  {tag}
+                  {i < TAGS.length - 1 && (
+                    <span style={{ color: T.goldDim, margin: '0 4px', fontSize: '0.5rem' }}>Ã—</span>
+                  )}
+                </span>
+              ))}
+            </div>
+
+            {/* â”€â”€ CTA: circle arrow + "OUR JOURNEY" â”€â”€ */}
+            <Link
+              to="/events"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '18px',
+                textDecoration: 'none',
+              }}
+            >
+              <span
+                style={{
+                  width: '46px',
+                  height: '46px',
+                  borderRadius: '50%',
+                  border: `1px solid ${T.gold}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: T.gold,
+                  flexShrink: 0,
+                  transition: 'background 0.2s ease',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(201,169,110,0.12)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+              >
+                <ArrowRight size={16} />
+              </span>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.22em',
+                  color: T.cream,
+                  opacity: 0.65,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Our Journey
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* â•â•â•â• RIGHT â€” Orbit SVG + word labels â•â•â•â• */}
+        <div ref={rightRef} style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'relative', width: '100%' }}>
+            <OrbitRings />
+
+            {/* Floating word labels â€” positioned inside orbit area */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '50%',
+                right: '10%',
+                transform: 'translateY(-50%)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '14px',
+                textAlign: 'right',
+              }}
+            >
+              {['LEARN', 'COLLABORATE', 'CREATE', 'IMPACT'].map((word) => (
+                <span
+                  key={word}
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.58rem',
+                    letterSpacing: '0.26em',
+                    color: T.cream,
+                    opacity: 0.42,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {word}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <section
-        id="about"
-        className="section-pad"
-        style={{ background: 'var(--bg-primary)' }}
-        aria-label="About AI CoLegion"
+      {/* â”€â”€ BOTTOM BAR: tagline + slide counter â”€â”€ */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: 'clamp(24px, 4vw, 40px) clamp(24px, 5vw, 80px)',
+          borderTop: `1px solid ${T.rule}`,
+          marginTop: 'clamp(36px, 5vw, 60px)',
+        }}
       >
-        <div className="container-site">
+        <span
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.565rem',
+            letterSpacing: '0.22em',
+            color: T.label,
+            textTransform: 'uppercase',
+          }}
+        >
+          Same Minds. A Smarter Tomorrow.
+        </span>
 
-          {/* ── Section label ── */}
-          <div style={{ marginBottom: '56px', textAlign: 'center' }}>
-            <span className="eyebrow">Council Mission</span>
-            <h2
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontWeight: 800,
-                fontSize: 'clamp(1.9rem, 4vw, 3rem)',
-                letterSpacing: '0.03em',
-                textTransform: 'uppercase',
-                color: 'var(--text-primary)',
-                marginTop: '12px',
-                marginBottom: 0,
-              }}
-            >
-              Who We Are
-            </h2>
-          </div>
-
-          {/* ── Two-column layout ── */}
-          <div
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ width: '32px', height: '1px', background: T.rule }} />
+          <span
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 0.95fr)',
-              gap: 'clamp(40px, 6vw, 80px)',
-              alignItems: 'start',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.565rem',
+              letterSpacing: '0.12em',
+              color: T.label,
             }}
-            className="about-two-col"
           >
-            {/* ════ LEFT — Mission text ════ */}
-            <div ref={leftRef}>
-              {/* Core statement card */}
-              <div
-                style={{
-                  background: '#180B2B',
-                  border: '2px solid rgba(224,144,28,0.55)',
-                  borderRadius: '20px',
-                  padding: 'clamp(24px, 4vw, 40px)',
-                  position: 'relative',
-                  marginBottom: '32px',
-                }}
-              >
-                {/* Label tab */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-12px',
-                    left: '24px',
-                    background: '#180B2B',
-                    border: '1px solid rgba(178,58,24,0.5)',
-                    borderRadius: '4px',
-                    padding: '2px 10px',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.6rem',
-                    fontWeight: 700,
-                    color: '#B23A18',
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  ✦ CORE STATEMENT
-                </div>
-
-                <p
-                  style={{
-                    fontFamily: 'var(--font-primary)',
-                    fontSize: 'clamp(1rem, 1.85vw, 1.2rem)',
-                    color: 'var(--text-primary)',
-                    lineHeight: 1.8,
-                    fontWeight: 500,
-                  }}
-                >
-                  {siteConfig.aboutText[0]}
-                </p>
-
-                {/* Bottom strip */}
-                <div
-                  style={{
-                    marginTop: '24px',
-                    paddingTop: '16px',
-                    borderTop: '1px solid rgba(224,144,28,0.25)',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '20px',
-                  }}
-                >
-                  <Pillar symbol="◆" color="#B23A18" label="Hands-on First" />
-                  <Pillar symbol="◈" color="#E0901C" label="Student Led" />
-                  <Pillar symbol="◆" color="#F7EAD2" label="Open Source" />
-                </div>
-              </div>
-
-              {/* Secondary paragraphs */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {siteConfig.aboutText.slice(1).map((para, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      display: 'flex',
-                      gap: '16px',
-                      alignItems: 'flex-start',
-                    }}
-                  >
-                    {/* Vertical accent line */}
-                    <div
-                      style={{
-                        flexShrink: 0,
-                        width: '3px',
-                        alignSelf: 'stretch',
-                        background: i === 0
-                          ? 'linear-gradient(180deg, #E0901C 0%, rgba(224,144,28,0.15) 100%)'
-                          : 'linear-gradient(180deg, #B23A18 0%, rgba(178,58,24,0.1) 100%)',
-                        borderRadius: '2px',
-                        minHeight: '48px',
-                      }}
-                    />
-                    <p
-                      style={{
-                        fontFamily: 'var(--font-primary)',
-                        fontSize: 'clamp(0.9rem, 1.5vw, 1rem)',
-                        color: 'var(--text-secondary)',
-                        lineHeight: 1.75,
-                        margin: 0,
-                      }}
-                    >
-                      {para}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* ════ RIGHT — Visual + Stats ════ */}
-            <div ref={rightRef}>
-              {/* Orbit art */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '32px',
-                }}
-              >
-                {/* Word list overlay */}
-                <div style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'center' }}>
-                  <OrbitRings />
-                  {/* Centre labels */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '50%',
-                      right: '12%',
-                      transform: 'translateY(-50%)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '10px',
-                      textAlign: 'right',
-                    }}
-                  >
-                    {['LEARN', 'COLLABORATE', 'CREATE', 'IMPACT'].map((word) => (
-                      <span
-                        key={word}
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.62rem',
-                          fontWeight: 700,
-                          letterSpacing: '0.22em',
-                          color: 'rgba(247,234,210,0.55)',
-                        }}
-                      >
-                        {word}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Horizontal tag strip */}
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: '8px',
-                    flexWrap: 'wrap',
-                    justifyContent: 'center',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.6rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    color: 'var(--text-muted)',
-                  }}
-                >
-                  {['PEOPLE', 'IDEAS', 'TECHNOLOGY', 'IMPACT'].map((tag, i, arr) => (
-                    <span key={tag} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      {tag}
-                      {i < arr.length - 1 && (
-                        <span style={{ color: '#E0901C', fontSize: '0.55rem' }}>×</span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Stats grid */}
-              <div
-                ref={statsRef}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                  gap: '14px',
-                }}
-              >
-                {siteConfig.stats.map((stat, i) => (
-                  <StatCounter
-                    key={stat.label}
-                    value={stat.value}
-                    suffix={stat.suffix}
-                    label={stat.label}
-                    delay={i * 0.15}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
+            01&ensp;/&ensp;03
+          </span>
         </div>
-      </section>
+      </div>
 
-      {/* ── Responsive two-col collapse ── */}
+      {/* Responsive single-column on mobile */}
       <style>{`
         @media (max-width: 768px) {
           .about-two-col {
@@ -321,9 +337,8 @@ const AboutSection = () => {
           }
         }
       `}</style>
-    </>
+    </section>
   );
 };
 
 export default AboutSection;
-
