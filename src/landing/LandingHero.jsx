@@ -21,11 +21,7 @@ const LandingHero = () => {
         <img src={earthImg} alt="" className="hero-earth-img" />
       </div>
 
-      {/* ── Top Header Navigation Bar (APPROVED & UNCHANGED) ── */}
-      <header className="landing-header-bar">
-        {/* Centered Floating Nav Pill */}
-        <Navbar />
-      </header>
+
 
       {/* ── Left Side Decorative Editorial Column ── */}
       <div className="editorial-side-left" aria-hidden="true">
