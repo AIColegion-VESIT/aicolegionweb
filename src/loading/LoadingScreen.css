@@ -5,7 +5,10 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #0a0a0a;
+
+  /* Deep space — cooler, darker navy that matches the cluster's darkness */
+  background: #010206;
+
   overflow: hidden;
   opacity: 1;
 
