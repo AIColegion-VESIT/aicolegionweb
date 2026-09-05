@@ -130,8 +130,8 @@ const EVENTS = [
     quote: 'Build it, break it, iterate — the spirit of Hack-AI-Thon lives in every commit.',
     attribution: "AI Colegion Events '25",
     images: [
-      { url: '/events/hack-ai-thon-3-poster.jpg', alt: 'HACK-AI-THON 3.0 Poster', caption: 'Event Poster' },
-      { url: '/events/hack-ai-thon-3-presentation.png', alt: 'HACK-AI-THON 3.0 Jury Presentation', caption: 'Jury Presentation' },
+      { url: '/events/hack-ai-thon-3-presentation.png', alt: 'HACK-AI-THON 3.0 Official Poster', caption: 'Official Poster' },
+      { url: '/events/hack-ai-thon-3-poster.jpg', alt: 'HACK-AI-THON 3.0 Jury Presentation', caption: 'Jury Presentation' },
     ],
   },
   {
@@ -270,15 +270,45 @@ const EVENTS = [
     quote: 'Success leaves clues — every story shared here is a map for those who follow.',
     attribution: "AI Colegion Events '24",
     images: [
-      { url: '/events/success-diaries-poster.jpg', alt: 'Success Diaries Career Guidance Poster', caption: 'Event Poster' },
-      { url: '/events/success-diaries-auditorium.png', alt: 'Success Diaries Auditorium Speaker Session', caption: 'Auditorium Session' },
+      { url: '/events/success-diaries-auditorium.png', alt: 'Success Diaries Career Guidance Poster', caption: 'Official Poster' },
+      { url: '/events/success-diaries-poster.jpg', alt: 'Success Diaries Auditorium Speaker Session', caption: 'Auditorium Session' },
     ],
   },
 ];
 
-// ─── Event Details Modal ──────────────────────────────────────────────────────
+// ─── Event Details Modal (Cinematic Editorial Case-Study Layout) ──────────────
 const EventDetailModal = ({ event, onClose }) => {
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
+  const images = event?.images && event.images.length > 0 ? event.images : [];
+  const totalImages = images.length;
+
+  // Reset active image when event changes
+  useEffect(() => {
+    setActiveImgIdx(0);
+  }, [event]);
+
+  // Auto-rotate photos every 3 seconds if multiple images exist
+  useEffect(() => {
+    if (totalImages <= 1) return;
+    const interval = setInterval(() => {
+      setActiveImgIdx((prev) => (prev + 1) % totalImages);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [totalImages, activeImgIdx]);
+
   if (!event) return null;
+
+  const currentImage = images[activeImgIdx] || images[0];
+
+  const handlePrevImg = (e) => {
+    e?.stopPropagation?.();
+    setActiveImgIdx((prev) => (prev - 1 + totalImages) % totalImages);
+  };
+
+  const handleNextImg = (e) => {
+    e?.stopPropagation?.();
+    setActiveImgIdx((prev) => (prev + 1) % totalImages);
+  };
 
   return (
     <AnimatePresence>
@@ -286,102 +316,167 @@ const EventDetailModal = ({ event, onClose }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[2000] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl"
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 z-[2000] flex items-center justify-center p-3 sm:p-5 lg:p-8 bg-black/85 backdrop-blur-2xl"
         onClick={onClose}
       >
         <motion.div
-          initial={{ scale: 0.92, opacity: 0, y: 20 }}
+          initial={{ scale: 0.96, opacity: 0, y: 16 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.92, opacity: 0, y: 20 }}
-          transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0D0D11] border border-white/10 text-[#F1EDE8] p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.9)]"
+          exit={{ scale: 0.96, opacity: 0, y: 16 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+          className="relative w-[96vw] sm:w-[94vw] lg:w-[92vw] max-w-[1440px] max-h-[92vh] overflow-hidden rounded-3xl bg-[#090A0D] border border-white/[0.12] text-[#F1EDE8] shadow-[0_36px_100px_rgba(0,0,0,0.95)] flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Close button */}
+          {/* Top-Right Close Button */}
           <button
             onClick={onClose}
-            aria-label="Close details"
-            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-white transition-colors cursor-pointer"
+            aria-label="Close modal"
+            className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/[0.12] flex items-center justify-center text-[#A39D96] hover:text-white transition-all cursor-pointer hover:scale-105"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
 
-          {/* Date & Category */}
-          <div className="flex items-center gap-2.5 flex-wrap mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-[#F59E0B]/10 border border-[#F59E0B]/30 text-[#FBBF24]">
-              <Calendar size={12} />
-              {event.dateBadge}
-            </span>
-            <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#A8998A]">
-              {event.category}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h2
-            style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
-            className="text-3xl sm:text-4xl font-normal text-white mb-2 leading-tight"
+          {/* Modal Inner Scroll Area */}
+          <div
+            className="overflow-y-auto no-scrollbar p-6 sm:p-10 lg:p-14 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {event.title}
-          </h2>
-          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#E8BD8C] mb-4">
-            {event.subtitle}
-          </p>
+            
+            {/* ── LEFT COLUMN (50% on desktop): Event Information & Editorial Details ── */}
+            <div className="lg:col-span-6 flex flex-col gap-7 sm:gap-9 justify-center items-center text-center pr-0 lg:pr-4">
+              
 
-          {/* Event Image */}
-          <div className="relative w-full h-56 sm:h-72 rounded-2xl overflow-hidden bg-black/60 border border-white/10 mb-6">
-            <SafeImg
-              src={event.images[0]?.url}
-              fallback={event.images[0]?.fallback}
-              alt={event.title}
-              className="w-full h-full object-contain bg-[#08080A]"
-            />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
-              <p className="text-xs font-medium text-white/90">{event.images[0]?.caption || event.title}</p>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed mb-6">
-            {event.description}
-          </p>
-
-          {/* Feature highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
-            {event.features.map(({ icon: Icon, label, color, bg }) => (
-              <div
-                key={label}
-                className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]"
-              >
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ background: bg, border: `1px solid ${color}33` }}
+              {/* Title & Subtitle with Date */}
+              <div className="flex flex-col items-center text-center">
+                <h2
+                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                  className="text-4xl sm:text-5xl lg:text-[3.4rem] font-normal text-[#FBF8F5] leading-[1.1] mb-3 tracking-wide text-center"
                 >
-                  <Icon size={16} color={color} />
+                  {event.title}
+                </h2>
+                <div className="flex items-center justify-center gap-2.5 flex-wrap text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-center">
+                  <span className="text-[#FBBF24]">{event.dateBadge}</span>
+                  <span className="text-[#A39D96]/40">•</span>
+                  <span className="text-[#A39D96]">{event.subtitle}</span>
                 </div>
-                <span className="text-xs font-semibold text-white/90">{label}</span>
               </div>
-            ))}
-          </div>
 
-          {/* Stats row */}
-          <div className="flex items-center justify-between p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] mb-6">
-            {event.stats.map(({ icon: Icon, value, label }) => (
-              <div key={label} className="text-center flex-1">
-                <p className="text-base sm:text-lg font-bold text-white">{value}</p>
-                <p className="text-[10px] tracking-wider uppercase font-semibold text-[#A8998A]">{label}</p>
+              {/* Description */}
+              <p className="text-base sm:text-[17px] text-[#A1A1AA] leading-[1.85] max-w-[580px] font-normal m-0 text-center mx-auto">
+                {event.description}
+              </p>
+
+              {/* Key Highlights (Spacious 2x2 Grid) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full my-2">
+                {event.features.map(({ icon: Icon, label, color, bg }) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-center gap-3.5 py-1"
+                  >
+                    <div
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: bg }}
+                    >
+                      <Icon size={18} color={color} />
+                    </div>
+                    <span className="text-sm sm:text-[15px] font-medium text-[#E2E8F0]">{label}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Actions */}
-          <div className="flex items-center gap-3 justify-end">
-            <button
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-full text-xs font-semibold text-white/70 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
-            >
-              Close
-            </button>
+              {/* Event Statistics (Natural Flow Horizontal Row) */}
+              <div className="flex items-center justify-between pt-4 sm:pt-5 border-t border-white/[0.08] w-full">
+                {event.stats.map(({ value, label }, idx) => (
+                  <div
+                    key={label}
+                    className={`flex-1 text-center ${
+                      idx < event.stats.length - 1 ? 'border-r border-white/[0.08]' : ''
+                    }`}
+                  >
+                    <p className="text-lg sm:text-xl font-bold text-white tracking-tight mb-0.5">{value}</p>
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8E877F]">{label}</p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* ── RIGHT COLUMN (50% on desktop): Large Rotating Photo Showcase with Small Navigator ── */}
+            <div className="lg:col-span-6 flex flex-col items-center justify-center w-full">
+              {/* Framed Photo Viewing Container */}
+              <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[580px] rounded-3xl overflow-hidden bg-[#040507] border border-white/[0.10] shadow-2xl flex items-center justify-center p-3.5 group">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeImgIdx}
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="w-full h-full flex items-center justify-center"
+                  >
+                    <SafeImg
+                      src={currentImage?.url}
+                      fallback={currentImage?.fallback}
+                      alt={currentImage?.alt || event.title}
+                      className="w-full h-full object-contain rounded-2xl select-none"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Small Navigator (Arrows + Dots + Caption) */}
+                {totalImages > 1 && (
+                  <>
+                    {/* Previous Button */}
+                    <button
+                      onClick={handlePrevImg}
+                      aria-label="Previous photo"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+
+                    {/* Next Button */}
+                    <button
+                      onClick={handleNextImg}
+                      aria-label="Next photo"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+
+                    {/* Bottom Floating Navigator: Caption & Dot Indicator */}
+                    <div className="absolute bottom-4 inset-x-0 flex flex-col items-center justify-center gap-2 pointer-events-none z-10">
+                      {currentImage?.caption && (
+                        <span className="px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wide text-white/95 shadow-md">
+                          {currentImage.caption}
+                        </span>
+                      )}
+                      
+                      {/* Small Dot Navigator */}
+                      <div className="flex items-center gap-1.5 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-md">
+                        {images.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveImgIdx(i);
+                            }}
+                            className={`transition-all duration-300 rounded-full cursor-pointer ${
+                              i === activeImgIdx
+                                ? 'w-5 h-1.5 bg-[#F59E0B]'
+                                : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
+                            }`}
+                            aria-label={`Go to photo ${i + 1}`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
           </div>
         </motion.div>
       </motion.div>
@@ -750,6 +845,14 @@ export default function EventsDashboardPage() {
 
       {/* ── Page Styles ─────────────────────────────────────────────────────── */}
       <style>{`
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+
         /* Editorial Showcase Grid */
         .editorial-showcase-grid {
           display: grid;
