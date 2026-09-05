@@ -52,11 +52,11 @@ const ParticleWaveCanvas = () => {
     const particleCount = Math.min(Math.floor((width * height) / 5900), 165);
     
     const palette = [
-      { r: 168, g: 85, b: 247 },  // Electric Violet
-      { r: 192, g: 132, b: 252 }, // Soft Purple
-      { r: 232, g: 121, b: 249 }, // Pink Magenta Glow
-      { r: 56, g: 189, b: 248 },   // Starlight Cyan
-      { r: 255, g: 255, b: 255 },  // Radiant White
+      { r: 220, g: 201, b: 166 }, // Warm Champagne Beige (#DCC9A6)
+      { r: 185, g: 182, b: 182 }, // Subtle Metallic Gray (#B9B6B6)
+      { r: 140, g: 115, b: 75 },  // Muted Gold Accent (#8C734B)
+      { r: 245, g: 245, b: 241 }, // Warm White (#F5F5F1)
+      { r: 200, g: 180, b: 145 }, // Soft Champagne Gold
     ];
 
     // Jittered grid allocation for uniform spatial distribution
@@ -73,11 +73,8 @@ const ParticleWaveCanvas = () => {
         const x = c * cellW + Math.random() * cellW;
         const y = r * cellH + Math.random() * cellH;
 
-        // ~12% are glowing accent stars, ~88% are standard refined small stars
-        const isProminentStar = Math.random() < 0.12;
-        const size = isProminentStar
-          ? Math.random() * 1.2 + 2.5   // 2.5px - 3.7px (Glowing accent stars)
-          : Math.random() * 0.7 + 0.8;  // 0.8px - 1.5px (Refined small stars)
+        // Refined small starlight dots (no oversized particles)
+        const size = Math.random() * 0.65 + 0.65; // 0.65px - 1.3px
 
         const color = palette[Math.floor(Math.random() * palette.length)];
 
@@ -91,10 +88,9 @@ const ParticleWaveCanvas = () => {
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 0.07,
           size,
-          isProminentStar,
           color,
-          alpha: isProminentStar ? Math.random() * 0.4 + 0.55 : Math.random() * 0.45 + 0.3,
-          baseAlpha: isProminentStar ? Math.random() * 0.35 + 0.5 : Math.random() * 0.4 + 0.25,
+          alpha: Math.random() * 0.45 + 0.25,
+          baseAlpha: Math.random() * 0.4 + 0.25,
           pulseSpeed: Math.random() * 0.018 + 0.006,
           pulsePhase: Math.random() * Math.PI * 2,
         });
@@ -108,7 +104,7 @@ const ParticleWaveCanvas = () => {
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
       mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
-      // ── 1. Soft Space Glow Overlay ──
+      // ── 1. Soft Space Glow Overlay (Warm Beige/Gold Atmosphere) ──
       const bgGlow = ctx.createRadialGradient(
         width / 2,
         height / 2,
@@ -117,9 +113,9 @@ const ParticleWaveCanvas = () => {
         height / 2,
         Math.max(width, height) * 0.75
       );
-      bgGlow.addColorStop(0, 'rgba(139, 92, 246, 0.05)');
-      bgGlow.addColorStop(0.5, 'rgba(76, 29, 149, 0.025)');
-      bgGlow.addColorStop(1, 'rgba(7, 5, 13, 0)');
+      bgGlow.addColorStop(0, 'rgba(220, 201, 166, 0.045)');
+      bgGlow.addColorStop(0.5, 'rgba(140, 115, 75, 0.02)');
+      bgGlow.addColorStop(1, 'rgba(15, 15, 18, 0)');
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, width, height);
 
@@ -134,7 +130,7 @@ const ParticleWaveCanvas = () => {
 
           // Twinkle pulsation
           p.pulsePhase += p.pulseSpeed;
-          p.alpha = p.baseAlpha + Math.sin(p.pulsePhase) * (p.isProminentStar ? 0.28 : 0.2);
+          p.alpha = p.baseAlpha + Math.sin(p.pulsePhase) * 0.2;
 
           // Seamless edge wrapping
           if (p.x < -10) p.x = width + 10;
@@ -167,14 +163,6 @@ const ParticleWaveCanvas = () => {
         ctx.beginPath();
         ctx.arc(drawX, drawY, finalSize, 0, Math.PI * 2);
         ctx.fill();
-
-        // Soft outer aura glow ONLY for the ~15% prominent stars
-        if (p.isProminentStar) {
-          ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${finalAlpha * 0.35})`;
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, finalSize * 2.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
       }
 
       animationFrameId = requestAnimationFrame(render);
