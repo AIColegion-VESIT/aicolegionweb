@@ -12,6 +12,7 @@ import HomePage from './pages/HomePage';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import AboutPage from './pages/AboutPage';
 import TeamPage from './pages/TeamPage';
+import CouncilPage from './council';
 import ContactPage from './pages/ContactPage';
 import RegisterPage from './pages/RegisterPage';
 import EventDetailsPage from './pages/EventDetailsPage';
@@ -68,7 +69,7 @@ const AnimatedRoutes = () => {
         <Route path="/"                 element={<PageTransition><HomePage /></PageTransition>} />
         <Route path="/about"            element={<PageTransition><AboutPage /></PageTransition>} />
         <Route path="/events"           element={<PageTransition><EventsDashboardPage /></PageTransition>} />
-        <Route path="/council"          element={<PageTransition><TeamPage /></PageTransition>} />
+        <Route path="/council"          element={<PageTransition><CouncilPage /></PageTransition>} />
         <Route path="/team"             element={<PageTransition><TeamPage /></PageTransition>} />
         <Route path="/contact"          element={<PageTransition><ContactPage /></PageTransition>} />
         <Route path="/register"         element={<PageTransition><RegisterPage /></PageTransition>} />

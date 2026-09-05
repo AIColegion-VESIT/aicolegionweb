@@ -1,0 +1,207 @@
+// src/council/data/councilData.js
+// Central data model for the AICoLegion Council page.
+// All year-wise council data lives here — update this file to add real students.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Helper: member factory ──────────────────────────────────────────────────
+const member = (name, role, team, image = '', social = {}, imageOpts = {}) => ({
+  name,
+  role,
+  image,
+  team,
+  objectPosition: imageOpts.objectPosition,
+  scale: imageOpts.scale,
+  transformOrigin: imageOpts.transformOrigin,
+  social: {
+    linkedin:  social.linkedin  || '#',
+    github:    social.github    || '#',
+    instagram: social.instagram || '#',
+    twitter:   social.twitter   || '#',
+  },
+});
+
+const placeholder = (name, role, team) => member(name, role, team, '');
+
+// ── Council structure for each year ──────────────────────────────────────────
+// groupPhoto: path relative to /public/ (or empty string until provided)
+// councilName: official name given by the council for that year
+
+export const YEARS = ['2026-27', '2025-26', '2024-25', '2023-24'];
+
+export const councilData = {
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  '2026-27': {
+    councilName: 'AICoLegion 2026-27',
+    groupPhoto:  '/councilphotos/2026-27council.png',
+    groupPhotoAlt: '2026-27 AICoLegion Council Group Photograph',
+    se: [
+      member('Krishna Sahoo', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/krishna.png', {}, { scale: 1.28, objectPosition: 'center 0%', transformOrigin: 'center 15%' }),
+      member('Malavya Mankar', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/malavya.png'),
+      member('Nidhi Patil', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/nidhi.png'),
+      member('Wahab Shaikh', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/wahab.png'),
+      placeholder('Placeholder Member', 'Council Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Design Head', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Coordinator', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editor-in-Chief', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Coordinator', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Graphic Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Executive', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Content Editor', 'EDITOR'),
+    ],
+    te: [
+      placeholder('Placeholder Member', 'Council President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Vice President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Lead', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Asst. Tech Lead', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Creative Director', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Senior Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Head of PR', 'PR TEAM'),
+      placeholder('Placeholder Member', 'PR Executive', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Chief Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Associate Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Secretary', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Core Member', 'CORE TEAM'),
+    ],
+    be: [
+      placeholder('Placeholder Member', 'Senior Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Lead Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Senior Dev', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Backend Dev', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Art Director', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Visual Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Head', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Senior Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'ML Engineer', 'TECH TEAM'),
+    ],
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  '2025-26': {
+    councilName: 'AICoLegion 2025-26',
+    groupPhoto:  '/councilphotos/2025-26council.png',
+    groupPhotoAlt: '2025-26 AICoLegion Council Group Photograph',
+    se: [
+      placeholder('Placeholder Member', 'Council Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Member', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Graphics Member', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Member', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Coordinator', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Developer', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Graphic Artist', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Executive', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Content Writer', 'EDITOR'),
+    ],
+    te: [
+      placeholder('Placeholder Member', 'President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Secretary', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Lead', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'UI/UX Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Coordinator', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Lead Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Backend Dev', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Illustrator', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Associate Editor', 'EDITOR'),
+    ],
+    be: [
+      placeholder('Placeholder Member', 'Senior Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Senior Tech Lead', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Senior Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Senior PR', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Senior Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'ML Engineer', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Art Director', 'GRAPHICS TEAM'),
+    ],
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  '2024-25': {
+    councilName: 'AICoLegion 2024-25',
+    groupPhoto:  '/councilphotos/2024-25council.png',
+    groupPhotoAlt: '2024-25 AICoLegion Council Group Photograph',
+    se: [
+      placeholder('Placeholder Member', 'Council Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Member', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Graphics Member', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Member', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Junior Core', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Junior Dev', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Junior Designer', 'GRAPHICS TEAM'),
+    ],
+    te: [
+      placeholder('Placeholder Member', 'President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Vice President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Lead', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Creative Head', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Head', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Developer', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Graphic Designer', 'GRAPHICS TEAM'),
+    ],
+    be: [
+      placeholder('Placeholder Member', 'Senior Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Advisor', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Design Advisor', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Advisor', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editorial Advisor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Lead', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Senior Dev', 'TECH TEAM'),
+    ],
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  '2023-24': {
+    councilName: 'AICoLegion 2023-24',
+    groupPhoto:  '/councilphotos/2023-24council.png',
+    groupPhotoAlt: '2023-24 AICoLegion Council Group Photograph',
+    se: [
+      placeholder('Placeholder Member', 'Founding Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Tech Pioneer', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Design Pioneer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Pioneer', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Editorial Pioneer', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Member', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Junior Dev', 'TECH TEAM'),
+    ],
+    te: [
+      placeholder('Placeholder Member', 'Founding President', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Founding Secretary', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Lead Developer', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Creative Lead', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'PR Lead', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Chief Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Organizer', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Developer', 'TECH TEAM'),
+    ],
+    be: [
+      placeholder('Placeholder Member', 'Founding Advisor', 'CORE TEAM'),
+      placeholder('Placeholder Member', 'Senior Tech', 'TECH TEAM'),
+      placeholder('Placeholder Member', 'Senior Designer', 'GRAPHICS TEAM'),
+      placeholder('Placeholder Member', 'Senior PR', 'PR TEAM'),
+      placeholder('Placeholder Member', 'Senior Editor', 'EDITOR'),
+      placeholder('Placeholder Member', 'Core Mentor', 'CORE TEAM'),
+    ],
+  },
+};
+
+// ── Constants ────────────────────────────────────────────────────────────────
+export const ACADEMIC_COUNCILS = [
+  { key: 'se', label: 'SE Council' },
+  { key: 'te', label: 'TE Council' },
+  { key: 'be', label: 'BE Council' },
+];
+
+export const TEAM_FILTERS = [
+  { key: 'ALL',           label: 'All' },
+  { key: 'CORE TEAM',     label: 'Core Team' },
+  { key: 'TECH TEAM',     label: 'Tech Team' },
+  { key: 'GRAPHICS TEAM', label: 'Graphics Team' },
+  { key: 'PR TEAM',       label: 'PR Team' },
+  { key: 'EDITOR',        label: 'Editor' },
+];
