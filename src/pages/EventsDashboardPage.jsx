@@ -489,11 +489,6 @@ export default function EventsDashboardPage() {
             
             {/* ── Left Column: Editorial Introduction ────────────────────────── */}
             <div className="editorial-left-col">
-              {/* Eyebrow */}
-              <div className="editorial-eyebrow">
-                <span>EVENTS</span>
-              </div>
-
               {/* Large Headline */}
               <h1 className="editorial-headline">
                 <span className="editorial-headline-line">People.</span>
@@ -770,36 +765,27 @@ export default function EventsDashboardPage() {
           flex-direction: column;
           align-items: flex-start;
           justify-content: space-between;
-          min-height: 610px;
+          min-height: 580px;
           z-index: 10;
-        }
-
-        .editorial-eyebrow {
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.25em;
-          text-transform: uppercase;
-          color: #A39688;
-          margin-bottom: 12px;
         }
 
         .editorial-headline {
           display: flex;
           flex-direction: column;
-          margin: 0 0 16px 0;
+          margin: 0 0 20px 0;
           line-height: 1.05;
           letter-spacing: -0.02em;
         }
 
         .editorial-headline-line {
-          font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+          font-size: clamp(2.2rem, 3.8vw, 3.4rem);
           font-weight: 600;
           color: #F7F3EE;
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
         .editorial-headline-accent {
-          font-size: clamp(3rem, 5.6vw, 5.2rem);
+          font-size: clamp(2.4rem, 4.3vw, 3.8rem);
           font-weight: 400;
           color: #E8BD8C;
           line-height: 1.15;
@@ -809,8 +795,8 @@ export default function EventsDashboardPage() {
         }
 
         .editorial-active-event-block {
-          margin: 8px 0 20px 0;
-          min-height: 96px;
+          margin: 0 0 24px 0;
+          min-height: 110px;
         }
 
         .editorial-event-info {
@@ -822,40 +808,41 @@ export default function EventsDashboardPage() {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-bottom: 6px;
+          margin-bottom: 8px;
         }
 
         .editorial-category-tag {
-          font-size: 0.7rem;
-          font-weight: 700;
+          font-size: 0.74rem;
+          font-weight: 800;
           letter-spacing: 0.16em;
           text-transform: uppercase;
           color: #E8BD8C;
         }
 
         .editorial-date-tag {
-          font-size: 0.68rem;
+          font-size: 0.72rem;
           font-weight: 600;
           color: #FBBF24;
           background: rgba(245, 158, 11, 0.12);
           border: 1px solid rgba(245, 158, 11, 0.28);
-          padding: 2px 8px;
+          padding: 3px 9px;
           border-radius: 6px;
         }
 
         .editorial-event-title {
-          font-size: clamp(1.4rem, 2.5vw, 2rem);
-          font-weight: 700;
+          font-size: clamp(2.2rem, 3.8vw, 2.9rem);
+          font-weight: 800;
           color: #FFFFFF;
-          margin: 0 0 6px 0;
-          line-height: 1.2;
-          letter-spacing: -0.01em;
+          margin: 0 0 8px 0;
+          line-height: 1.12;
+          letter-spacing: -0.018em;
+          text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
         }
 
         .editorial-event-gist {
-          font-size: 0.88rem;
+          font-size: 0.94rem;
           line-height: 1.6;
-          color: #9E968F;
+          color: #A39D96;
           max-width: 440px;
           margin: 0;
         }
@@ -934,15 +921,15 @@ export default function EventsDashboardPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          min-height: 600px;
+          min-height: 640px;
           perspective: 1200px;
         }
 
         .carousel-3d-stage {
           position: relative;
           width: 100%;
-          max-width: 660px;
-          height: 580px;
+          max-width: 680px;
+          height: 630px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -950,9 +937,9 @@ export default function EventsDashboardPage() {
 
         .carousel-card-layer {
           position: absolute;
-          width: 390px;
-          height: 560px;
-          border-radius: 20px;
+          width: 410px;
+          height: 610px;
+          border-radius: 22px;
           transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
                       opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
                       filter 0.5s ease;
@@ -1084,10 +1071,6 @@ export default function EventsDashboardPage() {
           .editorial-left-col {
             align-items: center;
             text-align: center;
-          }
-
-          .editorial-eyebrow {
-            margin-bottom: 12px;
           }
 
           .editorial-headline {
