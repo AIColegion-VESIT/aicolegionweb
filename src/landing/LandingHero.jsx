@@ -2,7 +2,7 @@
 // Main Landing Hero Component — Refined Editorial AI Council Design
 
 import { Link } from 'react-router-dom';
-import Navbar from './Navbar';
+
 import Logo from './Logo';
 import ParticleWaveCanvas from './ParticleWaveCanvas';
 import earthImg from './earth.png';
@@ -11,7 +11,9 @@ import './LandingHero.css';
 const LandingHero = () => {
   return (
     <section id="home" className="landing-hero-section" aria-label="Landing Hero">
-      {/* ── Background Floating Starlight Particle Canvas (APPROVED & UNCHANGED) ── */}
+
+
+      {/* ── Interactive Galaxy Background Canvas ── */}
       <ParticleWaveCanvas />
 
       {/* ── Lower Background Earth Visual Overlay Layer ── */}

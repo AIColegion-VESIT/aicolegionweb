@@ -1,9 +1,13 @@
 // src/App.jsx
-// Root application with React Router routing and fast native scrolling
+// Root application — single persistent Navbar outside AnimatePresence prevents
+// it from being re-mounted or animated during route transitions.
 import './utils/gsapConfig.js';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { ScrollTrigger } from './utils/gsapConfig.js';
+import PageTransition from './components/PageTransition';
+import Navbar from './landing/Navbar';
 import HomePage from './pages/HomePage';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import AboutPage from './pages/AboutPage';
@@ -19,10 +23,7 @@ const ScrollReset = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Refresh ScrollTriggers after route update
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 50);
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
     return () => clearTimeout(timer);
   }, [pathname]);
   return null;
@@ -43,51 +44,47 @@ const NotFoundPage = () => (
       padding: '32px',
     }}
   >
-    <span
-      style={{
-        fontFamily: 'var(--font-primary)',
-        fontSize: '6rem',
-        fontWeight: 700,
-        letterSpacing: '-0.04em',
-        color: 'var(--border)',
-        lineHeight: 1,
-      }}
-    >
+    <span style={{ fontFamily: 'var(--font-primary)', fontSize: '6rem', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--border)', lineHeight: 1 }}>
       404
     </span>
-    <h1
-      style={{
-        fontSize: '1.5rem',
-        fontWeight: 700,
-        letterSpacing: '-0.02em',
-        color: 'var(--text-primary)',
-      }}
-    >
+    <h1 style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
       Page Not Found
     </h1>
     <p style={{ color: 'var(--text-muted)', maxWidth: '360px' }}>
       The page you&apos;re looking for doesn&apos;t exist. Head back home and keep exploring.
     </p>
-    <a
-      href="/"
-      className="btn btn-primary"
-      style={{ marginTop: '8px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '12px 28px' }}
-    >
+    <a href="/" className="btn btn-primary" style={{ marginTop: '8px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '12px 28px' }}>
       Back to Home
     </a>
   </div>
 );
 
+// Animated routes — separate component so useLocation() is inside BrowserRouter
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/"                 element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/about"            element={<PageTransition><AboutPage /></PageTransition>} />
+        <Route path="/events"           element={<PageTransition><EventsDashboardPage /></PageTransition>} />
+        <Route path="/council"          element={<PageTransition><TeamPage /></PageTransition>} />
+        <Route path="/team"             element={<PageTransition><TeamPage /></PageTransition>} />
+        <Route path="/contact"          element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="/register"         element={<PageTransition><RegisterPage /></PageTransition>} />
+        <Route path="/events/mind-mesh" element={<PageTransition><MindMeshDetailPage /></PageTransition>} />
+        <Route path="/events/:eventId"  element={<PageTransition><EventDetailsPage /></PageTransition>} />
+        <Route path="*"                 element={<PageTransition><NotFoundPage /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
-  // Lock scroll while loading screen is visible so the hero beneath doesn't scroll
   useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isLoading ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isLoading]);
 
@@ -96,18 +93,13 @@ const App = () => {
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       <BrowserRouter>
         <ScrollReset />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/events" element={<EventsDashboardPage />} />
-          <Route path="/council" element={<TeamPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/events/mind-mesh" element={<MindMeshDetailPage />} />
-          <Route path="/events/:eventId" element={<EventDetailsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        {/*
+          Navbar is rendered HERE — outside AnimatePresence and outside every page.
+          It is position:fixed in Navbar.jsx so it never participates in page layout
+          or page transition animations. It stays perfectly still on every route.
+        */}
+        {!isLoading && <Navbar />}
+        <AnimatedRoutes />
       </BrowserRouter>
     </>
   );
