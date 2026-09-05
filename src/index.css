@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* =============================================
-   CIRCUIT FOLK DESIGN TOKENS — DARK VIOLET / TERRACOTTA
+   EDITORIAL OBSIDIAN DESIGN TOKENS
    ============================================= */
 :root {
-  /* Backgrounds — Deep Violet Stack */
-  --bg-primary: #0A0514;
-  --bg-secondary: #180B2B;
-  --bg-tertiary: #0E071A;
-  --bg-card: #1F0D38;
-  --bg-card-high: #261142;
-  --bg-surface: #140824;
+  /* Backgrounds — Deep Obsidian Dark Stack */
+  --bg-primary: #08080A;
+  --bg-secondary: #121215;
+  --bg-tertiary: #0D0E11;
+  --bg-card: #141418;
+  --bg-card-high: #1A1A20;
+  --bg-surface: #101014;
 
   /* Accents */
   --accent-primary: #E0901C;   /* Marigold */
@@ -112,9 +112,9 @@ a {
    SCROLLBAR
    ============================================= */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-secondary); }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(232, 189, 140, 0.45); }
 
 ::selection {
   background: var(--accent-secondary);
@@ -550,21 +550,25 @@ a {
   z-index: 999;
   width: 44px;
   height: 44px;
-  background: var(--bg-secondary);
-  border: 2px solid var(--border);
-  border-radius: 8px;
+  background: rgba(18, 18, 22, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 201, 166, 0.25);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
+  color: #E8BD8C;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .scroll-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
-.scroll-to-top:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+.scroll-to-top:hover { border-color: #F59E0B; background: rgba(245, 158, 11, 0.15); transform: translateY(-2px); color: #FFF; }
 
 /* =============================================
    MOBILE MENU
