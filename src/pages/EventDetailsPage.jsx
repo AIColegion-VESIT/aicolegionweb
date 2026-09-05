@@ -49,7 +49,7 @@ const EventDetailsPage = () => {
 
   return (
     <>
-      <main style={{ paddingTop: '24px', paddingBottom: '100px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <main style={{ paddingTop: '88px', paddingBottom: '100px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
 
         {/* Event Banner */}
         <div

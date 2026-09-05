@@ -15,7 +15,7 @@ const AboutPage = () => {
   return (
     <div style={{ minHeight: '100vh', background: '#07050d', color: '#ffffff', overflowX: 'hidden' }}>
 
-      <main style={{ paddingBottom: '100px' }}>
+      <main style={{ paddingTop: '88px', paddingBottom: '100px' }}>
         {/* Page Hero / Header */}
         <section
           style={{

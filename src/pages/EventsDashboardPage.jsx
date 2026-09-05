@@ -651,6 +651,7 @@ export default function EventsDashboardPage() {
           position: 'relative',
           overflow: 'hidden',
           minHeight: '100vh',
+          paddingTop: '88px',
           paddingBottom: '100px',
         }}
       >
