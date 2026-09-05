@@ -1,5 +1,5 @@
 // src/components/Footer.jsx
-// Circuit Folk Footer — deep violet band with folk embellishments
+// Refined Editorial Obsidian & Gold Footer
 
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
@@ -23,249 +23,262 @@ const Footer = () => {
       role="contentinfo"
       style={{
         width: '100%',
-        background: '#0E071A',
-        color: 'var(--text-primary)',
-        borderTop: '4px solid #3D1B68',
-        paddingTop: '48px',
-        paddingBottom: '56px',
+        background: '#07080A',
+        color: '#EDE8E1',
+        borderTop: '1px solid rgba(255, 255, 255, 0.10)',
+        paddingTop: '56px',
+        paddingBottom: '60px',
+        position: 'relative',
+        zIndex: 10,
       }}
     >
-      <div className="container-site">
-        {/* Top Folk Strip */}
+      <div className="container-site" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px' }}>
+        {/* Top Header Strip */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            paddingBottom: '32px',
-            marginBottom: '32px',
-            borderBottom: '1px solid #261142',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.6875rem',
+            paddingBottom: '28px',
+            marginBottom: '36px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            fontSize: '0.75rem',
             fontWeight: 700,
-            letterSpacing: '0.12em',
+            letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: '#E0901C',
+            color: '#E8BD8C',
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ color: '#B23A18', fontWeight: 700, fontSize: '1rem' }}>✤</span>
+            <span style={{ color: '#F59E0B', fontWeight: 700, fontSize: '1rem' }}>✤</span>
             AI COLEGION • VESIT
           </span>
-          <span style={{ color: 'rgba(229,216,192,0.7)', letterSpacing: '0.14em' }}>
+          <span style={{ color: '#D4CFCA', letterSpacing: '0.16em', fontWeight: 600 }}>
             DEPT. OF AI &amp; DATA SCIENCE
           </span>
-          <span style={{ color: '#B23A18', fontWeight: 700, fontSize: '1rem' }}>✤</span>
+          <span style={{ color: '#F59E0B', fontWeight: 700, fontSize: '1rem' }}>✤</span>
         </div>
 
         {/* Main Footer Columns */}
         <div
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '32px',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '48px',
+            width: '100%',
+            marginBottom: '48px',
           }}
         >
-          {/* Row 1: Brand + Links + Social */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '40px',
-              width: '100%',
-            }}
-          >
-            {/* Brand */}
-            <div>
-              <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                <Logo size={30} />
-                <span
+          {/* Column 1: Brand */}
+          <div>
+            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px', textDecoration: 'none' }}>
+              <Logo size={32} />
+              <span
+                style={{
+                  fontWeight: 700,
+                  fontSize: '1.25rem',
+                  color: '#FFFFFF',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                AI CoLegion
+              </span>
+            </Link>
+            <p
+              style={{
+                fontSize: '0.9375rem',
+                color: '#C8C3BC',
+                lineHeight: 1.7,
+                maxWidth: '280px',
+              }}
+            >
+              The official AI council of VESIT, Mumbai. Building, learning, and experimenting with AI together.
+            </p>
+
+            {/* Social Icons */}
+            <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+              {[
+                { href: siteConfig.social.github, Icon: Globe, label: 'GitHub' },
+                { href: siteConfig.social.linkedin, Icon: Link2, label: 'LinkedIn' },
+                { href: siteConfig.social.instagram, Icon: AtSign, label: 'Instagram' },
+              ].map(({ href, Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   style={{
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 400,
-                    fontSize: '1.125rem',
-                    color: 'var(--text-primary)',
-                    letterSpacing: '0.04em',
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#E8BD8C',
+                    transition: 'all 0.25s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = '#FFFFFF';
+                    e.currentTarget.style.borderColor = '#F59E0B';
+                    e.currentTarget.style.background = 'rgba(245, 158, 11, 0.15)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = '#E8BD8C';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
-                  AI CoLegion
-                </span>
-              </Link>
-              <p
-                style={{
-                  fontFamily: 'var(--font-primary)',
-                  fontSize: '0.875rem',
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.7,
-                  maxWidth: '260px',
-                  textTransform: 'none',
-                }}
-              >
-                The official AI council of VESIT, Mumbai. Building, learning, and experimenting with AI together.
-              </p>
+                  <Icon size={17} />
+                </a>
+              ))}
+            </div>
+          </div>
 
-              {/* Social Icons */}
-              <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-                {[
-                  { href: siteConfig.social.github, Icon: Globe, label: 'GitHub' },
-                  { href: siteConfig.social.linkedin, Icon: Link2, label: 'LinkedIn' },
-                  { href: siteConfig.social.instagram, Icon: AtSign, label: 'Instagram' },
-                ].map(({ href, Icon, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
+          {/* Column 2: Quick Links */}
+          <div>
+            <h3
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: '#E8BD8C',
+                marginBottom: '20px',
+              }}
+            >
+              Quick Links
+            </h3>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {quickLinks.map(({ label, to }) => (
+                <li key={label}>
+                  <Link
+                    to={to}
                     style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '50%',
-                      border: '1px solid rgba(224,144,28,0.6)',
-                      background: '#180B2B',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--text-primary)',
-                      transition: 'color 0.2s ease, border-color 0.2s ease',
+                      fontSize: '0.9375rem',
+                      fontWeight: 500,
+                      color: '#C8C3BC',
+                      textDecoration: 'none',
+                      transition: 'color 0.2s ease, transform 0.2s ease',
+                      display: 'inline-block',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.color = '#E0901C';
-                      e.currentTarget.style.borderColor = '#E0901C';
+                      e.currentTarget.style.color = '#FBBF24';
+                      e.currentTarget.style.transform = 'translateX(3px)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.color = 'var(--text-primary)';
-                      e.currentTarget.style.borderColor = 'rgba(224,144,28,0.6)';
+                      e.currentTarget.style.color = '#C8C3BC';
+                      e.currentTarget.style.transform = 'translateX(0)';
                     }}
                   >
-                    <Icon size={16} />
-                  </a>
-                ))}
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Contact */}
+          <div>
+            <h3
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: '#E8BD8C',
+                marginBottom: '20px',
+              }}
+            >
+              Contact
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                <MapPin size={17} color="#F59E0B" style={{ marginTop: '3px', flexShrink: 0 }} />
+                <p style={{ fontSize: '0.9375rem', color: '#C8C3BC', lineHeight: 1.6 }}>
+                  {siteConfig.contact.address}
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                <Mail size={17} color="#F59E0B" style={{ flexShrink: 0 }} />
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  style={{
+                    fontSize: '0.9375rem',
+                    color: '#C8C3BC',
+                    textDecoration: 'none',
+                    transition: 'color 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#FBBF24')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#C8C3BC')}
+                >
+                  {siteConfig.contact.email}
+                </a>
               </div>
             </div>
 
-            {/* Quick Links */}
-            <div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '20px',
-                }}
-              >
-                Quick Links
-              </h3>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {quickLinks.map(({ label, to }) => (
-                  <li key={label}>
-                    <Link
-                      to={to}
-                      style={{
-                        fontFamily: 'var(--font-primary)',
-                        fontSize: '0.9375rem',
-                        color: 'var(--text-secondary)',
-                        transition: 'color 0.2s ease',
-                        textTransform: 'none',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = '#E0901C')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.6875rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '20px',
-                }}
-              >
-                Contact
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <MapPin size={15} color="#E0901C" style={{ marginTop: '2px', flexShrink: 0 }} />
-                  <p style={{ fontFamily: 'var(--font-primary)', fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.6, textTransform: 'none' }}>
-                    {siteConfig.contact.address}
-                  </p>
-                </div>
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <Mail size={15} color="#E0901C" style={{ flexShrink: 0 }} />
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    style={{ fontFamily: 'var(--font-primary)', fontSize: '0.875rem', color: 'var(--text-muted)', transition: 'color 0.2s ease', textTransform: 'none' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#E0901C')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
-                  >
-                    {siteConfig.contact.email}
-                  </a>
-                </div>
-              </div>
-
-              {/* WhatsApp CTA */}
-              <a
-                href="https://whatsapp.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-                style={{ marginTop: '24px', fontSize: '0.6875rem', padding: '10px 20px', gap: '8px' }}
-              >
-                <MessageCircle size={15} />
-                Join our WhatsApp Channel
-              </a>
-            </div>
+            {/* WhatsApp CTA Button */}
+            <a
+              href="https://whatsapp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                marginTop: '24px',
+                padding: '12px 22px',
+                borderRadius: '9999px',
+                background: 'linear-gradient(135deg, #D97706 0%, #F59E0B 100%)',
+                color: '#07080A',
+                fontWeight: 700,
+                fontSize: '0.75rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                boxShadow: '0 8px 24px rgba(245, 158, 11, 0.25)',
+                transition: 'all 0.25s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.filter = 'brightness(1.1)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 12px 30px rgba(245, 158, 11, 0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.filter = 'brightness(1)';
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(245, 158, 11, 0.25)';
+              }}
+            >
+              <MessageCircle size={17} />
+              Join our WhatsApp Channel
+            </a>
           </div>
+        </div>
 
-          {/* Bottom Bar */}
-          <div
-            style={{
-              width: '100%',
-              borderTop: '1px solid #261142',
-              paddingTop: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '12px',
-            }}
-          >
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'none' }}>
-              © {currentYear} AI CoLegion, VESIT. All rights reserved.
-            </p>
-            <p style={{ fontFamily: 'var(--font-primary)', fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'none' }}>
-              Built with ♥ by the AI CoLegion team
-            </p>
-          </div>
-
-          {/* Bottom Folk Trim */}
-          <div
-            style={{
-              textAlign: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.5625rem',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'rgba(189,176,160,0.4)',
-            }}
-          >
-            • ◈ • CIRCUIT FOLK INTERFACE SYSTEM • VESIT MUMBAI • ◈ •
-          </div>
+        {/* Bottom Copyright Bar */}
+        <div
+          style={{
+            width: '100%',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingTop: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '12px',
+          }}
+        >
+          <p style={{ fontSize: '0.8125rem', color: '#A39D96' }}>
+            © {currentYear} AI CoLegion, VESIT. All rights reserved.
+          </p>
+          <p style={{ fontSize: '0.8125rem', color: '#A39D96' }}>
+            Built with ♥ by the AI CoLegion team
+          </p>
         </div>
       </div>
     </footer>
