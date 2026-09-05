@@ -21,11 +21,28 @@ import LoadingScreen from './loading/LoadingScreen';
 // Scroll to top and refresh ScrollTrigger on route change
 const ScrollReset = () => {
   const { pathname } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
-    return () => clearTimeout(timer);
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const rafId = requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+    });
+    const timer = setTimeout(() => {
+      window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    }, 120);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timer);
+    };
   }, [pathname]);
+
   return null;
 };
 

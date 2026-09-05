@@ -1,6 +1,4 @@
-// src/components/PageTransition.jsx
-// Wraps each page with a smooth fade+slide-up entrance animation
-
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const variants = {
@@ -17,6 +15,10 @@ const transition = {
 };
 
 export function PageTransition({ children }) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   return (
     <motion.div
       variants={variants}
@@ -25,6 +27,9 @@ export function PageTransition({ children }) {
       exit="exit"
       transition={transition}
       style={{ width: '100%' }}
+      onAnimationComplete={() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }}
     >
       {children}
     </motion.div>
