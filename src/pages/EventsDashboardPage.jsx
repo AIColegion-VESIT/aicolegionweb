@@ -1,35 +1,31 @@
 // src/pages/EventsDashboardPage.jsx
-// Full-page scrollable Event Timeline Dashboard
-// GSAP ScrollTrigger animations · Glassmorphism · Neon-cyan + Electric-purple
+// Premium Editorial Event Carousel & Showcase
+// Inspired by high-end technology & design publications
+// Preserves brand identity, existing event data, navigation, and typography
 
-import { useState, useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import SparkChamber from '../components/SparkChamber';
 import {
-  ArrowLeft, ArrowRight, Calendar, Clock, MapPin,
+  ArrowRight, Calendar, Clock, MapPin,
   Users, Database, FileText, Laptop, ExternalLink,
   ChevronLeft, ChevronRight, ImageIcon, Bot,
   Code, BookOpen, Trophy, Zap, Network, Brain,
-  Sparkles, Star, Monitor, Target,
+  Sparkles, Star, Monitor, Target, X
 } from 'lucide-react';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-// ─── Utility ──────────────────────────────────────────────────────────────────
-const Glass = ({ children, style = {}, ...rest }) => (
+// ─── Utility Components ────────────────────────────────────────────────────────
+const Glass = ({ children, style = {}, className = '', ...rest }) => (
   <div
+    className={className}
     style={{
-      background: 'rgba(255,255,255,0.04)',
-      border: '1px solid rgba(255,255,255,0.08)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
-      borderRadius: '14px',
+      background: 'rgba(18, 18, 22, 0.75)',
+      border: '1px solid rgba(255, 255, 255, 0.08)',
+      backdropFilter: 'blur(20px)',
+      WebkitBackdropFilter: 'blur(20px)',
+      borderRadius: '20px',
       ...style,
     }}
     {...rest}
@@ -38,18 +34,21 @@ const Glass = ({ children, style = {}, ...rest }) => (
   </div>
 );
 
-const SafeImg = ({ src, fallback, alt, style }) => {
+const SafeImg = ({ src, fallback, alt, style, className = '' }) => {
   const [s, setS] = useState(src);
   useEffect(() => { setS(src); }, [src]);
   return (
     <img
-      src={s} alt={alt} style={style}
+      src={s}
+      alt={alt}
+      className={className}
+      style={style}
       onError={() => { if (fallback && s !== fallback) setS(fallback); }}
     />
   );
 };
 
-// ─── All Events Data (enriched) ───────────────────────────────────────────────
+// ─── All Events Data (enriched & preserved) ───────────────────────────────────
 const EVENTS = [
   {
     id: 'mind-mesh',
@@ -59,6 +58,7 @@ const EVENTS = [
     title: 'Mind Mesh',
     subtitle: 'AI MEMORY ENGINE WORKSHOP',
     category: 'The RAG Workshop',
+    shortDesc: 'Agentic RAG, vector databases, and real-world memory pipelines.',
     description: 'A hands-on workshop on Agentic RAG where participants explored RAG concepts, embeddings, vector databases, and built real-world projects with PDF loaders, retrievers, live chat systems, and collaborative AI agents for complex tasks.',
     features: [
       { icon: Laptop,   label: 'Hands-on Learning',      color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -86,6 +86,7 @@ const EVENTS = [
     title: 'NVIDIA DL Fundamentals',
     subtitle: 'DEEP LEARNING CERTIFICATION WORKSHOP',
     category: 'NVIDIA Workshop',
+    shortDesc: 'CNNs, PyTorch, transfer learning, and official certification.',
     description: 'Held with the AI & DS Department, this NVIDIA-certified workshop for TE AI & DS students covered deep learning concepts, CNNs, PyTorch, transfer learning, and NLP. Students built a hands-on fruit classification project and earned recognized certification.',
     features: [
       { icon: Brain,    label: 'Deep Learning',     color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -113,6 +114,7 @@ const EVENTS = [
     title: 'Hack-AI-Thon 3.0',
     subtitle: 'AI / ML HACKATHON 3.0',
     category: 'Hackathon 3.0',
+    shortDesc: 'Avatar AI systems, ERP bots, prototype sprints, and jury rounds.',
     description: 'An AI/ML hackathon with two advanced tracks: The AI Entity Awakens — real-time voice, text, and avatar interaction — and The AI Sentinel of Knowledge — ERP-integrated intelligent knowledge bots. Teams competed across abstract, prototype, and jury presentation rounds.',
     features: [
       { icon: Trophy,   label: 'Competitive Track',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -140,6 +142,7 @@ const EVENTS = [
     title: 'Skill Dev Program',
     subtitle: 'FLUTTER & SUPABASE MOBILE BOOTCAMP',
     category: 'Flutter & Supabase',
+    shortDesc: 'Mobile app UI/UX design, Supabase backend, and full-stack deploy.',
     description: 'A two-day mobile app development workshop covering Flutter UI/UX design and Supabase backend integration. Students built a fully functional expense tracker from scratch, learning the complete process from design to deployment of scalable mobile apps.',
     features: [
       { icon: Monitor,  label: 'Flutter UI/UX',     color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -167,6 +170,7 @@ const EVENTS = [
     title: 'Winter School',
     subtitle: 'ML FOUNDATIONS BOOTCAMP',
     category: 'ML Foundation',
+    shortDesc: 'Machine learning fundamentals, regression, clustering, and certs.',
     description: "A two-day Machine Learning workshop covering Regression, Classification, and Clustering through hands-on projects: laptop price prediction and a Spotify song recommender. Beginner-friendly, certified sessions that built confidence in building and deploying ML models.",
     features: [
       { icon: Brain,  label: 'ML Fundamentals',   color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -194,6 +198,7 @@ const EVENTS = [
     title: 'Clash of Coders',
     subtitle: 'DSA CODING CONTEST ON HACKERRANK',
     category: 'DSA Coding Contest',
+    shortDesc: 'Competitive problem-solving arena and HackerRank challenges.',
     description: 'A competitive DSA coding contest on HackerRank for AI & DS students, strengthening problem-solving, DSA fundamentals, and interview preparation. Easy-to-medium challenges in a competitive arena, with Certificates of Achievement for top performers.',
     features: [
       { icon: Code,    label: 'DSA Challenges',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -221,6 +226,7 @@ const EVENTS = [
     title: 'Virtual Minds',
     subtitle: 'AI AGENT DEVELOPMENT WORKSHOP',
     category: 'AI Agent Workshop',
+    shortDesc: 'Crew AI, multi-LLM workflows, and practical agent deployment.',
     description: "Participants explored AI agent fundamentals, Crew AI, and how agents differ from conversational AI. Through hands-on projects with multiple LLMs and tools, attendees gained practical experience building real-world AI agent pipelines and applications.",
     features: [
       { icon: Bot,     label: 'AI Agent Design',  color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -248,6 +254,7 @@ const EVENTS = [
     title: 'Success Diaries',
     subtitle: 'CAREER GUIDANCE & ROADMAP SESSION',
     category: 'Career Guidance',
+    shortDesc: 'GSoC, GATE, placement roadmaps, and resume strategies.',
     description: 'An interactive guidance session with final-year speakers sharing career paths: GSoC, GATE, and placements. Participants gained resume strategies, portfolio building tips, and interview preparation through a highly engaging Q&A with senior students and alumni.',
     features: [
       { icon: Target,   label: 'Career Roadmaps',  color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
@@ -269,604 +276,908 @@ const EVENTS = [
   },
 ];
 
-// ─── Carousel per-event ───────────────────────────────────────────────────────
-const EventCarousel = ({ images }) => {
-  const [idx, setIdx] = useState(0);
-  const imgWrapRef = useRef(null);
-  const total = images.length;
+// ─── Event Details Modal ──────────────────────────────────────────────────────
+const EventDetailModal = ({ event, onClose }) => {
+  if (!event) return null;
 
-  const go = (next) => {
-    const el = imgWrapRef.current;
-    if (el) el.style.opacity = '0';
-    setTimeout(() => {
-      setIdx((next + total) % total);
-      if (el) el.style.opacity = '1';
-    }, 200);
-  };
-
-  const cur = images[idx];
   return (
-    <Glass className="event-carousel-card" style={{ padding: '22px', borderRadius: '22px', background: 'rgba(12, 12, 12, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column', height: '100%', minHeight: '520px', justifyContent: 'space-between', boxSizing: 'border-box' }}>
-      {/* Header row */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ImageIcon size={15} color="#FBBF24" />
-          </div>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#F1F5F9', letterSpacing: '0.03em' }}>Event Gallery</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 600 }}>{idx + 1} / {total}</span>
-          <div style={{ display: 'flex', gap: '6px' }}>
-            <button
-              onClick={() => go(idx - 1)} aria-label="Previous image"
-              style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#94A3B8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(245,158,11,0.15)'; e.currentTarget.style.color = '#FBBF24'; e.currentTarget.style.borderColor = 'rgba(245,158,11,0.40)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.color = '#94A3B8'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; }}
-            ><ChevronLeft size={16} /></button>
-            <button
-              onClick={() => go(idx + 1)} aria-label="Next image"
-              style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(245,158,11,0.14)', border: '1px solid rgba(245,158,11,0.38)', color: '#FBBF24', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 10px rgba(245,158,11,0.22)', transition: 'all 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(245,158,11,0.25)'; e.currentTarget.style.boxShadow = '0 0 16px rgba(245,158,11,0.45)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(245,158,11,0.14)'; e.currentTarget.style.boxShadow = '0 0 10px rgba(245,158,11,0.22)'; }}
-            ><ChevronRight size={16} /></button>
-          </div>
-        </div>
-      </div>
-
-      {/* Image Container */}
-      <div
-        ref={imgWrapRef}
-        className="event-carousel-img-wrap"
-        style={{
-          borderRadius: '16px',
-          overflow: 'hidden',
-          position: 'relative',
-          flex: 1,
-          minHeight: '430px',
-          background: 'radial-gradient(ellipse at center, rgba(22,22,22,0.85) 0%, rgba(8,8,8,0.98) 100%)',
-          transition: 'opacity 0.2s ease',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[2000] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl"
+        onClick={onClose}
       >
-        <SafeImg
-          src={cur.url}
-          fallback={cur.fallback}
-          alt={cur.alt}
-          style={{ width: '100%', height: '100%', maxHeight: '490px', objectFit: 'contain', display: 'block' }}
-        />
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.5) 60%, transparent 100%)', padding: '24px 18px 14px' }}>
-          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'rgba(241,245,249,0.92)', letterSpacing: '0.03em' }}>{cur.caption}</span>
-        </div>
-      </div>
-
-      {/* Dots */}
-      <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', marginTop: '16px' }}>
-        {images.map((_, i) => (
+        <motion.div
+          initial={{ scale: 0.92, opacity: 0, y: 20 }}
+          animate={{ scale: 1, opacity: 1, y: 0 }}
+          exit={{ scale: 0.92, opacity: 0, y: 20 }}
+          transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0D0D11] border border-white/10 text-[#F1EDE8] p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.9)]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Close button */}
           <button
-            key={i} onClick={() => go(i)} aria-label={`Image ${i + 1}`}
-            style={{ width: i === idx ? '24px' : '7px', height: '7px', borderRadius: '999px', background: i === idx ? '#F59E0B' : 'rgba(255,255,255,0.18)', border: 'none', cursor: 'pointer', padding: 0, transition: 'width 0.3s ease, background 0.3s ease', boxShadow: i === idx ? '0 0 8px rgba(245,158,11,0.65)' : 'none' }}
-          />
-        ))}
-      </div>
-    </Glass>
-  );
-};
+            onClick={onClose}
+            aria-label="Close details"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-white transition-colors cursor-pointer"
+          >
+            <X size={18} />
+          </button>
 
-// ─── Single Event Section ──────────────────────────────────────────────────────
-const EventSection = ({ event, isFirst, isLast }) => {
-  const [isRevealed, setIsRevealed] = useState(isFirst);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    if (isRevealed) return; // Persistent: once revealed, stays revealed permanently
-
-    const el = sectionRef.current;
-    if (!el) return;
-
-    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setIsRevealed(true);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.10,
-          rootMargin: '0px 0px -30px 0px',
-        }
-      );
-
-      observer.observe(el);
-
-      return () => {
-        observer.disconnect();
-      };
-    } else {
-      setIsRevealed(true);
-    }
-  }, [isRevealed]);
-
-  const isUpcoming = event.status === 'upcoming';
-
-  return (
-    <section
-      ref={sectionRef}
-      className={`event-section-row ${isFirst ? 'event-section-first' : ''}`}
-      style={{
-        minHeight: isFirst ? 'auto' : '100vh',
-        alignItems: 'stretch',
-        maxWidth: '1380px',
-        margin: '0 auto',
-        padding: isFirst ? '16px 40px 56px' : '56px 40px',
-        boxSizing: 'border-box',
-        position: 'relative',
-      }}
-    >
-      {/* ── MOBILE TIMELINE HEADER (Visible only on mobile/tablet) ────── */}
-      <div className="event-mobile-header" style={{ display: 'none', flexDirection: 'column', alignItems: 'flex-start', gap: '8px', width: '100%', marginBottom: '4px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px rgba(245,158,11,0.85)', flexShrink: 0 }} />
-          <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#FBBF24', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            {event.monthLabel}
-          </span>
-        </div>
-      </div>
-
-      {/* ── LEFT / MAIN: Event Detail Card ──────────────────────────── */}
-      <div
-        className="event-left-card"
-        style={{
-          minWidth: 0,
-          paddingRight: '32px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          gap: '18px',
-          opacity: isRevealed ? 1 : 0,
-          transform: isRevealed ? 'translateX(0)' : 'translateX(-30px)',
-          transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
-          willChange: 'opacity, transform',
-        }}
-      >
-        {/* Date badge */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 14px', borderRadius: '8px', border: '1.5px solid rgba(245,158,11,0.40)', background: 'rgba(245,158,11,0.08)', fontSize: '0.75rem', fontWeight: 600, color: '#FBBF24' }}>
-            <Calendar size={12} color="#FBBF24" />
-            {event.dateBadge}
+          {/* Date & Category */}
+          <div className="flex items-center gap-2.5 flex-wrap mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-[#F59E0B]/10 border border-[#F59E0B]/30 text-[#FBBF24]">
+              <Calendar size={12} />
+              {event.dateBadge}
+            </span>
+            <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#A8998A]">
+              {event.category}
+            </span>
           </div>
-          {isUpcoming && (
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 13px', borderRadius: '999px', background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.35)', fontSize: '0.7rem', fontWeight: 700, color: '#FBBF24' }}>
-              <Sparkles size={11} />
-              Coming Soon
-            </div>
-          )}
-        </div>
 
-        {/* Title */}
-        <div>
+          {/* Title */}
           <h2
-            className="event-title-heading"
-            style={{
-              fontSize: 'clamp(2.4rem, 4.2vw, 4rem)',
-              fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
-              fontWeight: 400,
-              letterSpacing: '0.01em',
-              lineHeight: 1.15,
-              margin: 0,
-              color: '#FFFFFF',
-              textShadow: '0 2px 14px rgba(0, 0, 0, 0.9)',
-            }}
+            style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+            className="text-3xl sm:text-4xl font-normal text-white mb-2 leading-tight"
           >
             {event.title}
           </h2>
-          <p style={{ marginTop: '8px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.22em', color: 'rgba(245,158,11,0.85)', textTransform: 'uppercase' }}>
+          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#E8BD8C] mb-4">
             {event.subtitle}
           </p>
-        </div>
 
-        {/* Description */}
-        <p style={{ fontSize: '0.875rem', color: '#94A3B8', lineHeight: 1.72, maxWidth: '480px', margin: 0, textShadow: '0 1px 6px rgba(0,0,0,0.8)' }}>
-          {event.description}
-        </p>
-
-        {/* Feature chips */}
-        <div className="event-features-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-          {event.features.map(({ icon: Icon, label, color, bg }, fi) => (
-            <div
-              key={label}
-              style={{
-                padding: '12px 14px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '11px',
-                borderRadius: '12px',
-                background: 'rgba(14, 14, 14, 0.80)',
-                border: '1px solid rgba(255, 255, 255, 0.10)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                cursor: 'default',
-                transition: 'background 0.2s, border-color 0.2s, opacity 0.5s ease, transform 0.5s ease',
-                transitionDelay: isRevealed ? `${0.1 + fi * 0.06}s` : '0s',
-                opacity: isRevealed ? 1 : 0,
-                transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(24, 24, 24, 0.92)'; e.currentTarget.style.borderColor = color; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(14, 14, 14, 0.80)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.10)'; }}
-            >
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg, border: `1px solid ${color}44` }}>
-                <Icon size={16} color={color} />
-              </div>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#F1F5F9', lineHeight: 1.3 }}>{label}</span>
+          {/* Event Image */}
+          <div className="relative w-full h-56 sm:h-72 rounded-2xl overflow-hidden bg-black/60 border border-white/10 mb-6">
+            <SafeImg
+              src={event.images[0]?.url}
+              fallback={event.images[0]?.fallback}
+              alt={event.title}
+              className="w-full h-full object-contain bg-[#08080A]"
+            />
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
+              <p className="text-xs font-medium text-white/90">{event.images[0]?.caption || event.title}</p>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Stats bar */}
-        <div
-          className="event-stats-bar"
-          style={{
-            padding: '15px 22px',
-            borderRadius: '13px',
-            background: 'rgba(14, 14, 14, 0.82)',
-            border: '1px solid rgba(255, 255, 255, 0.10)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            opacity: isRevealed ? 1 : 0,
-            transform: isRevealed ? 'translateY(0)' : 'translateY(14px)',
-            transition: 'opacity 0.6s ease, transform 0.6s ease',
-            transitionDelay: isRevealed ? '0.3s' : '0s',
-          }}
-        >
-          <div className="event-stats-inner" style={{ display: 'flex', alignItems: 'center' }}>
-            {event.stats.map(({ icon: Icon, value, label }, si) => (
-              <div key={label} className="event-stat-item" style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, borderRight: si < event.stats.length - 1 ? '1px solid rgba(255,255,255,0.10)' : 'none', paddingRight: si < event.stats.length - 1 ? '16px' : 0, paddingLeft: si > 0 ? '16px' : 0 }}>
-                <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon size={14} color="#FBBF24" />
+          {/* Description */}
+          <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed mb-6">
+            {event.description}
+          </p>
+
+          {/* Feature highlights */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+            {event.features.map(({ icon: Icon, label, color, bg }) => (
+              <div
+                key={label}
+                className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]"
+              >
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ background: bg, border: `1px solid ${color}33` }}
+                >
+                  <Icon size={16} color={color} />
                 </div>
-                <div>
-                  <p style={{ fontSize: '1.05rem', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1 }}>{value}</p>
-                  <p style={{ fontSize: '0.62rem', color: '#94A3B8', margin: 0, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</p>
-                </div>
+                <span className="text-xs font-semibold text-white/90">{label}</span>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* CTAs */}
-        <div className="event-btn-group" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <a
-            href="#"
-            className="event-btn-primary"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              padding: '11px 24px',
-              borderRadius: '999px',
-              background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-              color: '#080808',
-              fontWeight: 700,
-              fontSize: '0.8125rem',
-              textDecoration: 'none',
-              letterSpacing: '0.02em',
-              border: 'none',
-              cursor: 'pointer',
-              boxShadow: '0 2px 14px rgba(245, 158, 11, 0.30)',
-              transition: 'background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%)';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(245, 158, 11, 0.45)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)';
-              e.currentTarget.style.boxShadow = '0 2px 14px rgba(245, 158, 11, 0.30)';
-            }}
-          >
-            View Gallery <ArrowRight size={14} />
-          </a>
-          <button
-            className="event-btn-secondary"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              padding: '11px 22px',
-              borderRadius: '11px',
-              background: 'rgba(14, 14, 14, 0.80)',
-              border: '1px solid rgba(245, 158, 11, 0.25)',
-              color: '#F1F5F9',
-              fontWeight: 600,
-              fontSize: '0.8125rem',
-              cursor: 'pointer',
-              transition: 'background 0.2s ease, border-color 0.2s ease',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(245, 158, 11, 0.12)'; e.currentTarget.style.borderColor = 'rgba(245, 158, 11, 0.50)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(14, 14, 14, 0.80)'; e.currentTarget.style.borderColor = 'rgba(245, 158, 11, 0.25)'; }}
-          >
-            <FileText size={14} /> Event Resources
-          </button>
-        </div>
-      </div>
-
-      {/* ── CENTER: Desktop Spine (Hidden on mobile) ────────────────── */}
-      <div className="event-spine-col" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', width: '48px', minWidth: '48px' }}>
-        {/* Full-height spine behind everything - ALWAYS continuously visible and centered */}
-        <div aria-hidden="true" style={{
-          position: 'absolute', top: 0, bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '2px',
-          background: 'rgba(245, 158, 11, 0.30)',
-          zIndex: 0,
-        }} />
-        {/* Content centered on spine */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', position: 'relative', zIndex: 1 }}>
-          {/* Month label */}
-          <span
-            style={{
-              fontSize: '0.55rem',
-              fontWeight: 800,
-              color: '#FBBF24',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              textAlign: 'center',
-              lineHeight: 1.3,
-              whiteSpace: 'nowrap',
-              opacity: isRevealed ? 1 : 0,
-              transform: isRevealed ? 'translateY(0)' : 'translateY(-8px)',
-              transition: 'opacity 0.5s ease, transform 0.5s ease',
-            }}
-          >
-            {event.monthLabel}
-          </span>
-          {/* Glowing node */}
-          <div
-            style={{
-              width: '14px',
-              height: '14px',
-              borderRadius: '50%',
-              background: '#F59E0B',
-              boxShadow: '0 0 0 3px rgba(245,158,11,0.22), 0 0 18px rgba(245,158,11,0.85)',
-              flexShrink: 0,
-              position: 'relative',
-              opacity: isRevealed ? 1 : 0.4,
-              transform: isRevealed ? 'scale(1)' : 'scale(0.6)',
-              transition: 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
-            }}
-          >
-            <div className="etd-pulse" style={{ position: 'absolute', inset: '-5px', borderRadius: '50%', border: '1.5px solid rgba(245,158,11,0.45)' }} />
+          {/* Stats row */}
+          <div className="flex items-center justify-between p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] mb-6">
+            {event.stats.map(({ icon: Icon, value, label }) => (
+              <div key={label} className="text-center flex-1">
+                <p className="text-base sm:text-lg font-bold text-white">{value}</p>
+                <p className="text-[10px] tracking-wider uppercase font-semibold text-[#A8998A]">{label}</p>
+              </div>
+            ))}
           </div>
-        </div>
-      </div>
 
-      {/* ── RIGHT: Image Gallery (Moves below info on mobile) ────────── */}
-      <div
-        className="event-gallery-col"
-        style={{
-          minWidth: 0,
-          paddingLeft: '32px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          opacity: isRevealed ? 1 : 0,
-          transform: isRevealed ? 'translateX(0)' : 'translateX(30px)',
-          transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
-          willChange: 'opacity, transform',
-        }}
-      >
-        <EventCarousel images={event.images} />
-      </div>
-
-      {/* ── MOBILE SECTION CONNECTOR LINE (Between events on mobile) ─── */}
-      {!isLast && (
-        <div className="event-mobile-divider" style={{ display: 'none', justifyContent: 'center', width: '100%', marginTop: '24px' }}>
-          <div style={{ width: '2px', height: '36px', background: 'linear-gradient(to bottom, rgba(245,158,11,0.4), rgba(245,158,11,0.1))' }} />
-        </div>
-      )}
-    </section>
+          {/* Actions */}
+          <div className="flex items-center gap-3 justify-end">
+            <button
+              onClick={onClose}
+              className="px-5 py-2.5 rounded-full text-xs font-semibold text-white/70 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   );
 };
 
-// ─── Main Dashboard Page ──────────────────────────────────────────────────────
+// ─── Main Editorial Events Showcase ───────────────────────────────────────────
 export default function EventsDashboardPage() {
-  return (
-    <div style={{ minHeight: '100vh', background: '#060606', color: '#E2E8F0', overflowX: 'hidden', position: 'relative' }}>
-      {/* Spark Chamber Particle Canvas Background */}
-      <SparkChamber bgColor="#060606" />
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const total = EVENTS.length;
 
+  const nextSlide = useCallback(() => {
+    setActiveIdx((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const prevSlide = useCallback(() => {
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  // Auto-rotate every 1.5 seconds
+  useEffect(() => {
+    if (selectedEvent || isPaused) return;
+
+    const interval = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, 1500);
+
+    return () => clearInterval(interval);
+  }, [total, selectedEvent, isPaused]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape' && selectedEvent) setSelectedEvent(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [nextSlide, prevSlide, selectedEvent]);
+
+  // Touch swipe handling
+  const touchStartX = useRef(null);
+  const onTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 45) nextSlide();
+    if (diff < -45) prevSlide();
+    touchStartX.current = null;
+  };
+
+  const activeEvent = EVENTS[activeIdx];
+
+  const scrollToArchive = () => {
+    const el = document.getElementById('events-archive-timeline');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div
+      style={{
+        minHeight: '100vh',
+        background: '#07080A',
+        color: '#EDE8E1',
+        overflowX: 'hidden',
+        position: 'relative',
+        fontFamily: "'Inter', sans-serif",
+      }}
+    >
+      {/* Subtle atmospheric spark chamber background */}
+      <SparkChamber bgColor="#07080A" opacity={0.35} blur="3px" />
+
+      {/* ── Main Editorial Showcase Hero ───────────────────────────────────── */}
       <main
         style={{
-          background: 'transparent',
-          color: '#E2E8F0',
-          fontFamily: "'Inter', 'Outfit', sans-serif",
           position: 'relative',
           zIndex: 1,
-          overflow: 'hidden',
-          minHeight: '100vh',
-          paddingTop: '88px',
-          paddingBottom: '100px',
+          minHeight: 'calc(100vh - 80px)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          paddingTop: '92px',
+          paddingBottom: '40px',
         }}
       >
+        <div
+          style={{
+            maxWidth: '1380px',
+            margin: '0 auto',
+            width: '100%',
+            padding: '0 24px',
+            boxSizing: 'border-box',
+          }}
+        >
+          {/* Two-column editorial layout */}
+          <div className="editorial-showcase-grid">
+            
+            {/* ── Left Column: Editorial Introduction ────────────────────────── */}
+            <div className="editorial-left-col">
+              {/* Eyebrow */}
+              <div className="editorial-eyebrow">
+                <span>EVENTS</span>
+              </div>
 
-        {/* ── Page header (Center-aligned, concise, bold matching font) ──── */}
-        <div className="events-page-header" style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', padding: '36px 24px 0px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <h1 style={{
-            fontSize: 'clamp(2.2rem, 6.5vw, 3.8rem)',
-            fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
-            fontWeight: 400,
-            lineHeight: 1.18,
-            color: '#FFFFFF',
-            margin: 0,
-            letterSpacing: '0.01em',
-            textShadow: '0 2px 16px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 0, 0, 0.95)',
-          }}>
-            Events &amp; Workshops
-          </h1>
-          <p style={{ marginTop: '8px', fontSize: '0.875rem', color: '#CBD5E1', maxWidth: '480px', lineHeight: 1.6, textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)', padding: '0 8px' }}>
-            A complete timeline of AI CoLegion workshops, hackathons, and masterclasses.
-          </p>
-          {/* Subtle glowing connector to timeline spine */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '14px', gap: '3px' }}>
-            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px rgba(245,158,11,0.85)' }} />
-            <div style={{ width: '2px', height: '32px', background: 'linear-gradient(to bottom, rgba(245,158,11,0.8), rgba(245,158,11,0.30))' }} />
-          </div>
-        </div>
+              {/* Large Headline */}
+              <h1 className="editorial-headline">
+                <span className="editorial-headline-line">People.</span>
+                <span className="editorial-headline-line">Ideas.</span>
+                <span
+                  className="editorial-headline-accent"
+                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                >
+                  Real Moments.
+                </span>
+              </h1>
 
-        {/* ── Timeline sections with continuous unified spine ─────────── */}
-        <div className="events-timeline-container" style={{ position: 'relative', zIndex: 1, maxWidth: '1380px', margin: '0 auto' }}>
-          {/* Continuous unbroken spine running full height of all events on desktop */}
-          <div
-            aria-hidden="true"
-            className="events-desktop-spine"
-            style={{
-              position: 'absolute',
-              top: 0,
-              bottom: 0,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '2px',
-              background: 'linear-gradient(to bottom, rgba(245,158,11,0.30) 0%, rgba(245,158,11,0.30) 96%, transparent 100%)',
-              zIndex: 0,
-              pointerEvents: 'none',
-            }}
-          />
+              {/* Dynamic Active Event Gist & Title */}
+              <div className="editorial-active-event-block">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeEvent.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    className="editorial-event-info"
+                  >
+                    <div className="editorial-event-badge-row">
+                      <span className="editorial-category-tag">{activeEvent.category}</span>
+                      <span className="editorial-date-tag">{activeEvent.dateBadge}</span>
+                    </div>
 
-          {EVENTS.map((evt, i) => (
-            <EventSection
-              key={evt.id}
-              event={evt}
-              isFirst={i === 0}
-              isLast={i === EVENTS.length - 1}
-            />
-          ))}
-        </div>
+                    <h2 className="editorial-event-title">
+                      {activeEvent.title}
+                    </h2>
 
-        {/* ── Footer spacer line ──────────────────────────────────────── */}
-        <div style={{ maxWidth: '1380px', margin: '0 auto', padding: '0 24px 60px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '14px 20px', borderRadius: '12px', background: 'rgba(245,158,11,0.04)', border: '1px solid rgba(245,158,11,0.15)', textAlign: 'center' }}>
-            <MapPin size={14} color="#F59E0B" style={{ flexShrink: 0 }} />
-            <span style={{ fontSize: '0.8125rem', color: '#94A3B8' }}>AI &amp; DS Department, VESIT · Chembur, Mumbai</span>
+                    <p className="editorial-event-gist">
+                      {activeEvent.shortDesc || activeEvent.subtitle || activeEvent.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Primary Action Button: "View More" -> Opens In-Depth Popup */}
+              <div className="editorial-cta-wrap">
+                <button
+                  onClick={() => setSelectedEvent(activeEvent)}
+                  className="editorial-btn-explore"
+                  aria-label={`View details for ${activeEvent.title}`}
+                >
+                  <span>View More</span>
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+
+              {/* Bottom Carousel Navigation Controls (Desktop) */}
+              <div className="editorial-bottom-nav">
+                <div className="editorial-dots">
+                  {EVENTS.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveIdx(i)}
+                      aria-label={`Go to event ${i + 1}`}
+                      className={`editorial-dot ${i === activeIdx ? 'active' : ''}`}
+                    />
+                  ))}
+                </div>
+                <div className="editorial-counter">
+                  <span>{String(activeIdx + 1).padStart(2, '0')}</span>
+                  <span className="editorial-counter-divider">/</span>
+                  <span>{String(total).padStart(2, '0')}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Right Column: 3D Layered Event Showcase Carousel ────────────── */}
+            <div
+              className="editorial-right-col"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
+            >
+              {/* Flanking Arrow Controls */}
+              <button
+                onClick={prevSlide}
+                aria-label="Previous event"
+                className="carousel-nav-btn carousel-nav-prev"
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              <button
+                onClick={nextSlide}
+                aria-label="Next event"
+                className="carousel-nav-btn carousel-nav-next"
+              >
+                <ChevronRight size={20} />
+              </button>
+
+              {/* 3D Stack Stage */}
+              <div className="carousel-3d-stage">
+                {EVENTS.map((evt, idx) => {
+                  // Calculate shortest circular offset relative to activeIdx
+                  let offset = idx - activeIdx;
+                  if (offset < -Math.floor(total / 2)) offset += total;
+                  if (offset > Math.floor(total / 2)) offset -= total;
+
+                  const isActive = offset === 0;
+                  const isPrev = offset === -1;
+                  const isNext = offset === 1;
+                  const isFarPrev = offset === -2;
+                  const isFarNext = offset === 2;
+                  const isVisible = Math.abs(offset) <= 2;
+
+                  if (!isVisible) return null;
+
+                  return (
+                    <div
+                      key={evt.id}
+                      onClick={() => {
+                        if (isActive) {
+                          setSelectedEvent(evt);
+                        } else {
+                          setActiveIdx(idx);
+                        }
+                      }}
+                      className={`carousel-card-layer ${
+                        isActive
+                          ? 'layer-active'
+                          : isPrev
+                          ? 'layer-prev'
+                          : isNext
+                          ? 'layer-next'
+                          : isFarPrev
+                          ? 'layer-far-prev'
+                          : 'layer-far-next'
+                      }`}
+                    >
+                      <div className="carousel-card-inner">
+                        {/* Event poster / photo */}
+                        <div className="carousel-card-image-wrap">
+                          <SafeImg
+                            src={evt.images[0]?.url}
+                            fallback={evt.images[0]?.fallback}
+                            alt={evt.title}
+                            className="carousel-card-img"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Mobile Dots */}
+              <div className="editorial-mobile-dots">
+                {EVENTS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`Go to event ${i + 1}`}
+                    className={`editorial-dot ${i === activeIdx ? 'active' : ''}`}
+                  />
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </main>
 
-      {/* Responsive & Animation Styles */}
+      {/* ── Secondary Archive: Full Timeline Details (Connected Below) ─────── */}
+      <section
+        id="events-archive-timeline"
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          maxWidth: '1200px',
+          margin: '40px auto 0',
+          padding: '60px 24px 80px',
+          borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+        }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#E8BD8C' }}>
+            COMPLETE TIMELINE
+          </span>
+          <h2
+            style={{
+              fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+              fontSize: 'clamp(2rem, 4vw, 3rem)',
+              fontWeight: 400,
+              color: '#FFFFFF',
+              marginTop: '6px',
+            }}
+          >
+            All Workshops &amp; Hackathons
+          </h2>
+        </div>
+
+        {/* Timeline Cards Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
+          {EVENTS.map((evt, i) => (
+            <Glass
+              key={evt.id}
+              style={{
+                padding: '24px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                borderRadius: '20px',
+                transition: 'transform 0.25s ease, border-color 0.25s ease',
+              }}
+              className="hover:border-[#E8BD8C]/40 hover:-translate-y-1 cursor-pointer"
+              onClick={() => setSelectedEvent(evt)}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#FBBF24', background: 'rgba(245,158,11,0.10)', border: '1px solid rgba(245,158,11,0.25)', padding: '4px 10px', borderRadius: '6px' }}>
+                    {evt.dateBadge}
+                  </span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94A3B8' }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
+                  {evt.title}
+                </h3>
+                <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#E8BD8C', marginBottom: '12px' }}>
+                  {evt.subtitle}
+                </p>
+                <p style={{ fontSize: '0.85rem', color: '#94A3B8', lineHeight: 1.6, marginBottom: '18px' }}>
+                  {evt.shortDesc || evt.description}
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                <span style={{ fontSize: '0.75rem', color: '#64748B' }}>{evt.stats[0]?.value} {evt.stats[0]?.label}</span>
+                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#E8BD8C', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  View Details <ArrowRight size={13} />
+                </span>
+              </div>
+            </Glass>
+          ))}
+        </div>
+
+        {/* Footer spacer badge */}
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '60px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '12px 24px', borderRadius: '12px', background: 'rgba(232,189,140,0.05)', border: '1px solid rgba(232,189,140,0.15)' }}>
+            <MapPin size={14} color="#E8BD8C" />
+            <span style={{ fontSize: '0.8125rem', color: '#9E968F' }}>AI &amp; DS Department, VESIT · Chembur, Mumbai</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Interactive Event Details Modal ─────────────────────────────────── */}
+      <EventDetailModal
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
+
+      {/* ── Page Styles ─────────────────────────────────────────────────────── */}
       <style>{`
-        @keyframes etd-pulse-anim {
-          0%   { transform: scale(1);    opacity: 0.65; }
-          70%  { transform: scale(2.2);  opacity: 0; }
-          100% { transform: scale(2.2);  opacity: 0; }
-        }
-        .etd-pulse { animation: etd-pulse-anim 2.5s ease-out infinite; }
-
-        /* Desktop layout (>= 901px) */
-        @media (min-width: 901px) {
-          .event-section-row {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) !important;
-          }
-          .event-spine-col {
-            display: flex !important;
-          }
-          .event-mobile-header {
-            display: none !important;
-          }
-          .event-mobile-divider {
-            display: none !important;
-          }
-          .events-desktop-spine {
-            display: block !important;
-          }
+        /* Editorial Showcase Grid */
+        .editorial-showcase-grid {
+          display: grid;
+          grid-template-columns: 1.05fr 1.25fr;
+          align-items: center;
+          gap: 48px;
+          min-height: 640px;
         }
 
-        /* Tablet & Mobile layout (<= 900px) */
-        @media (max-width: 900px) {
-          .event-section-row {
-            display: flex !important;
-            flex-direction: column !important;
-            padding: 32px 20px 40px !important;
-            gap: 20px !important;
-            min-height: auto !important;
+        /* Left Column */
+        .editorial-left-col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: space-between;
+          min-height: 610px;
+          z-index: 10;
+        }
+
+        .editorial-eyebrow {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.25em;
+          text-transform: uppercase;
+          color: #A39688;
+          margin-bottom: 12px;
+        }
+
+        .editorial-headline {
+          display: flex;
+          flex-direction: column;
+          margin: 0 0 16px 0;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+        }
+
+        .editorial-headline-line {
+          font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+          font-weight: 600;
+          color: #F7F3EE;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .editorial-headline-accent {
+          font-size: clamp(3rem, 5.6vw, 5.2rem);
+          font-weight: 400;
+          color: #E8BD8C;
+          line-height: 1.15;
+          margin-top: 2px;
+          letter-spacing: 0.01em;
+          text-shadow: 0 2px 20px rgba(232, 189, 140, 0.25);
+        }
+
+        .editorial-active-event-block {
+          margin: 8px 0 20px 0;
+          min-height: 96px;
+        }
+
+        .editorial-event-info {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .editorial-event-badge-row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 6px;
+        }
+
+        .editorial-category-tag {
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #E8BD8C;
+        }
+
+        .editorial-date-tag {
+          font-size: 0.68rem;
+          font-weight: 600;
+          color: #FBBF24;
+          background: rgba(245, 158, 11, 0.12);
+          border: 1px solid rgba(245, 158, 11, 0.28);
+          padding: 2px 8px;
+          border-radius: 6px;
+        }
+
+        .editorial-event-title {
+          font-size: clamp(1.4rem, 2.5vw, 2rem);
+          font-weight: 700;
+          color: #FFFFFF;
+          margin: 0 0 6px 0;
+          line-height: 1.2;
+          letter-spacing: -0.01em;
+        }
+
+        .editorial-event-gist {
+          font-size: 0.88rem;
+          line-height: 1.6;
+          color: #9E968F;
+          max-width: 440px;
+          margin: 0;
+        }
+
+        .editorial-cta-wrap {
+          margin-bottom: 28px;
+        }
+
+        .editorial-btn-explore {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 13px 28px;
+          border-radius: 999px;
+          background: #EFE0D0;
+          color: #12100E;
+          font-size: 0.875rem;
+          font-weight: 700;
+          letter-spacing: 0.01em;
+          border: none;
+          cursor: pointer;
+          box-shadow: 0 4px 24px rgba(239, 224, 208, 0.20);
+          transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .editorial-btn-explore:hover {
+          background: #FAF3EC;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px rgba(239, 224, 208, 0.35);
+        }
+
+        .editorial-bottom-nav {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .editorial-dots {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .editorial-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.20);
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          transition: width 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .editorial-dot.active {
+          width: 26px;
+          background: #E8BD8C;
+          box-shadow: 0 0 10px rgba(232, 189, 140, 0.5);
+        }
+
+        .editorial-counter {
+          font-size: 0.8rem;
+          font-weight: 700;
+          color: #7D746B;
+          letter-spacing: 0.05em;
+        }
+
+        .editorial-counter-divider {
+          margin: 0 4px;
+          opacity: 0.4;
+        }
+
+        /* Right Column: 3D Stage */
+        .editorial-right-col {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 600px;
+          perspective: 1200px;
+        }
+
+        .carousel-3d-stage {
+          position: relative;
+          width: 100%;
+          max-width: 660px;
+          height: 580px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .carousel-card-layer {
+          position: absolute;
+          width: 390px;
+          height: 560px;
+          border-radius: 20px;
+          transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+                      opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+                      filter 0.5s ease;
+          cursor: pointer;
+          user-select: none;
+        }
+
+        /* 3D Layers */
+        .layer-active {
+          transform: translateX(0) scale(1) translateZ(60px);
+          opacity: 1;
+          z-index: 10;
+        }
+
+        .layer-active .carousel-card-inner {
+          border-color: rgba(232, 189, 140, 0.55);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 25px rgba(232, 189, 140, 0.22);
+        }
+
+        .layer-prev {
+          transform: translateX(-145px) scale(0.88) translateZ(0px) rotateY(8deg);
+          opacity: 0.65;
+          z-index: 5;
+        }
+
+        .layer-next {
+          transform: translateX(145px) scale(0.88) translateZ(0px) rotateY(-8deg);
+          opacity: 0.65;
+          z-index: 5;
+        }
+
+        .layer-far-prev {
+          transform: translateX(-245px) scale(0.74) translateZ(-40px) rotateY(14deg);
+          opacity: 0.30;
+          z-index: 2;
+          pointer-events: none;
+        }
+
+        .layer-far-next {
+          transform: translateX(245px) scale(0.74) translateZ(-40px) rotateY(-14deg);
+          opacity: 0.30;
+          z-index: 2;
+          pointer-events: none;
+        }
+
+        /* Card Inner */
+        .carousel-card-inner {
+          width: 100%;
+          height: 100%;
+          border-radius: 20px;
+          overflow: hidden;
+          background: #08090C;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          position: relative;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .carousel-card-image-wrap {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #07080A;
+        }
+
+        .carousel-card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center;
+          display: block;
+          filter: brightness(1) contrast(1.02);
+        }
+
+        /* Nav Buttons */
+        .carousel-nav-btn {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: rgba(18, 18, 22, 0.85);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          color: #EDE8E1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          z-index: 20;
+          backdrop-filter: blur(12px);
+          transition: all 0.2s ease;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-nav-btn:hover {
+          background: rgba(232, 189, 140, 0.20);
+          border-color: #E8BD8C;
+          color: #E8BD8C;
+          transform: translateY(-50%) scale(1.08);
+        }
+
+        .carousel-nav-prev {
+          left: 0;
+        }
+
+        .carousel-nav-next {
+          right: 0;
+        }
+
+        .editorial-mobile-dots {
+          display: none;
+        }
+
+        /* Mobile Responsive Styles (<= 860px) */
+        @media (max-width: 860px) {
+          .editorial-showcase-grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+            min-height: auto;
           }
-          .event-section-first {
-            padding-top: 16px !important;
+
+          .editorial-left-col {
+            align-items: center;
+            text-align: center;
           }
-          .event-spine-col {
-            display: none !important;
+
+          .editorial-eyebrow {
+            margin-bottom: 12px;
           }
-          .events-desktop-spine {
-            display: none !important;
+
+          .editorial-headline {
+            align-items: center;
+            margin-bottom: 16px;
           }
-          .event-mobile-header {
-            display: flex !important;
+
+          .editorial-description {
+            max-width: 400px;
+            margin-bottom: 24px;
           }
-          .event-mobile-divider {
-            display: flex !important;
+
+          .editorial-cta-wrap {
+            margin-bottom: 24px;
           }
-          .event-left-card {
-            padding-right: 0 !important;
-            width: 100% !important;
-            transform: none !important;
+
+          .editorial-bottom-nav {
+            display: none;
           }
-          .event-gallery-col {
-            padding-left: 0 !important;
-            width: 100% !important;
-            transform: none !important;
+
+          .editorial-right-col {
+            width: 100%;
+            min-height: 480px;
+            flex-direction: column;
           }
-          .event-carousel-card {
-            min-height: auto !important;
-            padding: 16px !important;
-            border-radius: 18px !important;
+
+          .carousel-3d-stage {
+            max-width: 100%;
+            height: 470px;
           }
-          .event-carousel-img-wrap {
-            min-height: 260px !important;
-            max-height: 380px !important;
+
+          .carousel-card-layer {
+            width: 275px;
+            height: 435px;
+          }
+
+          .layer-prev {
+            transform: translateX(-75px) scale(0.88) translateZ(0px) rotateY(6deg);
+          }
+
+          .layer-next {
+            transform: translateX(75px) scale(0.88) translateZ(0px) rotateY(-6deg);
+          }
+
+          .layer-far-prev {
+            transform: translateX(-130px) scale(0.74) translateZ(-40px);
+          }
+
+          .layer-far-next {
+            transform: translateX(130px) scale(0.74) translateZ(-40px);
+          }
+
+          .carousel-nav-btn {
+            width: 38px;
+            height: 38px;
+          }
+
+          .carousel-nav-prev {
+            left: 4px;
+          }
+
+          .carousel-nav-next {
+            right: 4px;
+          }
+
+          .editorial-mobile-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
           }
         }
 
-        /* Small Mobile layout (<= 520px) */
-        @media (max-width: 520px) {
-          .event-section-row {
-            padding: 24px 16px 36px !important;
-            gap: 16px !important;
+        @media (max-width: 480px) {
+          .carousel-3d-stage {
+            height: 420px;
           }
-          .events-page-header {
-            padding: 20px 14px 0px !important;
+
+          .carousel-card-layer {
+            width: 245px;
+            height: 390px;
           }
-          .event-features-grid {
-            grid-template-columns: 1fr !important;
-            gap: 8px !important;
+
+          .layer-prev {
+            transform: translateX(-55px) scale(0.86);
           }
-          .event-stats-inner {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 6px !important;
-          }
-          .event-stat-item {
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-            border-right: none !important;
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 6px !important;
-          }
-          .event-btn-group {
-            flex-direction: column !important;
-            width: 100% !important;
-          }
-          .event-btn-primary, .event-btn-secondary {
-            width: 100% !important;
-            justify-content: center !important;
-          }
-          .event-carousel-img-wrap {
-            min-height: 220px !important;
-            max-height: 320px !important;
+
+          .layer-next {
+            transform: translateX(55px) scale(0.86);
           }
         }
       `}</style>
