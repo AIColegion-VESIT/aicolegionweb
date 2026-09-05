@@ -1,8 +1,7 @@
 // src/pages/HomePage.jsx
 // Main landing page — assembles all sections
 
-import Navbar from '../components/Navbar';
-import HeroSection from '../components/HeroSection';
+import LandingHero from '../landing';
 import AboutSection from '../components/AboutSection';
 import EventsSection from '../components/EventsSection';
 import WhyJoinSection from '../components/WhyJoinSection';
@@ -13,9 +12,8 @@ import ScrollToTop from '../components/ScrollToTop';
 const HomePage = () => {
   return (
     <>
-      <Navbar />
       <main>
-        <HeroSection />
+        <LandingHero />
         <AboutSection />
         <EventsSection />
         <WhyJoinSection />
