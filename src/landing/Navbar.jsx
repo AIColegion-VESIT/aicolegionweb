@@ -1,40 +1,33 @@
 // src/landing/Navbar.jsx
-// Floating glass pill-shaped top navigation bar
+// Floating glass pill-shaped top navigation bar with dynamic route tracking
 
-import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import './LandingHero.css';
 
 const Navbar = () => {
-  const [activeItem, setActiveItem] = useState('Home');
+  const location = useLocation();
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Events', href: '#events' },
-    { label: 'Council', href: '#council' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/', checkActive: (path) => path === '/' },
+    { label: 'About', href: '/about', checkActive: (path) => path === '/about' },
+    { label: 'Events', href: '/events', checkActive: (path) => path.startsWith('/events') },
+    { label: 'Council', href: '/council', checkActive: (path) => path === '/council' || path === '/team' },
+    { label: 'Contact', href: '/contact', checkActive: (path) => path === '/contact' },
   ];
 
   return (
     <nav className="landing-nav-container" aria-label="Main Navigation">
       <div className="landing-nav-pill">
         {navLinks.map((link) => {
-          const isActive = activeItem === link.label;
+          const isActive = link.checkActive(location.pathname);
           return (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               className={`landing-nav-item ${isActive ? 'active' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setActiveItem(link.label);
-                const target = document.querySelector(link.href);
-                if (target) {
-                  target.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
             >
               {link.label}
-            </a>
+            </Link>
           );
         })}
       </div>
@@ -43,3 +36,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

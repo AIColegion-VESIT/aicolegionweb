@@ -1,49 +1,78 @@
 // src/pages/TeamPage.jsx
-// Dedicated Team Page at /team
+// Dedicated Team & Council Page at /council and /team
 
-import Navbar from '../components/Navbar';
+import Navbar from '../landing/Navbar';
 import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Users } from 'lucide-react';
 
 const TeamPage = () => {
   const headerRef = useScrollAnimation({ y: 20, duration: 0.7 });
 
   return (
-    <>
-      <Navbar />
-      <main style={{ paddingTop: '68px', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div style={{ minHeight: '100vh', background: '#07050d', color: '#ffffff', overflowX: 'hidden' }}>
+      {/* Top Floating Navbar */}
+      <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
+        <Navbar />
+      </header>
+
+      <main style={{ paddingBottom: '40px' }}>
         {/* Page Hero / Header */}
         <section
           style={{
-            background: 'var(--bg-secondary)',
-            borderBottom: '1px solid var(--border)',
-            padding: '56px 0 48px',
+            position: 'relative',
+            padding: '60px 20px 48px',
+            textAlign: 'center',
+            background: 'radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 70%)',
           }}
           aria-label="Team page header"
         >
-          <div className="container-site">
+          <div style={{ maxWidth: '820px', margin: '0 auto' }}>
             <div ref={headerRef}>
-              <span className="eyebrow">Council Leadership &amp; Core</span>
-              <h1
+              <div
                 style={{
-                  fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-                  fontWeight: 800,
-                  letterSpacing: '-0.03em',
-                  color: 'var(--text-primary)',
-                  marginBottom: '12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 16px',
+                  borderRadius: '9999px',
+                  background: 'rgba(168, 85, 247, 0.12)',
+                  border: '1px solid rgba(168, 85, 247, 0.3)',
+                  color: '#c084fc',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  marginBottom: '16px',
                 }}
               >
-                Meet the AI CoLegion Team
+                <Users size={14} /> Council Leadership &amp; Core
+              </div>
+
+              <h1
+                style={{
+                  fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.15,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #d8b4fe 50%, #38bdf8 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  marginBottom: '16px',
+                }}
+              >
+                Meet the AI CoLegion Council
               </h1>
+
               <p
                 style={{
-                  fontSize: 'clamp(1rem, 1.6vw, 1.1875rem)',
-                  color: 'var(--text-secondary)',
-                  maxWidth: '620px',
+                  fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
+                  color: '#94a3b8',
+                  maxWidth: '680px',
+                  margin: '0 auto',
                   lineHeight: 1.65,
                 }}
               >
@@ -94,7 +123,7 @@ const TeamPage = () => {
       </main>
       <Footer />
       <ScrollToTop />
-    </>
+    </div>
   );
 };
 

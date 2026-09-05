@@ -8,9 +8,10 @@ import Logo from './Logo';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Events', to: '/events' },
   { label: 'About', to: '/about' },
-  { label: 'Team', to: '/team' },
+  { label: 'Events', to: '/events' },
+  { label: 'Council', to: '/council' },
+  { label: 'Contact', to: '/contact' },
   { label: 'Register', to: '/register' },
 ];
 
