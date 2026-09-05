@@ -5,7 +5,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import FlowField from './components/FlowField';
 import LoadingLogo from './components/LoadingLogo';
-import LoadingProgress from './components/LoadingProgress';
 import './LoadingScreen.css';
 
 // ─── Corner HUD Markers ─────────────────────────────────────────────────── //
@@ -36,8 +35,6 @@ const LoadingScreen = ({ onComplete }) => {
       gsap.set('#ll-wordmark', { opacity: 1, y: 0 });
       gsap.set('#ll-overline', { opacity: 1, y: 0 });
       gsap.set('#loading-tagline', { opacity: 1, y: 0 });
-      gsap.set('#loading-progress-bar', { opacity: 1 });
-      gsap.set('#lp-fill', { width: '100%' });
 
       const timer = setTimeout(() => {
         gsap.to(root, {
@@ -58,21 +55,6 @@ const LoadingScreen = ({ onComplete }) => {
     tl.set('#ll-overline', { opacity: 0, y: 8, filter: 'blur(3px)' });
     tl.set('#ll-wordmark', { opacity: 0, y: 14, filter: 'blur(4px)' });
     tl.set('#loading-tagline', { opacity: 0, y: 6, filter: 'blur(2px)' });
-    tl.set('#loading-progress-bar', { opacity: 0 });
-    tl.set('#lp-fill', { width: '0%' });
-
-    // 0.20s — Progress bar fades in & starts building
-    tl.to('#loading-progress-bar', {
-      opacity: 1,
-      duration: 0.5,
-      ease: 'power1.out',
-    }, 0.20 * ts);
-
-    tl.to('#lp-fill', {
-      width: '28%',
-      duration: 0.6,
-      ease: 'sine.inOut',
-    }, 0.20 * ts);
 
     // 0.45s — Overline emerges
     tl.to('#ll-overline', {
@@ -82,12 +64,6 @@ const LoadingScreen = ({ onComplete }) => {
       duration: 0.6,
       ease: 'power2.out',
     }, 0.45 * ts);
-
-    tl.to('#lp-fill', {
-      width: '56%',
-      duration: 0.55,
-      ease: 'sine.inOut',
-    }, 0.70 * ts);
 
     // 0.75s — Main wordmark reveals
     tl.to('#ll-wordmark', {
@@ -106,26 +82,6 @@ const LoadingScreen = ({ onComplete }) => {
       duration: 0.6,
       ease: 'power2.out',
     }, 1.10 * ts);
-
-    tl.to('#lp-fill', {
-      width: '82%',
-      duration: 0.5,
-      ease: 'sine.inOut',
-    }, 1.20 * ts);
-
-    // 1.65s — Progress reaches 100%
-    tl.to('#lp-fill', {
-      width: '100%',
-      duration: 0.45,
-      ease: 'power1.out',
-    }, 1.65 * ts);
-
-    // 2.05s — Progress bar fades out slightly before curtain lifts
-    tl.to('#loading-progress-bar', {
-      opacity: 0,
-      duration: 0.3,
-      ease: 'power1.in',
-    }, 2.05 * ts);
 
     // Atmospheric curtain mask
     tl.call(() => {
@@ -168,9 +124,6 @@ const LoadingScreen = ({ onComplete }) => {
       <div className="ls-layout">
         <LoadingLogo />
       </div>
-
-      {/* Bottom Progress Bar */}
-      <LoadingProgress />
     </div>
   );
 };

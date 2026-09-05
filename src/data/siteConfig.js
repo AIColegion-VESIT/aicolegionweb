@@ -24,7 +24,7 @@ export const siteConfig = {
     { label: 'Contact', href: '/contact' },
   ],
   stats: [
-    { value: 200, suffix: '+', label: 'Active Members' },
+    { value: 30, suffix: '+', label: 'Active Members' },
     { value: 25, suffix: '+', label: 'Events Conducted' },
     { value: 12, suffix: '+', label: 'Workshops' },
     { value: 3, suffix: '', label: 'Years Active' },
@@ -43,7 +43,7 @@ export const siteConfig = {
     {
       icon: 'Users',
       title: 'Strong Community',
-      description: 'Join 200+ members across all branches and years. Find collaborators, mentors, and friends who share your curiosity.',
+      description: 'Join 30+ members from the Artificial Intelligence and Data Science branch. Find collaborators, mentors, and friends who share your curiosity.',
     },
     {
       icon: 'Trophy',

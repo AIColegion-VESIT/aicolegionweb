@@ -1,43 +1,55 @@
 // src/pages/AboutPage.jsx
 // About Page — luxury editorial black + warm gold theme
 
-import Navbar from '../landing/Navbar';
 import AboutSection from '../components/AboutSection';
 import WhyJoinSection from '../components/WhyJoinSection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
+import SparkChamber from '../components/SparkChamber';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 /* ── Palette (matches AboutSection exactly) ── */
 const T = {
-  bg:    '#0A0807',
-  gold:  '#C9A96E',
-  cream: '#EDE5D0',
-  body:  '#AFA090',
-  label: '#6A6055',
-  rule:  'rgba(201,169,110,0.35)',
-  bgCard:'#100E0C',
+  bg:     '#07080A',
+  gold:   '#C9A96E',
+  cream:  '#EDE5D0',
+  body:   '#AFA090',
+  label:  '#6A6055',
+  rule:   'rgba(201,169,110,0.35)',
+  bgCard: 'rgba(16, 14, 12, 0.75)',
 };
 
 const AboutPage = () => (
-  <div style={{ minHeight: '100vh', background: T.bg, color: T.cream, overflowX: 'hidden' }}>
+  <div
+    style={{
+      minHeight: '100vh',
+      background: '#07080A',
+      color: T.cream,
+      overflowX: 'hidden',
+      position: 'relative',
+    }}
+  >
+    {/* Atmospheric spark chamber background & ambient lighting (same as Events page) */}
+    <SparkChamber bgColor="#07080A" opacity={0.78} emissionRate={1.05} fieldStrength={1.1} blur="1px" />
 
-    {/* ── Sticky Navbar ── */}
-    <header style={{ position: 'sticky', top: '12px', zIndex: 100 }}>
-      <Navbar />
-    </header>
+    {/* Atmospheric Ambient Glow Accents */}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div className="absolute -top-[10%] left-1/4 w-[700px] h-[700px] rounded-full bg-[#F59E0B]/[0.09] blur-[140px]" />
+      <div className="absolute top-1/2 -right-[5%] w-[600px] h-[600px] rounded-full bg-[#D97706]/[0.08] blur-[130px]" />
+      <div className="absolute bottom-[10%] left-[5%] w-[650px] h-[650px] rounded-full bg-[#B45309]/[0.07] blur-[150px]" />
+    </div>
 
-    <main>
+    <main style={{ position: 'relative', zIndex: 1 }}>
       {/* ══════════════════════════════════════════════════════════════════
           ABOUT HERO — full editorial section
       ══════════════════════════════════════════════════════════════════ */}
       <AboutSection />
 
       {/* ══════════════════════════════════════════════════════════════════
-          WHY JOIN — wrapped in black background
+          WHY JOIN — wrapped in transparent background
       ══════════════════════════════════════════════════════════════════ */}
-      <div style={{ background: T.bg }}>
+      <div>
         <WhyJoinSection />
       </div>
 
@@ -47,6 +59,8 @@ const AboutPage = () => (
       <section
         style={{
           background: T.bgCard,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           borderTop: `1px solid ${T.rule}`,
           padding: 'clamp(64px, 8vw, 96px) clamp(24px, 5vw, 80px)',
           textAlign: 'center',

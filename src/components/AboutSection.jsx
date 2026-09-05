@@ -1,60 +1,252 @@
 // src/components/AboutSection.jsx
-// About Section â€” luxury editorial design: near-black bg, warm gold, cream serif typography
+// About Section — luxury editorial design: near-black bg, warm gold, cream serif typography
 
+import React, { useState, useRef, useCallback } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { siteConfig } from '../data/siteConfig';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-/* â”€â”€â”€ Design tokens matching the reference image exactly â”€â”€â”€ */
+/* ─── Design tokens matching luxury editorial theme ─── */
 const T = {
-  bg:      '#0A0807',   // near-black warm
-  gold:    '#C9A96E',   // warm champagne gold
+  bg:      '#0A0807',
+  gold:    '#C9A96E',
   goldDim: 'rgba(201,169,110,0.55)',
-  cream:   '#EDE5D0',   // warm ivory
-  body:    '#AFA090',   // warm medium grey
-  label:   '#6A6055',   // dark warm grey
+  cream:   '#EDE5D0',
+  body:    '#AFA090',
+  label:   '#6A6055',
   rule:    'rgba(201,169,110,0.35)',
 };
 
-/* â”€â”€â”€ SVG Orbit Rings â€” exact aesthetic from the image â”€â”€â”€ */
-const OrbitRings = () => (
-  <svg
-    viewBox="0 0 520 380"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    style={{ width: '100%', maxWidth: '500px', display: 'block' }}
-    aria-hidden="true"
-  >
-    {/* Outer orbit ellipse */}
-    <ellipse
-      cx="248" cy="192"
-      rx="228" ry="144"
-      stroke={T.gold}
-      strokeWidth="0.85"
-      transform="rotate(-23 248 192)"
-      opacity="0.72"
-    />
-    {/* Inner orbit ellipse */}
-    <ellipse
-      cx="248" cy="192"
-      rx="182" ry="122"
-      stroke={T.gold}
-      strokeWidth="0.75"
-      transform="rotate(13 248 192)"
-      opacity="0.65"
-    />
-    {/* Orbit dot â€” far right (large) */}
-    <circle cx="454" cy="176" r="5.5" fill={T.gold} />
-    {/* Orbit dot â€” bottom left (medium) */}
-    <circle cx="80"  cy="288" r="3.5" fill={T.gold} opacity="0.88" />
-    {/* Orbit dot â€” bottom right (small) */}
-    <circle cx="332" cy="308" r="2.5" fill={T.gold} opacity="0.7" />
-  </svg>
-);
+/* ─── Interactive Dynamic Orbit Visual ─── */
+const DynamicOrbit = () => {
+  const containerRef = useRef(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [activeWord, setActiveWord] = useState(null);
 
-/* â”€â”€â”€ Tag row: PEOPLE Ã— IDEAS Ã— TECHNOLOGY Ã— IMPACT â”€â”€â”€ */
-const TAGS = ['PEOPLE', 'IDEAS', 'TECHNOLOGY', 'IMPACT'];
+  const handleMouseMove = useCallback((e) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: x * 14, y: -y * 14 });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setTilt({ x: 0, y: 0 });
+  }, []);
+
+  const words = [
+    { label: 'LEARN', desc: 'Deep AI & Machine Learning Foundations' },
+    { label: 'COLLABORATE', desc: 'Interdisciplinary Student Research' },
+    { label: 'CREATE', desc: 'Autonomous Agents & Neural Architectures' },
+    { label: 'IMPACT', desc: 'Real-World Open-Source Solutions' },
+  ];
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        position: 'relative',
+        width: '100%',
+        maxWidth: '560px',
+        margin: '0 auto',
+        perspective: '1000px',
+        cursor: 'crosshair',
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          transform: `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
+          transition: 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        <svg
+          viewBox="0 0 540 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
+          aria-hidden="true"
+        >
+          <defs>
+            {/* Soft gold glow filter */}
+            <filter id="gold-bloom" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="sharp" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="sharp" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Core radial gradient */}
+            <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFF2D6" stopOpacity="0.95" />
+              <stop offset="25%" stopColor="#C9A96E" stopOpacity="0.75" />
+              <stop offset="60%" stopColor="#B38A4B" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#C9A96E" stopOpacity="0" />
+            </radialGradient>
+
+            <radialGradient id="corona-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#C9A96E" stopOpacity="0.25" />
+              <stop offset="65%" stopColor="#C9A96E" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#0A0807" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* ── Ambient Corona Background Glow ── */}
+          <circle cx="260" cy="200" r="150" fill="url(#corona-glow)" pointerEvents="none" />
+
+          {/* ── Outer Dynamic Orbit (Rotating CW) ── */}
+          <g style={{ transformOrigin: '260px 200px', animation: 'about-orbit-cw 42s linear infinite' }}>
+            <ellipse
+              cx="260"
+              cy="200"
+              rx="235"
+              ry="142"
+              stroke={T.gold}
+              strokeWidth="0.9"
+              strokeDasharray="8 5"
+              opacity="0.65"
+            />
+            {/* Primary outer satellite */}
+            <circle cx="495" cy="200" r="6" fill={T.gold} filter="url(#gold-bloom)" />
+            <circle cx="495" cy="200" r="2.5" fill="#FFF8E8" />
+            {/* Secondary trail node */}
+            <circle cx="25" cy="200" r="3.5" fill={T.gold} opacity="0.65" />
+          </g>
+
+          {/* ── Middle Dynamic Orbit (Tilted -24deg, Rotating CCW) ── */}
+          <g style={{ transformOrigin: '260px 200px', transform: 'rotate(-24deg)' }}>
+            <g style={{ transformOrigin: '260px 200px', animation: 'about-orbit-ccw 28s linear infinite' }}>
+              <ellipse
+                cx="260"
+                cy="200"
+                rx="185"
+                ry="118"
+                stroke={T.gold}
+                strokeWidth="1.1"
+                opacity="0.78"
+              />
+              {/* Tilted orbit satellites */}
+              <circle cx="75" cy="200" r="5" fill={T.gold} filter="url(#gold-bloom)" />
+              <circle cx="75" cy="200" r="2" fill="#FFFFFF" />
+              <circle cx="410" cy="235" r="3" fill={T.gold} opacity="0.85" />
+            </g>
+          </g>
+
+          {/* ── Inner Dynamic Orbit (Tilted 32deg, Rotating CW) ── */}
+          <g style={{ transformOrigin: '260px 200px', transform: 'rotate(32deg)' }}>
+            <g style={{ transformOrigin: '260px 200px', animation: 'about-orbit-cw 18s linear infinite' }}>
+              <ellipse
+                cx="260"
+                cy="200"
+                rx="132"
+                ry="78"
+                stroke={T.gold}
+                strokeWidth="0.85"
+                strokeDasharray="4 4"
+                opacity="0.55"
+              />
+              <circle cx="392" cy="200" r="4" fill={T.gold} filter="url(#gold-bloom)" />
+            </g>
+          </g>
+
+          {/* ── Central Luminous Pulsing AI Core ── */}
+          <g style={{ transformOrigin: '260px 200px' }}>
+            <circle
+              cx="260"
+              cy="200"
+              r="28"
+              fill="url(#core-glow)"
+              style={{ animation: 'about-core-pulse 3.6s ease-in-out infinite' }}
+            />
+            <circle
+              cx="260"
+              cy="200"
+              r="10"
+              stroke={T.gold}
+              strokeWidth="0.8"
+              opacity="0.6"
+              style={{ animation: 'about-core-pulse 2.4s ease-in-out infinite reverse' }}
+            />
+            <circle cx="260" cy="200" r="5" fill={T.gold} filter="url(#gold-bloom)" />
+            <circle cx="260" cy="200" r="2" fill="#FFFFFF" />
+          </g>
+        </svg>
+
+        {/* ── Floating Interactive Word Badges (Right side) ── */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            right: '4%',
+            transform: 'translateY(-50%)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            textAlign: 'right',
+            zIndex: 10,
+          }}
+        >
+          {words.map((item, idx) => {
+            const isHovered = activeWord === item.label;
+            return (
+              <div
+                key={item.label}
+                onMouseEnter={() => setActiveWord(item.label)}
+                onMouseLeave={() => setActiveWord(null)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  gap: '10px',
+                  cursor: 'pointer',
+                  transition: 'transform 0.25s ease',
+                  transform: isHovered ? 'translateX(-6px)' : 'translateX(0)',
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.66rem',
+                    letterSpacing: '0.28em',
+                    color: isHovered ? T.gold : T.cream,
+                    opacity: isHovered ? 1 : 0.5,
+                    textTransform: 'uppercase',
+                    transition: 'all 0.25s ease',
+                    textShadow: isHovered ? '0 0 12px rgba(201,169,110,0.6)' : 'none',
+                    fontWeight: isHovered ? 700 : 500,
+                  }}
+                >
+                  {item.label}
+                </span>
+
+                <span
+                  style={{
+                    width: isHovered ? '8px' : '4px',
+                    height: isHovered ? '8px' : '4px',
+                    borderRadius: '50%',
+                    background: isHovered ? T.gold : T.rule,
+                    boxShadow: isHovered ? '0 0 10px #C9A96E' : 'none',
+                    transition: 'all 0.25s ease',
+                    flexShrink: 0,
+                  }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const AboutSection = () => {
   const leftRef  = useScrollAnimation({ y: 28, duration: 0.9 });
@@ -64,82 +256,56 @@ const AboutSection = () => {
     <section
       id="about"
       style={{
-        background: T.bg,
+        background: 'transparent',
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '0',
+        justifyContent: 'center',
+        padding: 'clamp(60px, 8vw, 90px) 0 clamp(48px, 6vw, 80px)',
         position: 'relative',
         overflow: 'hidden',
       }}
       aria-label="About AI CoLegion"
     >
-      {/* â”€â”€ TOP: "â”€â”€ ABOUT â”€â”€" label â”€â”€ */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '14px',
-          padding: 'clamp(48px, 7vw, 80px) 0 clamp(36px, 5vw, 60px)',
-        }}
-      >
-        <span style={{ flex: '0 0 48px', height: '1px', background: T.rule }} />
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.6rem',
-            letterSpacing: '0.32em',
-            color: T.cream,
-            opacity: 0.75,
-            textTransform: 'uppercase',
-          }}
-        >
-          ABOUT
-        </span>
-        <span style={{ flex: '0 0 48px', height: '1px', background: T.rule }} />
-      </div>
-
-      {/* â”€â”€ MAIN CONTENT: two-column â”€â”€ */}
+      {/* Main Content: two-column */}
       <div
         style={{
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
+          gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)',
           gap: 'clamp(40px, 6vw, 80px)',
           padding: '0 clamp(24px, 5vw, 80px)',
           alignItems: 'center',
         }}
         className="about-two-col"
       >
-        {/* â•â•â•â• LEFT â€” Text content â•â•â•â• */}
+        {/* ════ LEFT — Enhanced Typography & Content ════ */}
         <div
           ref={leftRef}
-          style={{ display: 'flex', gap: 'clamp(16px, 2.5vw, 28px)', alignItems: 'flex-start' }}
+          style={{ display: 'flex', gap: 'clamp(18px, 3vw, 32px)', alignItems: 'flex-start' }}
         >
-          {/* Thin vertical gold bar */}
+          {/* Accent vertical gold bar */}
           <div
             style={{
               flexShrink: 0,
               width: '2px',
-              height: 'clamp(160px, 20vw, 220px)',
+              height: 'clamp(190px, 24vw, 260px)',
               background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
-              opacity: 0.75,
-              marginTop: '8px',
+              opacity: 0.85,
+              marginTop: '10px',
             }}
           />
 
           <div>
-            {/* â”€â”€ Main serif heading â”€â”€ */}
+            {/* ── Main Serif Heading (Larger & impactful) ── */}
             <h2
               style={{
                 fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
                 fontWeight: 400,
-                fontSize: 'clamp(2.8rem, 5.5vw, 5rem)',
-                lineHeight: 1.12,
-                letterSpacing: '-0.01em',
-                marginBottom: 'clamp(16px, 2.5vw, 28px)',
+                fontSize: 'clamp(3.4rem, 6.2vw, 5.6rem)',
+                lineHeight: 1.08,
+                letterSpacing: '-0.015em',
+                marginBottom: 'clamp(20px, 3vw, 32px)',
                 textTransform: 'none',
               }}
             >
@@ -158,58 +324,22 @@ const AboutSection = () => {
               </em>
             </h2>
 
-            {/* â”€â”€ Body text â”€â”€ */}
+            {/* ── Body Text (Increased readability & size) ── */}
             <p
               style={{
                 fontFamily: 'var(--font-primary)',
-                fontSize: 'clamp(0.875rem, 1.4vw, 1rem)',
+                fontSize: 'clamp(1rem, 1.45vw, 1.15rem)',
                 color: T.body,
-                lineHeight: 1.8,
-                maxWidth: '460px',
-                marginBottom: 'clamp(20px, 3vw, 32px)',
+                lineHeight: 1.85,
+                maxWidth: '540px',
+                marginBottom: 'clamp(28px, 4vw, 38px)',
                 fontWeight: 400,
               }}
             >
               {siteConfig.aboutText[0]}
             </p>
 
-            {/* â”€â”€ Short gold rule â”€â”€ */}
-            <div
-              style={{
-                width: '36px',
-                height: '1px',
-                background: T.gold,
-                opacity: 0.7,
-                marginBottom: 'clamp(16px, 2.5vw, 24px)',
-              }}
-            />
-
-            {/* â”€â”€ Tag row â”€â”€ */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '0',
-                alignItems: 'center',
-                marginBottom: 'clamp(28px, 4vw, 44px)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.595rem',
-                letterSpacing: '0.18em',
-                color: T.label,
-                textTransform: 'uppercase',
-              }}
-            >
-              {TAGS.map((tag, i) => (
-                <span key={tag} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  {tag}
-                  {i < TAGS.length - 1 && (
-                    <span style={{ color: T.goldDim, margin: '0 4px', fontSize: '0.5rem' }}>Ã—</span>
-                  )}
-                </span>
-              ))}
-            </div>
-
-            {/* â”€â”€ CTA: circle arrow + "OUR JOURNEY" â”€â”€ */}
+            {/* ── CTA: circle arrow + "OUR JOURNEY" ── */}
             <Link
               to="/events"
               style={{
@@ -221,8 +351,8 @@ const AboutSection = () => {
             >
               <span
                 style={{
-                  width: '46px',
-                  height: '46px',
+                  width: '50px',
+                  height: '50px',
                   borderRadius: '50%',
                   border: `1px solid ${T.gold}`,
                   display: 'flex',
@@ -230,22 +360,35 @@ const AboutSection = () => {
                   justifyContent: 'center',
                   color: T.gold,
                   flexShrink: 0,
-                  transition: 'background 0.2s ease',
+                  transition: 'all 0.25s ease',
+                  background: 'rgba(201,169,110,0.04)',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(201,169,110,0.12)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(201,169,110,0.18)';
+                  e.currentTarget.style.transform = 'scale(1.06)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(201,169,110,0.25)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(201,169,110,0.04)';
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
               >
-                <ArrowRight size={16} />
+                <ArrowRight size={18} />
               </span>
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.65rem',
-                  letterSpacing: '0.22em',
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.24em',
                   color: T.cream,
-                  opacity: 0.65,
+                  opacity: 0.8,
                   textTransform: 'uppercase',
+                  fontWeight: 600,
+                  transition: 'opacity 0.2s ease, color 0.2s ease',
                 }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = T.gold; e.currentTarget.style.opacity = '1'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = T.cream; e.currentTarget.style.opacity = '0.8'; }}
               >
                 Our Journey
               </span>
@@ -253,84 +396,26 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* â•â•â•â• RIGHT â€” Orbit SVG + word labels â•â•â•â• */}
+        {/* ════ RIGHT — Dynamic Interactive Orbit System ════ */}
         <div ref={rightRef} style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
-          <div style={{ position: 'relative', width: '100%' }}>
-            <OrbitRings />
-
-            {/* Floating word labels â€” positioned inside orbit area */}
-            <div
-              style={{
-                position: 'absolute',
-                top: '50%',
-                right: '10%',
-                transform: 'translateY(-50%)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '14px',
-                textAlign: 'right',
-              }}
-            >
-              {['LEARN', 'COLLABORATE', 'CREATE', 'IMPACT'].map((word) => (
-                <span
-                  key={word}
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.58rem',
-                    letterSpacing: '0.26em',
-                    color: T.cream,
-                    opacity: 0.42,
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {word}
-                </span>
-              ))}
-            </div>
-          </div>
+          <DynamicOrbit />
         </div>
       </div>
 
-      {/* â”€â”€ BOTTOM BAR: tagline + slide counter â”€â”€ */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: 'clamp(24px, 4vw, 40px) clamp(24px, 5vw, 80px)',
-          borderTop: `1px solid ${T.rule}`,
-          marginTop: 'clamp(36px, 5vw, 60px)',
-        }}
-      >
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.565rem',
-            letterSpacing: '0.22em',
-            color: T.label,
-            textTransform: 'uppercase',
-          }}
-        >
-          Same Minds. A Smarter Tomorrow.
-        </span>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ width: '32px', height: '1px', background: T.rule }} />
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.565rem',
-              letterSpacing: '0.12em',
-              color: T.label,
-            }}
-          >
-            01&ensp;/&ensp;03
-          </span>
-        </div>
-      </div>
-
-      {/* Responsive single-column on mobile */}
+      {/* CSS Animations for Orbit and Core */}
       <style>{`
+        @keyframes about-orbit-cw {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes about-orbit-ccw {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+        @keyframes about-core-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.75; }
+          50% { transform: scale(1.22); opacity: 1; }
+        }
         @media (max-width: 768px) {
           .about-two-col {
             grid-template-columns: 1fr !important;
