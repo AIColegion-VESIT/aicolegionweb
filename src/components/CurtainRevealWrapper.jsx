@@ -47,23 +47,9 @@ const CurtainRevealWrapper = ({ heroComponent, upcomingEventsComponent }) => {
   return (
     <div ref={triggerRef} className="curtain-trigger-wrapper">
 
-      {/* ── Foreground Layer: Hero with Curved Bottom Edge (z-index: 10) ── */}
+      {/* ── Foreground Layer: Hero with Rounded Bottom Corners (z-index: 10) ── */}
       <div ref={heroRef} className="curtain-hero-layer">
         {heroComponent}
-
-        {/* Shallow Curved Bottom Edge SVG attached to Hero */}
-        <div className="curtain-curved-edge" aria-hidden="true">
-          <svg
-            viewBox="0 0 1440 60"
-            preserveAspectRatio="none"
-            className="curtain-curved-svg"
-          >
-            <path
-              d="M 0 0 Q 720 55 1440 0 L 1440 60 L 0 60 Z"
-              fill="#08080A"
-            />
-          </svg>
-        </div>
       </div>
 
       {/* ── Background Underneath Layer: Upcoming Events (z-index: 1) ── */}

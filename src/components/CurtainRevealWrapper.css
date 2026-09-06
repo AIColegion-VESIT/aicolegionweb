@@ -8,31 +8,18 @@
   overflow: hidden;
 }
 
-/* Foreground Curtain Layer (Hero - z-index: 10) */
+/* Foreground Curtain Layer (Hero - z-index: 10)
+   Smooth shallow curved bottom boundary applied directly to the Hero container. */
 .curtain-hero-layer {
   position: relative;
   z-index: 10;
   width: 100%;
   background-color: #08080A;
-  will-change: transform;
-}
-
-/* Curved Bottom Edge attached to Hero */
-.curtain-curved-edge {
-  position: absolute;
-  bottom: -59px;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  z-index: 12;
-  pointer-events: none;
+  border-bottom-left-radius: 50% 30px;
+  border-bottom-right-radius: 50% 30px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 2px 0 rgba(220, 201, 166, 0.22);
   overflow: hidden;
-}
-
-.curtain-curved-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+  will-change: transform;
 }
 
 /* Underneath Layer (Upcoming Events - z-index: 1) */
@@ -46,10 +33,19 @@
   overflow: hidden;
 }
 
+/* Responsive Radius Adjustments */
+@media (max-width: 768px) {
+  .curtain-hero-layer {
+    border-bottom-left-radius: 50% 18px;
+    border-bottom-right-radius: 50% 18px;
+  }
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .curtain-hero-layer {
     transform: none !important;
+    border-radius: 0;
   }
 
   .curtain-underneath-layer {

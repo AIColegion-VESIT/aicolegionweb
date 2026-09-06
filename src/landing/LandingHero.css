@@ -34,6 +34,8 @@
   padding: 0;
   box-sizing: border-box;
   overflow: hidden;
+  border-bottom-left-radius: 50% 30px;
+  border-bottom-right-radius: 50% 30px;
   font-family: var(--landing-font-sans);
   color: var(--landing-text-primary);
 }
