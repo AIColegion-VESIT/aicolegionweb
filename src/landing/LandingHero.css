@@ -21,6 +21,7 @@
 /* ── Base Section Shell ── */
 .landing-hero-section {
   position: relative;
+  z-index: 10;
   width: 100%;
   min-height: 100vh;
   background-color: var(--landing-bg-dark);
@@ -34,8 +35,9 @@
   padding: 0;
   box-sizing: border-box;
   overflow: hidden;
-  border-bottom-left-radius: 50% 30px;
-  border-bottom-right-radius: 50% 30px;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   font-family: var(--landing-font-sans);
   color: var(--landing-text-primary);
 }
