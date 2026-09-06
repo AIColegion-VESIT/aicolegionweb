@@ -14,10 +14,10 @@ const member = (name, role, team, image = '', social = {}, imageOpts = {}) => ({
   scale: imageOpts.scale,
   transformOrigin: imageOpts.transformOrigin,
   social: {
-    linkedin:  social.linkedin  || '#',
-    github:    social.github    || '#',
-    instagram: social.instagram || '#',
-    twitter:   social.twitter   || '#',
+    linkedin:  social.linkedin  || null,
+    github:    social.github    || null,
+    instagram: social.instagram || null,
+    twitter:   social.twitter   || null,
   },
 });
 
@@ -37,20 +37,117 @@ export const councilData = {
     groupPhoto:  '/councilphotos/2026-27council.png',
     groupPhotoAlt: '2026-27 AICoLegion Council Group Photograph',
     se: [
-      member('Krishna Sahoo', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/krishna.png', {}, { scale: 1.28, objectPosition: 'center 0%', transformOrigin: 'center 15%' }),
-      member('Malavya Mankar', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/malavya.png'),
-      member('Nidhi Patil', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/nidhi.png'),
-      member('Wahab Shaikh', 'Jr. Tech Officer', 'TECH TEAM', '/memberphotos/wahab.png'),
-      member('Rishabh Mishra', 'Jr. Graphics Officer', 'GRAPHICS TEAM', '/memberphotos/rishabh.png'),
+      member(
+        'Krishna Sahoo',
+        'Jr. Tech Officer',
+        'TECH TEAM',
+        '/memberphotos/krishna.png',
+        {
+          instagram: 'https://www.instagram.com/krishnasahoo11156/?hl=en',
+          github: 'https://github.com/krishnasahoo11156',
+          linkedin: 'https://www.linkedin.com/in/krishna-sahoo-b3440537a/',
+        },
+        { scale: 1.28, objectPosition: 'center 0%', transformOrigin: 'center 15%' }
+      ),
+      member(
+        'Malavya Mankar',
+        'Jr. Tech Officer',
+        'TECH TEAM',
+        '/memberphotos/malavya.png',
+        {
+          instagram: 'https://www.instagram.com/malavya_1411?igsi=MXAwem1mdzhvYnJrOQ%3D%3D&utm_source=qr',
+          github: 'https://github.com/malavya1411',
+          linkedin: 'https://www.linkedin.com/in/malavya-mankar-002037382/',
+        }
+      ),
+      member(
+        'Nidhi Patil',
+        'Jr. Tech Officer',
+        'TECH TEAM',
+        '/memberphotos/nidhi.png',
+        {
+          instagram: 'https://www.instagram.com/nidhi.patil_77',
+          github: 'https://github.com/nidhipatil57',
+          linkedin: 'https://www.linkedin.com/in/nidhi-patil-b726a4376/',
+        }
+      ),
+      member(
+        'Wahab Shaikh',
+        'Jr. Tech Officer',
+        'TECH TEAM',
+        '/memberphotos/wahab.png',
+        {
+          instagram: 'https://www.instagram.com/wahab.s.shaikh/',
+          github: 'https://github.com/000wahab000',
+          linkedin: 'https://www.linkedin.com/in/wahabshafishaikh/',
+        }
+      ),
+      member(
+        'Rishabh Mishra',
+        'Jr. Graphics Officer',
+        'GRAPHICS TEAM',
+        '/memberphotos/rishabh.png',
+        {
+          instagram: 'https://www.instagram.com/itz_mrishabhh/?hl=en',
+          github: 'https://github.com/user-Rishabh',
+          linkedin: 'https://www.linkedin.com/in/mrishabh27/',
+        }
+      ),
       member('Harshad Kukreja', 'Jr. Graphics Officer', 'GRAPHICS TEAM', '/memberphotos/harshad.png'),
       member('Anushree Mendhare', 'Jr. Graphics Officer', 'GRAPHICS TEAM', '/memberphotos/anushree.png'),
       member('Saachee Ludhani', 'Jr. Graphics Officer', 'GRAPHICS TEAM', '/memberphotos/sachee.png'),
-      member('Khushbu Poptani', 'Jr. Graphics Officer', 'GRAPHICS TEAM', '/memberphotos/khusbu.png'),
-      member('Tanmay Shelar', 'Jr. Public Relations Officer', 'PR TEAM', '/memberphotos/tanmay.png'),
-      member('Sakshi Gupta', 'Jr. Public Relations Officer', 'PR TEAM', '/memberphotos/Sakshi.png'),
-      member('Kartik Khabrani', 'Jr. Public Relations Officer', 'PR TEAM', '/memberphotos/kartik.png'),
+      member(
+        'Khushbu Poptani',
+        'Jr. Graphics Officer',
+        'GRAPHICS TEAM',
+        '/memberphotos/khusbu.png',
+        {
+          instagram: 'https://www.instagram.com/_khushbuuuu04?igsi=MTdmcDE2b3R1Z2d5ZQ==',
+          linkedin: 'https://www.linkedin.com/in/khushbu-poptani-b4147337a?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
+      member(
+        'Tanmay Shelar',
+        'Jr. Public Relations Officer',
+        'PR TEAM',
+        '/memberphotos/tanmay.png',
+        {
+          instagram: 'https://www.instagram.com/tanmay._who?igsi=MW42Z3Y2bWVjdWQ4ag==',
+          github: 'https://github.com/shelartanmay75-cyber',
+          linkedin: 'https://www.linkedin.com/in/tanmay-shelar-517424399?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
+      member(
+        'Sakshi Gupta',
+        'Jr. Public Relations Officer',
+        'PR TEAM',
+        '/memberphotos/Sakshi.png',
+        {
+          instagram: 'https://www.instagram.com/sakshi__g_upta/',
+          github: 'https://github.com/sakshi8778',
+          linkedin: 'https://www.linkedin.com/in/shakshi-gupta-8516ba385',
+        }
+      ),
+      member(
+        'Kartik Khabrani',
+        'Jr. Public Relations Officer',
+        'PR TEAM',
+        '/memberphotos/kartik.png',
+        {
+          linkedin: 'https://www.linkedin.com/in/kartik-khabrani-12547a382?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
       member('Yogesh Khatri', 'Jr. Public Relations Officer', 'PR TEAM', '/memberphotos/yogesh.png'),
-      member('Nishika Katariya', 'Jr. Editor', 'EDITOR', '/memberphotos/nishika.png'),
+      member(
+        'Nishika Katariya',
+        'Jr. Editor',
+        'EDITOR',
+        '/memberphotos/nishika.png',
+        {
+          instagram: 'https://www.instagram.com/_nishika.katariya?igsi=MWlrbTkyOWt6Nngzdw==',
+          linkedin: 'https://www.linkedin.com/in/nishika-katariya-087282406?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
     ],
     te: [
       placeholder('Placeholder Member', 'Council President', 'CORE TEAM'),

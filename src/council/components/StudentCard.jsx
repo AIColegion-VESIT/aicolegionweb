@@ -89,7 +89,7 @@ const StudentCard = ({ member, animDelay = 0 }) => {
         <div className="cp-card-socials" role="list">
           {SOCIALS.map(({ key, Icon, label }) => {
             const href = member.social?.[key];
-            if (!href) return null;
+            if (!href || href === '#') return null;
             return (
               <a
                 key={key}
