@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
-import SparkChamber from '../components/SparkChamber';
+import ParticleWaveCanvas from '../landing/ParticleWaveCanvas';
 import {
   ArrowRight, ArrowUpRight, Calendar, Clock, MapPin,
   Users, Database, FileText, Laptop, ExternalLink,
@@ -461,7 +461,7 @@ const EventDetailModal = ({ event, onClose }) => {
               {/* Title & Subtitle with Date */}
               <div className="flex flex-col items-center text-center">
                 <h2
-                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
                   className="text-4xl sm:text-5xl lg:text-[3.4rem] font-normal text-[#FBF8F5] leading-[1.1] mb-3 tracking-wide text-center"
                 >
                   {event.title}
@@ -670,14 +670,9 @@ export default function EventsDashboardPage() {
         fontFamily: "'Inter', sans-serif",
       }}
     >
-      {/* Atmospheric spark chamber background & ambient lighting */}
-      <SparkChamber bgColor="#07080A" opacity={0.78} emissionRate={1.05} fieldStrength={1.1} blur="1px" />
-
-      {/* Atmospheric Ambient Glow Accents */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-[10%] left-1/4 w-[700px] h-[700px] rounded-full bg-[#F59E0B]/[0.09] blur-[140px]" />
-        <div className="absolute top-1/2 -right-[5%] w-[600px] h-[600px] rounded-full bg-[#D97706]/[0.08] blur-[130px]" />
-        <div className="absolute bottom-[10%] left-[5%] w-[650px] h-[650px] rounded-full bg-[#B45309]/[0.07] blur-[150px]" />
+      {/* Landing page starlight background animation */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+        <ParticleWaveCanvas />
       </div>
 
       {/* ── Main Editorial Showcase Hero ───────────────────────────────────── */}
@@ -714,9 +709,15 @@ export default function EventsDashboardPage() {
                 <span className="editorial-headline-line">Ideas.</span>
                 <span
                   className="editorial-headline-accent"
-                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
                 >
-                  Real Moments.
+                  Real
+                </span>
+                <span
+                  className="editorial-headline-accent"
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
+                >
+                  Moments.
                 </span>
               </h1>
 
@@ -894,7 +895,8 @@ export default function EventsDashboardPage() {
           </span>
           <h2
             style={{
-              fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+              fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
+              fontStyle: 'italic',
               fontSize: 'clamp(2rem, 4vw, 3rem)',
               fontWeight: 400,
               color: '#FFFFFF',
