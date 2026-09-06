@@ -7,22 +7,22 @@
 
 /* ── Design tokens (council-local) ─────────────────────────────────────────── */
 .council-page {
-  --cp-bg:             #09090B;
-  --cp-surface:        #111114;
-  --cp-card-bg:        #111114;
-  --cp-card-bg-hover:  #17171C;
-  --cp-border:         rgba(220, 201, 166, 0.1);
-  --cp-border-subtle:  rgba(255, 255, 255, 0.055);
-  --cp-border-active:  rgba(220, 201, 166, 0.5);
-  --cp-gold:           #8C734B;
-  --cp-gold-light:     #DCC9A6;
-  --cp-gold-glow:      rgba(220, 201, 166, 0.15);
-  --cp-text:           #F5F5F1;
-  --cp-text-sub:       #9A9A9A;
-  --cp-text-muted:     #555;
-  --cp-serif:          'Playfair Display', Georgia, 'Times New Roman', serif;
-  --cp-sans:           'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --cp-ease:           cubic-bezier(0.4, 0, 0.2, 1);
+  --cp-bg: #09090B;
+  --cp-surface: #111114;
+  --cp-card-bg: #111114;
+  --cp-card-bg-hover: #17171C;
+  --cp-border: rgba(220, 201, 166, 0.1);
+  --cp-border-subtle: rgba(255, 255, 255, 0.055);
+  --cp-border-active: rgba(220, 201, 166, 0.5);
+  --cp-gold: #8C734B;
+  --cp-gold-light: #DCC9A6;
+  --cp-gold-glow: rgba(220, 201, 166, 0.15);
+  --cp-text: #F5F5F1;
+  --cp-text-sub: #9A9A9A;
+  --cp-text-muted: #555;
+  --cp-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --cp-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cp-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
   min-height: 100vh;
   background: var(--cp-bg);
@@ -74,11 +74,12 @@
 .council-page .cp-hero::before {
   content: '';
   position: absolute;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 55%;
   height: 100%;
   background: radial-gradient(ellipse 80% 70% at 20% 40%,
-    rgba(220, 201, 166, 0.045) 0%, transparent 70%);
+      rgba(220, 201, 166, 0.045) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -152,7 +153,9 @@
   padding-bottom: 2px;
 }
 
-.council-page .cp-year-rail::-webkit-scrollbar { display: none; }
+.council-page .cp-year-rail::-webkit-scrollbar {
+  display: none;
+}
 
 .council-page .cp-year-btn {
   font-family: var(--cp-sans);
@@ -246,8 +249,18 @@
   z-index: 3;
   pointer-events: none;
 }
-.council-page .cp-photo-frame::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
-.council-page .cp-photo-frame::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+.council-page .cp-photo-frame::before {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.council-page .cp-photo-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1px 1px 0;
+}
 
 .council-page .cp-photo-img {
   width: 100%;
@@ -304,10 +317,10 @@
   width: 100%;
   height: 1px;
   background: linear-gradient(to right,
-    transparent,
-    rgba(220, 201, 166, 0.1) 15%,
-    rgba(220, 201, 166, 0.1) 85%,
-    transparent);
+      transparent,
+      rgba(220, 201, 166, 0.1) 15%,
+      rgba(220, 201, 166, 0.1) 85%,
+      transparent);
   margin: 0 0 48px;
 }
 
@@ -349,7 +362,9 @@
   scrollbar-width: none;
 }
 
-.council-page .cp-academic-rail::-webkit-scrollbar { display: none; }
+.council-page .cp-academic-rail::-webkit-scrollbar {
+  display: none;
+}
 
 .council-page .cp-academic-btn {
   font-family: var(--cp-sans);
@@ -369,7 +384,9 @@
   line-height: 1;
 }
 
-.council-page .cp-academic-btn:last-child { border-right: none; }
+.council-page .cp-academic-btn:last-child {
+  border-right: none;
+}
 
 .council-page .cp-academic-btn:hover {
   color: var(--cp-gold-light);
@@ -498,7 +515,9 @@
   background: rgba(255, 255, 255, 0.01);
 }
 
-.council-page .cp-empty-icon { color: rgba(220, 201, 166, 0.18); }
+.council-page .cp-empty-icon {
+  color: rgba(220, 201, 166, 0.18);
+}
 
 .council-page .cp-empty-text {
   font-size: 0.82rem;
@@ -511,7 +530,7 @@
    STUDENT CARD — portrait style (like the inspo)
    ══════════════════════════════════════════════════════════════════════════ */
 .council-page .cp-card {
-  width: 195px;
+  width: 200px;
   background: var(--cp-card-bg);
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 8px;
@@ -599,7 +618,7 @@
 
 .council-page .cp-card-name {
   font-family: var(--cp-sans);
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--cp-text);
   letter-spacing: -0.01em;
@@ -630,8 +649,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 5px;
   border: 1px solid rgba(220, 201, 166, 0.12);
   background: rgba(255, 255, 255, 0.02);
@@ -656,8 +675,15 @@
    STAGGER ANIMATION
    ══════════════════════════════════════════════════════════════════════════ */
 @keyframes cpFadeInUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .council-page .cp-anim-fadein {
@@ -674,9 +700,13 @@
 }
 
 @media (max-width: 768px) {
-  .council-page .cp-container { padding: 0 20px; }
+  .council-page .cp-container {
+    padding: 0 20px;
+  }
 
-  .council-page .cp-hero { padding: 110px 0 56px; }
+  .council-page .cp-hero {
+    padding: 110px 0 56px;
+  }
 
   .council-page .cp-members-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -689,10 +719,17 @@
     gap: 16px;
   }
 
-  .council-page .cp-filter-group { align-items: flex-start; }
-  .council-page .cp-filter-rail  { justify-content: flex-start; }
+  .council-page .cp-filter-group {
+    align-items: flex-start;
+  }
 
-  .council-page .cp-photo-frame { aspect-ratio: 16 / 9; }
+  .council-page .cp-filter-rail {
+    justify-content: flex-start;
+  }
+
+  .council-page .cp-photo-frame {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (max-width: 480px) {
@@ -700,5 +737,9 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
-  .council-page .cp-year-btn { padding: 8px 16px; font-size: 0.73rem; }
+
+  .council-page .cp-year-btn {
+    padding: 8px 16px;
+    font-size: 0.73rem;
+  }
 }

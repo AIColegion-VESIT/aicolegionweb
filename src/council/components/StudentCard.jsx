@@ -69,6 +69,7 @@ const StudentCard = ({ member, animDelay = 0 }) => {
             alt={member.name}
             className="cp-card-avatar-img"
             style={{
+              objectFit: member.objectFit || 'cover',
               objectPosition: member.objectPosition || 'top center',
               '--base-scale': member.scale || 1,
               transformOrigin: member.transformOrigin || 'top center',
