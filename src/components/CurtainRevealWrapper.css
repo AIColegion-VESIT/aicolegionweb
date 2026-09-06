@@ -1,0 +1,60 @@
+/* src/components/CurtainRevealWrapper.css
+   Curved Curtain Reveal Transition between Hero and Upcoming Events
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.curtain-trigger-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Foreground Curtain Layer (Hero - z-index: 10) */
+.curtain-hero-layer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background-color: #08080A;
+  will-change: transform;
+}
+
+/* Curved Bottom Edge attached to Hero */
+.curtain-curved-edge {
+  position: absolute;
+  bottom: -59px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-curved-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Underneath Layer (Upcoming Events - z-index: 1) */
+.curtain-underneath-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .curtain-hero-layer {
+    transform: none !important;
+  }
+
+  .curtain-underneath-layer {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+}
