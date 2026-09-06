@@ -42,8 +42,8 @@
   color: var(--landing-text-primary);
 }
 
-/* ── Lower Background Earth Overlay Layer ── */
-.hero-earth-layer {
+/* ── Lower Background Waves Overlay Layer ── */
+.hero-waves-layer {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -58,7 +58,7 @@
   align-items: flex-end;
 }
 
-.hero-earth-img {
+.hero-waves-img {
   width: 100%;
   min-width: 100%;
   max-width: none;
@@ -425,7 +425,7 @@
     gap: 16px;
   }
 
-  .hero-earth-layer {
+  .hero-waves-layer {
     height: 35vh;
   }
 }
