@@ -5,17 +5,17 @@
    ─────────────────────────────────────────────────────────────────────────── */
 
 .ft-footer {
-  --ft-bg: #070B0D;
+  --ft-bg: #232121;
   --ft-gold: #DCC9A6;
   --ft-gold-muted: rgba(220, 201, 166, 0.4);
-  --ft-border: rgba(220, 201, 166, 0.14);
+  --ft-border: rgba(220, 201, 166, 0.18);
   --ft-text: #F5F5F1;
   --ft-text-muted: #8A9096;
   --ft-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   position: relative;
   width: 100%;
-  background: var(--ft-bg);
+  background: #000000;
   color: var(--ft-text);
   font-family: var(--ft-sans);
   border-top: 1px solid var(--ft-border);
