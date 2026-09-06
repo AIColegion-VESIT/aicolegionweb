@@ -1,7 +1,7 @@
 // src/components/UpcomingEventSection.jsx
-// Production-ready 2-Column Upcoming Event Section
-// Left: Complete narrative stack (Intro, Date/Time/Venue, CTAs, Context & Pillars)
-// Right: High-impact Event Poster Card
+// Production-ready Perfectly Balanced Upcoming Event Section
+// Top Row: Primary Details (Left) + Poster Showcase (Right)
+// Bottom Row: Context Header + 3-Column Pillars Grid + Centered Tagline
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from 'react';
@@ -41,7 +41,7 @@ const ArrowRightIcon = () => (
 );
 
 const CpuIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
     <rect x="9" y="9" width="6" height="6" />
     <line x1="9" y1="1" x2="9" y2="4" />
@@ -56,7 +56,7 @@ const CpuIcon = () => (
 );
 
 const UsersIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
     <circle cx="9" cy="7" r="4" />
     <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -65,7 +65,7 @@ const UsersIcon = () => (
 );
 
 const SparklesIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
   </svg>
 );
@@ -95,7 +95,7 @@ const EventPoster = ({ event }) => {
   );
 };
 
-// ── Main UpcomingEventSection Component (2-Column Layout) ────────────────────
+// ── Main UpcomingEventSection Component (Symmetrical Layout) ─────────────────
 const UpcomingEventSection = ({ event = defaultEvent }) => {
   if (!event || event.status === 'passed') {
     return (
@@ -121,12 +121,15 @@ const UpcomingEventSection = ({ event = defaultEvent }) => {
       <div className="ue-bg-ambient" aria-hidden="true" />
 
       <div className="ue-container">
-        <div className="ue-grid-2col">
 
-          {/* ════════════════════════════════════════════════════════════════
-              LEFT COLUMN: ALL EVENT INFORMATION STACKED IN ONE FLOW
-             ════════════════════════════════════════════════════════════════ */}
-          <div className="ue-left-stack">
+        {/* ════════════════════════════════════════════════════════════════
+            TOP SHOWCASE BLOCK: Primary Details (Left) + Poster Card (Right)
+            Matched 1:1 in visual height & balance
+           ════════════════════════════════════════════════════════════════ */}
+        <div className="ue-top-showcase">
+
+          {/* Left Primary Details */}
+          <div className="ue-showcase-details">
 
             {/* Eyebrow */}
             <div className="ue-eyebrow-group">
@@ -147,7 +150,7 @@ const UpcomingEventSection = ({ event = defaultEvent }) => {
               {event.description}
             </p>
 
-            {/* Metadata Stack (Date, Time, Venue) */}
+            {/* Metadata Stack */}
             <div className="ue-meta-stack">
               {event.dateDisplay && (
                 <div className="ue-meta-item">
@@ -202,51 +205,56 @@ const UpcomingEventSection = ({ event = defaultEvent }) => {
               )}
             </div>
 
-            {/* Divider Accent */}
-            <div className="ue-section-divider" aria-hidden="true" />
-
-            {/* Context Heading */}
-            <div className="ue-context-block">
-              <h3 className="ue-context-heading">
-                {event.contextHeadingLine1 || 'A DAY FOR'} {event.contextHeadingLine2 || 'BUILDERS, THINKERS'} {event.contextHeadingLine3 || 'AND DOERS.'}
-              </h3>
-              <p className="ue-context-desc">
-                {event.contextDescription}
-              </p>
-            </div>
-
-            {/* Pillars Stack */}
-            <div className="ue-pillars-stack">
-              {event.pillars?.map((pillar) => (
-                <div key={pillar.key || pillar.label} className="ue-pillar-card">
-                  <div className="ue-pillar-icon">
-                    {pillar.key === 'tech' ? <CpuIcon /> : pillar.key === 'community' ? <UsersIcon /> : <SparklesIcon />}
-                  </div>
-                  <div className="ue-pillar-content">
-                    <span className="ue-pillar-label">{pillar.label}</span>
-                    <span className="ue-pillar-desc">{pillar.desc}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Closing Micro-Tagline */}
-            <div className="ue-closing-tagline">
-              <span>{event.closingTagline1 || 'SAME MINDS.'} {event.closingTagline2 || 'A BRIGHTER TOMORROW.'}</span>
-            </div>
-
           </div>
 
-          {/* ════════════════════════════════════════════════════════════════
-              RIGHT COLUMN: EVENT POSTER ON THE RIGHT HAND SIDE
-             ════════════════════════════════════════════════════════════════ */}
-          <div className="ue-right-poster-column">
-            <div className="ue-sticky-poster-wrap">
-              <EventPoster event={event} />
-            </div>
+          {/* Right Poster Card */}
+          <div className="ue-showcase-poster">
+            <EventPoster event={event} />
           </div>
 
         </div>
+
+        {/* ════════════════════════════════════════════════════════════════
+            BOTTOM FEATURE BLOCK: Context & 3-Column Pillars Grid
+            Spans full width for 100% horizontal & vertical symmetry
+           ════════════════════════════════════════════════════════════════ */}
+        <div className="ue-bottom-features">
+          
+          {/* Section Divider Line */}
+          <div className="ue-full-divider" aria-hidden="true" />
+
+          {/* Context Header */}
+          <div className="ue-context-header">
+            <h3 className="ue-context-heading">
+              {event.contextHeadingLine1 || 'A DAY FOR'} {event.contextHeadingLine2 || 'BUILDERS, THINKERS'} {event.contextHeadingLine3 || 'AND DOERS.'}
+            </h3>
+            <p className="ue-context-desc">
+              {event.contextDescription}
+            </p>
+          </div>
+
+          {/* 3-Column Pillars Grid */}
+          <div className="ue-pillars-grid">
+            {event.pillars?.map((pillar) => (
+              <div key={pillar.key || pillar.label} className="ue-pillar-card">
+                <div className="ue-pillar-icon">
+                  {pillar.key === 'tech' ? <CpuIcon /> : pillar.key === 'community' ? <UsersIcon /> : <SparklesIcon />}
+                </div>
+                <div className="ue-pillar-content">
+                  <span className="ue-pillar-label">{pillar.label}</span>
+                  <span className="ue-pillar-desc">{pillar.desc}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Centered Closing Micro-Tagline */}
+          <div className="ue-closing-tagline">
+            <span>{event.closingTagline1 || 'SAME MINDS.'} &bull; {event.closingTagline2 || 'A BRIGHTER TOMORROW.'}</span>
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
