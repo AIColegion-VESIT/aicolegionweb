@@ -255,6 +255,7 @@ const AboutSection = () => {
   return (
     <section
       id="about"
+      className="about-hero-section"
       style={{
         background: 'transparent',
         minHeight: '100vh',
@@ -417,8 +418,14 @@ const AboutSection = () => {
           50% { transform: scale(1.22); opacity: 1; }
         }
         @media (max-width: 768px) {
+          .about-hero-section {
+            padding-top: 110px !important;
+            padding-bottom: 48px !important;
+            min-height: auto !important;
+          }
           .about-two-col {
             grid-template-columns: 1fr !important;
+            gap: 48px !important;
           }
         }
       `}</style>
