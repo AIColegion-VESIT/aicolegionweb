@@ -203,7 +203,7 @@
 .ue-btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
   background: linear-gradient(135deg, #EFE2CB 0%, #D6BF98 100%);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(220, 201, 166, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
 }
 
 .ue-btn-arrow {
@@ -264,7 +264,7 @@
   border: 1px solid var(--ue-border);
   background: var(--ue-surface);
   overflow: hidden;
-  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6), 0 0 32px rgba(220, 201, 166, 0.1);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6);
   transition:
     transform 0.3s var(--ue-ease),
     border-color 0.3s var(--ue-ease),
@@ -274,7 +274,7 @@
 .ue-poster-card:hover {
   transform: scale(1.012);
   border-color: var(--ue-border-hover);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 40px rgba(220, 201, 166, 0.18);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
 }
 
 .ue-poster-img {

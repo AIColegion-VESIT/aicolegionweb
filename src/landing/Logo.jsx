@@ -13,7 +13,6 @@ const Logo = ({ className = '', style = {}, imgStyle = {} }) => {
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        filter: 'drop-shadow(0 0 16px rgba(220, 201, 166, 0.35))',
         overflow: 'visible',
         ...style,
       }}

@@ -64,7 +64,6 @@
   object-fit: cover;
   object-position: bottom center;
   opacity: 0.30;
-  filter: drop-shadow(0 0 32px rgba(220, 201, 166, 0.15));
 }
 
 /* ── 1. Top Header Navigation Bar ── */
@@ -98,7 +97,7 @@
   border: 1px solid rgba(220, 201, 166, 0.22);
   border-radius: 9999px;
   padding: 5px 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 16px rgba(220, 201, 166, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   max-width: 85vw;
   overflow-x: auto;
   scrollbar-width: none;
@@ -322,7 +321,7 @@
   transform: translateX(4px);
 }
 
-/* Primary CTA Button (Glowing Gradient Border Pill) */
+/* Primary CTA Button (Clean Gradient Border Pill) */
 .landing-btn-primary-gradient {
   background: rgba(26, 26, 26, 0.75);
   border: 1.5px solid transparent;
@@ -335,13 +334,13 @@
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  box-shadow: 0 0 20px rgba(220, 201, 166, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(8px);
 }
 
 .landing-btn-primary-gradient:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 28px rgba(220, 201, 166, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   background-image: linear-gradient(rgba(36, 36, 36, 0.9), rgba(36, 36, 36, 0.9)), linear-gradient(135deg, #FFFFFF 0%, #DCC9A6 60%, #8C734B 100%);
 }
 
@@ -360,7 +359,7 @@
 .landing-btn-secondary-underline:hover {
   border-color: var(--landing-accent-beige);
   color: var(--landing-accent-beige);
-  box-shadow: 0 2px 12px rgba(220, 201, 166, 0.2);
+  box-shadow: none;
 }
 
 /* ── Keyframe Animations ── */
