@@ -1,25 +1,17 @@
 // src/pages/HomePage.jsx
-// Main landing page — assembles all sections
+// Main landing page featuring the hero section
 
 import LandingHero from '../landing';
-import AboutSection from '../components/AboutSection';
-import EventsSection from '../components/EventsSection';
-import WhyJoinSection from '../components/WhyJoinSection';
-import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 
 const HomePage = () => {
   return (
     <>
-      <main style={{ paddingBottom: '100px' }}>
+      <main>
         <LandingHero />
-        <AboutSection />
-        <EventsSection />
-        <WhyJoinSection />
-        <TeamSection />
       </main>
-      <Footer style={{ paddingBottom: '100px' }} />
+      <Footer />
       <ScrollToTop />
     </>
   );
