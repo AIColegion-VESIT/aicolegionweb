@@ -1,0 +1,40 @@
+/* src/pages/HomePage.css
+   Curtain Reveal Transition Layout between Hero Section & Upcoming Events
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.home-main-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #070B0D;
+}
+
+/* Elevated Top Sheet (Hero Section) */
+.hero-curtain-layer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+/* Stationary Background Layer (Upcoming Events Section) */
+.curtain-reveal-background.is-fixed-behind {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Once Hero is completely gone off screen, resume normal scrolling */
+.curtain-reveal-background.is-relative-flow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Scroll track spacer so window can scroll 100vh while background stays fixed */
+.curtain-scroll-spacer {
+  height: 100vh;
+  width: 100%;
+  pointer-events: none;
+}

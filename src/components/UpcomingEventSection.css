@@ -18,13 +18,11 @@
   --ue-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
-  z-index: 5;
   width: 100%;
   background: var(--ue-bg);
   color: var(--ue-text);
   font-family: var(--ue-sans);
-  margin-top: -36px;
-  padding: 110px 0 100px;
+  padding: 96px 0 100px;
   border-top: 1px solid var(--ue-border);
   overflow: hidden;
   box-sizing: border-box;
