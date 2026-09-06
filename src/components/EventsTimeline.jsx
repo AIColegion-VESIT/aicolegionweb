@@ -142,7 +142,7 @@ export const EVENTS_DATA = [
     year: '2025',
     dateBadge: '13th & 14th August 2025',
     category: 'RL Workshop',
-    description: 'PACVERSE organized a two-day learning-based workshop on Machine Learning and Reinforcement Learning using the familiar game of Pac-Man. The session introduced Supervised, Unsupervised, and Reinforcement Learning, highlighting how an AI agent learns through interaction with its environment using the cycle of State → Action → Reward → Policy Update. Day 1 focused on the fundamentals of Reinforcement Learning, including agents, environments, states, actions, rewards, episodes, and policies. Day 2 introduced Q-Learning, covering Q-values, Q-tables, value updates, exploration, exploitation, and the ε-Greedy strategy. By connecting theory with the Pac-Man game, PACVERSE provided participants with an engaging and practical understanding of how AI agents learn and make decisions.',
+    description: 'A two-day hands-on workshop exploring Machine Learning and Reinforcement Learning through Pac-Man. Students mastered core RL fundamentals—State, Action, Reward, and Policy Updates—and implemented Q-Learning algorithms with ε-Greedy exploration to build intelligent, self-learning AI agents.',
     images: [
       {
         type: 'Poster',
