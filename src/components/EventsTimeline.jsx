@@ -46,6 +46,70 @@ export const EVENTS_DATA = [
     registrationLink: '#register'
   },
   {
+    id: 'llm-council',
+    name: 'LLM Council',
+    status: 'past',
+    month: 'February',
+    year: '2026',
+    dateBadge: '25th & 26th February 2026',
+    category: 'LLM Workshop',
+    description: 'AI CoLegion organized a two-day workshop, LLM Council, on February 25–26, 2026, featuring Nidhi Salian, Soumya Naik, Shreya Dandekar, and Fahad Bhati (SE-AIDS) as speakers. The workshop introduced students to the evolution of AI, ML, Deep Learning, and Large Language Models, along with concepts such as Top-K, Top-P, hallucinations, tokenization, embeddings, prompting, fine-tuning, and temperature. Participants also explored the LLM Council architecture, where multiple LLMs independently generate and anonymously review responses before a final “Chairman” model synthesizes the best answer. With 82 registrations, including students and faculty, the session successfully combined conceptual learning with practical insights, encouraging participants to explore the growing applications of LLMs in real-world scenarios.',
+    images: [
+      {
+        type: 'Poster',
+        url: '/events/llm-council-poster.png',
+        alt: 'LLM Council Workshop Poster'
+      }
+    ],
+    registrationLink: null
+  },
+  {
+    id: 'hack-ai-thon-4',
+    name: 'HACK-AI-THON 4.0',
+    status: 'past',
+    month: 'February',
+    year: '2026',
+    dateBadge: '31st Jan – 2nd Feb 2026',
+    category: 'Hackathon 4.0',
+    description: 'This 24-hour online hackathon encouraged real-world AI solution development. Dr. Anjali Yeole delivered the opening address. After problem statements were released, teams worked intensively with mentoring support. Shortlisted teams presented offline on February 2, 2026. Results: PS1: Winner - Team ByteBlazers; Runner-up - Team Data Dynamo. PS2: Winner - Team Ruby; Runner-up - Team Genesis.',
+    images: [
+      {
+        type: 'Poster',
+        url: '/events/hack-ai-thon-4-poster.png',
+        alt: 'HACK-AI-THON 4.0 Poster'
+      },
+      {
+        type: 'Photo',
+        url: '/events/hack-ai-thon-4-presentation.jpg',
+        alt: 'HACK-AI-THON 4.0 Offline Jury Presentation'
+      }
+    ],
+    registrationLink: null
+  },
+  {
+    id: 'success-diaries-2025',
+    name: 'Success Diaries 2025',
+    status: 'past',
+    month: 'September',
+    year: '2025',
+    dateBadge: '25th September 2025',
+    category: 'Career Guidance',
+    description: 'Held on September 25, 2025, the event featured an interactive panel with final-year students Ayush Bangar, Chinmay Chaudhari, Anushka Shahane, and Mayur Jadhav. They shared insights on competitive programming, hackathons, open source, placements, and entrepreneurship, offering practical guidance on career growth, academics, and opportunities.',
+    images: [
+      {
+        type: 'Poster',
+        url: '/events/success-diaries-2025-poster.jpg',
+        alt: 'Success Diaries 2025 Poster'
+      },
+      {
+        type: 'Photo',
+        url: '/events/success-diaries-2025-session.png',
+        alt: 'Success Diaries 2025 Senior Panel Discussion'
+      }
+    ],
+    registrationLink: null
+  },
+  {
     id: 'mind-mesh',
     name: 'Mind Mesh',
     status: 'past',
@@ -66,6 +130,29 @@ export const EVENTS_DATA = [
         url: '/events/mind-mesh-photo.png',
         fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80',
         alt: 'Mind Mesh Live Session Presentation'
+      }
+    ],
+    registrationLink: null
+  },
+  {
+    id: 'pacverse',
+    name: 'PACVERSE',
+    status: 'past',
+    month: 'August',
+    year: '2025',
+    dateBadge: '13th & 14th August 2025',
+    category: 'RL Workshop',
+    description: 'PACVERSE organized a two-day learning-based workshop on Machine Learning and Reinforcement Learning using the familiar game of Pac-Man. The session introduced Supervised, Unsupervised, and Reinforcement Learning, highlighting how an AI agent learns through interaction with its environment using the cycle of State → Action → Reward → Policy Update. Day 1 focused on the fundamentals of Reinforcement Learning, including agents, environments, states, actions, rewards, episodes, and policies. Day 2 introduced Q-Learning, covering Q-values, Q-tables, value updates, exploration, exploitation, and the ε-Greedy strategy. By connecting theory with the Pac-Man game, PACVERSE provided participants with an engaging and practical understanding of how AI agents learn and make decisions.',
+    images: [
+      {
+        type: 'Poster',
+        url: '/events/pacverse-poster.png',
+        alt: 'PACVERSE Reinforcement Learning Workshop Poster'
+      },
+      {
+        type: 'Photo',
+        url: '/events/pacverse-session.jpg',
+        alt: 'PACVERSE Workshop Lab Session'
       }
     ],
     registrationLink: null
