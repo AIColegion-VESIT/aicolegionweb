@@ -150,30 +150,164 @@ export const councilData = {
       ),
     ],
     te: [
-      placeholder('Placeholder Member', 'Council President', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'Vice President', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'Tech Lead', 'TECH TEAM'),
-      placeholder('Placeholder Member', 'Asst. Tech Lead', 'TECH TEAM'),
-      placeholder('Placeholder Member', 'Creative Director', 'GRAPHICS TEAM'),
-      placeholder('Placeholder Member', 'Senior Designer', 'GRAPHICS TEAM'),
-      placeholder('Placeholder Member', 'Head of PR', 'PR TEAM'),
-      placeholder('Placeholder Member', 'PR Executive', 'PR TEAM'),
-      placeholder('Placeholder Member', 'Chief Editor', 'EDITOR'),
-      placeholder('Placeholder Member', 'Associate Editor', 'EDITOR'),
-      placeholder('Placeholder Member', 'Secretary', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'Core Member', 'CORE TEAM'),
+      member(
+        'Nidhi Salian',
+        'Secretary',
+        'CORE TEAM',
+        '/memberphotos/nidhi_s.png',
+        {
+          instagram: 'https://www.instagram.com/nidxo_xo/',
+          github: 'https://github.com/Nidhis21',
+          linkedin: 'http://www.linkedin.com/in/nidhi-salian-7b9807377',
+        }
+      ),
+      member(
+        'Shreya Dandekar',
+        'Deputy Secretary',
+        'CORE TEAM',
+        '/memberphotos/shreya.png',
+        {
+          instagram: 'https://www.instagram.com/shreyadandekar_?igsh=MWFnNm5wbG9vOGZsMg==',
+          github: 'https://github.com/shreyadandekar',
+          linkedin: 'http://www.linkedin.com/in/shreya-dandekar-654654324',
+        }
+      ),
+      member(
+        'Puneet Dhongade',
+        'Sr. Technical Officer',
+        'TECH TEAM',
+        '/memberphotos/puneet.png',
+        {
+          instagram: 'https://www.instagram.com/pd_8068/',
+          github: 'https://github.com/Puneet-26',
+          linkedin: 'http://www.linkedin.com/in/puneet-dhongade-6a9394370',
+        }
+      ),
+      member(
+        'Soumya Naik',
+        'Sr. Technical Officer',
+        'TECH TEAM',
+        '/memberphotos/soumya.png',
+        {
+          instagram: 'https://www.instagram.com/ft.soumyanaik/?hl=en',
+          linkedin: 'https://www.linkedin.com/in/soumya-naik-542140372/',
+        }
+      ),
+      member(
+        'Prisha Sharma',
+        'Sr. Graphics Officer',
+        'GRAPHICS TEAM',
+        '/memberphotos/prisha.png',
+        {
+          instagram: 'https://www.instagram.com/prishaashawarmaa/',
+          github: 'https://github.com/prishaksharma-lab',
+          linkedin: 'https://www.linkedin.com/in/prisha-sharma-1683ab321/',
+        }
+      ),
+      member(
+        'Hiya Lohana',
+        'Sr. Graphics Officer',
+        'GRAPHICS TEAM',
+        '/memberphotos/hiya.png',
+        {
+          instagram: 'https://www.instagram.com/hiya_lohana/',
+          github: 'https://github.com/Hiya-lohana',
+          linkedin: 'https://www.linkedin.com/in/hiya-lohana',
+        }
+      ),
+      member(
+        'Tooba Siddeeqah',
+        'Sr. Public Relations Officer',
+        'PR TEAM',
+        '/memberphotos/tooba.png',
+        {
+          instagram: 'https://www.instagram.com/toobandbeyond/',
+          linkedin: 'https://www.linkedin.com/in/tooba-siddeeqah-827484387/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BuVP2cQUfRp6kADHRbyUL0A%3D%3D',
+        }
+      ),
+      member(
+        'Shriya Narvekar',
+        'Sr. Public Relations Officer',
+        'PR TEAM',
+        '/memberphotos/shriya.png',
+        {
+          instagram: 'https://www.instagram.com/shriya__narvekar/',
+          linkedin: 'https://www.linkedin.com/in/shriyanarvekar/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BuVP2cQUfRp6kADHRbyUL0A%3D%3D',
+        }
+      ),
+      member(
+        'Unnati Rane',
+        'Treasurer',
+        'TREASURER',
+        '/memberphotos/unnati.png',
+        {
+          instagram: 'https://www.instagram.com/unnatiiiii._?igsh=ZzMwMHd6cnBudzJp',
+          github: 'https://github.com/UnnatiRane12',
+          linkedin: 'https://www.linkedin.com/in/unnati-rane-1aaaa6276?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
+      member(
+        'Garima Kriplani',
+        'Sr. Editor',
+        'EDITOR',
+        '/memberphotos/garima.png',
+        {
+          instagram: 'https://www.instagram.com/garima.kriplani?igsh=MXN6NmwwNGN5MG54',
+        }
+      ),
     ],
     be: [
-      placeholder('Placeholder Member', 'Senior Advisor', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'Lead Advisor', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'Senior Dev', 'TECH TEAM'),
-      placeholder('Placeholder Member', 'Backend Dev', 'TECH TEAM'),
-      placeholder('Placeholder Member', 'Art Director', 'GRAPHICS TEAM'),
-      placeholder('Placeholder Member', 'Visual Designer', 'GRAPHICS TEAM'),
-      placeholder('Placeholder Member', 'PR Head', 'PR TEAM'),
-      placeholder('Placeholder Member', 'Senior Editor', 'EDITOR'),
-      placeholder('Placeholder Member', 'Core Advisor', 'CORE TEAM'),
-      placeholder('Placeholder Member', 'ML Engineer', 'TECH TEAM'),
+      member(
+        'Aarya Gharmalkar',
+        'President',
+        'CORE TEAM',
+        '/memberphotos/aarya.png',
+        {
+          github: 'http://github.com/aaryagharmalkar',
+          linkedin: 'https://www.linkedin.com/in/aarya-gharmalkar-007082307?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app',
+        }
+      ),
+      member(
+        'Nishad Shirodkar',
+        'Vice President',
+        'CORE TEAM',
+        '/memberphotos/nishad.png',
+        {
+          github: 'http://github.com/NishadShirodkar',
+          linkedin: 'https://www.linkedin.com/in/nishad-shirodkar-2a8605356?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app',
+        }
+      ),
+      member(
+        'Sagar Jadhav',
+        'Technical Head',
+        'TECH TEAM',
+        '/memberphotos/sagar.png',
+        {
+          github: 'https://github.com/SagarJadhav007',
+          linkedin: 'https://www.linkedin.com/in/SagarJadhav001/',
+        }
+      ),
+      member(
+        'Yash Bade',
+        'Public Relations Head',
+        'PR TEAM',
+        '/memberphotos/yash.png',
+        {
+          instagram: 'https://www.instagram.com/yash.b_05/',
+          linkedin: 'https://www.linkedin.com/in/yashb05',
+        }
+      ),
+      member(
+        'Sarvesh Rakte',
+        'Graphics Head',
+        'GRAPHICS TEAM',
+        '/memberphotos/sarvesh.png',
+        {
+          instagram: 'https://www.instagram.com/saru_7125/',
+          github: 'https://github.com/Sarvesh7125',
+          linkedin: 'https://www.linkedin.com/in/sarvesh-rakte/',
+        }
+      ),
     ],
   },
 
@@ -292,9 +426,9 @@ export const councilData = {
 
 // ── Constants ────────────────────────────────────────────────────────────────
 export const ACADEMIC_COUNCILS = [
-  { key: 'se', label: 'SE Council' },
-  { key: 'te', label: 'TE Council' },
   { key: 'be', label: 'BE Council' },
+  { key: 'te', label: 'TE Council' },
+  { key: 'se', label: 'SE Council' },
 ];
 
 export const TEAM_FILTERS = [
@@ -304,4 +438,5 @@ export const TEAM_FILTERS = [
   { key: 'GRAPHICS TEAM', label: 'Graphics Team' },
   { key: 'PR TEAM',       label: 'PR Team' },
   { key: 'EDITOR',        label: 'Editor' },
+  { key: 'TREASURER',     label: 'Treasurer' },
 ];
