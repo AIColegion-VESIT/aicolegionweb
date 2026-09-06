@@ -16,7 +16,6 @@ import CouncilPage from './council';
 import ContactPage from './pages/ContactPage';
 import RegisterPage from './pages/RegisterPage';
 import EventDetailsPage from './pages/EventDetailsPage';
-import MindMeshDetailPage from './pages/MindMeshDetailPage';
 import LoadingScreen from './loading/LoadingScreen';
 
 // Scroll to top and refresh ScrollTrigger on route change
@@ -90,7 +89,6 @@ const AnimatedRoutes = () => {
         <Route path="/team"             element={<PageTransition><TeamPage /></PageTransition>} />
         <Route path="/contact"          element={<PageTransition><ContactPage /></PageTransition>} />
         <Route path="/register"         element={<PageTransition><RegisterPage /></PageTransition>} />
-        <Route path="/events/mind-mesh" element={<PageTransition><MindMeshDetailPage /></PageTransition>} />
         <Route path="/events/:eventId"  element={<PageTransition><EventDetailsPage /></PageTransition>} />
         <Route path="*"                 element={<PageTransition><NotFoundPage /></PageTransition>} />
       </Routes>

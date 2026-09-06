@@ -24,7 +24,6 @@ export const upcomingEvent = {
   // Artwork & Links
   posterImage: '/upcomingevents/demoposter.png',
   registrationUrl: '/register',
-  detailsUrl: '/events/mind-mesh',
   
   // Status: 'upcoming' | 'closed' | 'today' | 'passed'
   status: 'upcoming',

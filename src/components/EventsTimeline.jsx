@@ -619,67 +619,35 @@ export const EventCard = ({
             <ArrowUpRight size={16} strokeWidth={2.5} />
           </button>
         ) : (
-          event.id === 'mind-mesh' ? (
-            <Link
-              to="/events/mind-mesh"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                borderRadius: '12px',
-                background: 'transparent',
-                border: '1px solid #2A2A3A',
-                color: '#FFFFFF',
-                fontWeight: 500,
-                fontSize: '14px',
-                textDecoration: 'none',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#00D4FF';
-                e.currentTarget.style.color = '#00D4FF';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#2A2A3A';
-                e.currentTarget.style.color = '#FFFFFF';
-              }}
-            >
-              <span>View Details</span>
-              <ExternalLink size={14} />
-            </Link>
-          ) : (
-            <button
-              onClick={() => onRegister && onRegister(event)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                borderRadius: '12px',
-                background: 'transparent',
-                border: '1px solid #2A2A3A',
-                color: '#FFFFFF',
-                fontWeight: 500,
-                fontSize: '14px',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#00D4FF';
-                e.currentTarget.style.color = '#00D4FF';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#2A2A3A';
-                e.currentTarget.style.color = '#FFFFFF';
-              }}
-            >
-              <span>View Details</span>
-              <ExternalLink size={14} />
-            </button>
-          )
+          <button
+            onClick={() => onRegister && onRegister(event)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '10px 20px',
+              borderRadius: '12px',
+              background: 'transparent',
+              border: '1px solid #2A2A3A',
+              color: '#FFFFFF',
+              fontWeight: 500,
+              fontSize: '14px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = '#00D4FF';
+              e.currentTarget.style.color = '#00D4FF';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = '#2A2A3A';
+              e.currentTarget.style.color = '#FFFFFF';
+            }}
+          >
+            <span>View Details</span>
+            <ExternalLink size={14} />
+          </button>
         )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#6B6B80' }}>
