@@ -9,12 +9,13 @@ export const siteConfig = {
   affiliation: 'VESIT — Vivekanand Education Society\'s Institute of Technology',
   contact: {
     address: 'Hashu Advani Memorial Complex, Collector\'s Colony, Chembur, Mumbai, Maharashtra 400074',
-    email: 'aicolegion@vesit.ves.ac.in',
+    email: 'ai_ds.aicolegion@ves.ac.in',
   },
   social: {
     github: 'https://github.com/AIColegion-VESIT',
     instagram: 'https://www.instagram.com/aicolegion_vesit/',
     linkedin: 'https://www.linkedin.com/company/ai-colegion-vesit/posts/?feedView=all',
+    whatsapp: 'https://whatsapp.com/channel/0029Vafvo4sHgZWjw5TjsS3S',
   },
   nav: [
     { label: 'Home', href: '/' },
