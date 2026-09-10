@@ -37,9 +37,38 @@ const WhyJoinSection = () => {
       }}
       aria-label="Why Join AI CoLegion"
     >
+      {/* Narrative Thread Connector Line (Hero → Why Join) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '1px',
+          height: '48px',
+          background: 'linear-gradient(180deg, rgba(201, 169, 110, 0.35) 0%, rgba(201, 169, 110, 0.08) 100%)',
+          pointerEvents: 'none',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 2,
+        }}
+      >
+        <div
+          style={{
+            width: '4px',
+            height: '4px',
+            borderRadius: '50%',
+            background: T.gold,
+            boxShadow: '0 0 8px rgba(201, 169, 110, 0.6)',
+            animation: 'whyjoin-node-pulse 3s ease-in-out infinite',
+          }}
+        />
+      </div>
+
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Editorial Heading */}
-        <div ref={headingRef} style={{ marginBottom: 'clamp(40px, 6vw, 64px)', textAlign: 'center' }}>
+        <div ref={headingRef} style={{ marginBottom: 'clamp(52px, 7vw, 84px)', textAlign: 'center' }}>
           {/* Eyebrow / Tag */}
           <div
             style={{
@@ -103,12 +132,14 @@ const WhyJoinSection = () => {
         >
           {siteConfig.whyJoin.map((benefit, index) => {
             const Icon = iconMap[benefit.icon] || Zap;
+            const isCorePillar = index === 0 || index === 4; // 01 Hands-On Learning & 05 Open Source Projects
+
             return (
               <div
                 key={benefit.title}
                 style={{
                   background: T.bgCard,
-                  border: `1px solid ${T.ruleDim}`,
+                  border: `1px solid ${isCorePillar ? 'rgba(201, 169, 110, 0.28)' : T.ruleDim}`,
                   borderRadius: '16px',
                   padding: '32px 28px',
                   display: 'flex',
@@ -120,21 +151,44 @@ const WhyJoinSection = () => {
                   overflow: 'hidden',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.borderColor = T.goldDim;
-                  e.currentTarget.style.background = T.bgCardHover;
-                  e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(201, 169, 110, 0.08)';
+                  e.currentTarget.style.transform = 'translateY(-5px)';
+                  e.currentTarget.style.borderColor = 'rgba(201, 169, 110, 0.55)';
+                  e.currentTarget.style.background = 'linear-gradient(145deg, rgba(22, 18, 14, 0.95), rgba(12, 10, 8, 0.98))';
+                  e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 169, 110, 0.08)';
+
+                  const iconBox = e.currentTarget.querySelector('.card-icon-box');
+                  if (iconBox) {
+                    iconBox.style.background = 'rgba(201, 169, 110, 0.16)';
+                    iconBox.style.boxShadow = '0 0 14px rgba(201, 169, 110, 0.22)';
+                  }
+
+                  const numSpan = e.currentTarget.querySelector('.card-index-num');
+                  if (numSpan) {
+                    numSpan.style.color = '#C9A96E';
+                  }
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = T.ruleDim;
+                  e.currentTarget.style.borderColor = isCorePillar ? 'rgba(201, 169, 110, 0.28)' : T.ruleDim;
                   e.currentTarget.style.background = T.bgCard;
                   e.currentTarget.style.boxShadow = 'none';
+
+                  const iconBox = e.currentTarget.querySelector('.card-icon-box');
+                  if (iconBox) {
+                    iconBox.style.background = 'rgba(201, 169, 110, 0.08)';
+                    iconBox.style.boxShadow = 'none';
+                  }
+
+                  const numSpan = e.currentTarget.querySelector('.card-index-num');
+                  if (numSpan) {
+                    numSpan.style.color = T.label;
+                  }
                 }}
               >
-                {/* Header row: Icon Box + Index Number */}
+                {/* Header row: Icon Box + (Core Pillar Tag) + Index Number */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div
+                    className="card-icon-box"
                     style={{
                       width: '46px',
                       height: '46px',
@@ -145,21 +199,45 @@ const WhyJoinSection = () => {
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
+                      transition: 'all 0.3s ease',
                     }}
                   >
                     <Icon size={20} color={T.gold} />
                   </div>
 
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.625rem',
-                      letterSpacing: '0.15em',
-                      color: T.label,
-                    }}
-                  >
-                    0{index + 1}
-                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    {isCorePillar && (
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.58rem',
+                          letterSpacing: '0.18em',
+                          color: T.gold,
+                          border: `1px solid ${T.rule}`,
+                          background: 'rgba(201, 169, 110, 0.08)',
+                          padding: '2px 8px',
+                          borderRadius: '999px',
+                          textTransform: 'uppercase',
+                          fontWeight: 600,
+                        }}
+                      >
+                        ✦ CORE PILLAR
+                      </span>
+                    )}
+
+                    <span
+                      className="card-index-num"
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.625rem',
+                        letterSpacing: '0.15em',
+                        color: T.label,
+                        transition: 'color 0.3s ease',
+                      }}
+                    >
+                      0{index + 1}
+                    </span>
+                  </div>
                 </div>
 
                 <div>
@@ -191,6 +269,13 @@ const WhyJoinSection = () => {
           })}
         </div>
       </div>
+
+      <style>{`
+        @keyframes whyjoin-node-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.6; }
+          50% { transform: scale(1.4); opacity: 1; }
+        }
+      `}</style>
     </section>
   );
 };

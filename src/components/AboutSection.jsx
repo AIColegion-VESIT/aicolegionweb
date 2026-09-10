@@ -282,8 +282,24 @@ const AboutSection = () => {
         {/* ════ LEFT — Enhanced Typography & Content ════ */}
         <div
           ref={leftRef}
-          style={{ display: 'flex', gap: 'clamp(18px, 3vw, 32px)', alignItems: 'flex-start' }}
+          style={{
+            display: 'flex',
+            gap: 'clamp(18px, 3vw, 32px)',
+            alignItems: 'flex-start',
+            position: 'relative',
+          }}
         >
+          {/* Subtle dark radial backdrop behind left text area for crisp contrast over animated lines */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: '-20px -30px',
+              background: 'radial-gradient(ellipse at 20% 50%, rgba(10, 8, 7, 0.72) 0%, rgba(10, 8, 7, 0.4) 55%, transparent 85%)',
+              pointerEvents: 'none',
+              zIndex: 0,
+            }}
+          />
+
           {/* Accent vertical gold bar */}
           <div
             style={{
@@ -293,10 +309,36 @@ const AboutSection = () => {
               background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
               opacity: 0.85,
               marginTop: '10px',
+              position: 'relative',
+              zIndex: 1,
             }}
           />
 
-          <div>
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            {/* ── Eyebrow label above headline ── */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginBottom: '14px',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'clamp(0.6rem, 0.9vw, 0.7rem)',
+                  letterSpacing: '0.28em',
+                  color: T.gold,
+                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  opacity: 0.9,
+                }}
+              >
+                ✦ OFFICIAL AI COUNCIL OF VESIT ✦
+              </span>
+            </div>
+
             {/* ── Main Serif Heading (Larger & impactful) ── */}
             <h2
               style={{

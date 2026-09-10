@@ -1,12 +1,26 @@
 // src/landing/Navbar.jsx
-// Floating glass pill-shaped top navigation bar with dynamic route tracking
+// Floating glass pill-shaped top navigation bar with dynamic route tracking and scroll state
 // Rendered once globally in App.jsx
 
 import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import './LandingHero.css';
 
 const Navbar = () => {
   const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+    };
+
+    // Set initial scroll state
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { label: 'Home', href: '/', checkActive: (path) => path === '/' },
@@ -29,8 +43,8 @@ const Navbar = () => {
       }}
       aria-label="Site Navigation"
     >
-      <nav className="landing-nav-container" aria-label="Main Navigation">
-        <div className="landing-nav-pill">
+      <nav className={`landing-nav-container ${isScrolled ? 'scrolled' : ''}`} aria-label="Main Navigation">
+        <div className={`landing-nav-pill ${isScrolled ? 'scrolled' : ''}`}>
           {navLinks.map((link) => {
             const isActive = link.checkActive(location.pathname);
             return (
