@@ -5,21 +5,18 @@
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
+const OFFICIAL_EMAIL = "ai_ds.aicolegion@ves.ac.in";
 const MAP_LOCATION_URL = "https://www.google.com/maps/place/Vivekanand+Education+Society's+Institute+Of+Technology+(VESIT)/@19.0457292,72.8876728,17.25z/data=!4m6!3m5!1s0x3be7c8add9569a29:0xb7ad04bf9a389df7!8m2!3d19.0458788!4d72.8892847!16zL20vMDV6MXM0?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D";
 const INSTAGRAM_URL = "https://www.instagram.com/aicolegion_vesit/";
 const LINKEDIN_URL = "https://www.linkedin.com/company/ai-colegion-vesit/posts/?feedView=all";
+const GITHUB_URL = "https://github.com/AIColegion-VESIT";
+const WHATSAPP_URL = "https://whatsapp.com/channel/0029Vafvo4sHgZWjw5TjsS3S";
 
 // ── Inline SVGs ──────────────────────────────────────────────────────────────
 const ContactMailIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="2" y="4" width="20" height="16" rx="3" />
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L1 7" />
-  </svg>
-);
-
-const ContactPhoneIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
   </svg>
 );
 
@@ -46,15 +43,16 @@ const InstagramIcon = () => (
   </svg>
 );
 
-const TwitterXIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.254 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
+const GitHubIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
   </svg>
 );
 
-const YouTubeIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+const WhatsAppIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.99c-.002 5.45-4.437 9.884-9.885 9.884m0-18.376c-6.273 0-11.378 5.104-11.38 11.38 0 2.007.523 3.967 1.516 5.688l-1.61 5.882 6.018-1.579a11.328 11.328 0 005.45 1.389h.005c6.273 0 11.378-5.105 11.38-11.382a11.31 11.31 0 00-3.335-8.053 11.31 11.31 0 00-8.044-3.325" />
   </svg>
 );
 
@@ -130,18 +128,18 @@ const Footer = () => {
             <div className="ft-heading-line" aria-hidden="true" />
 
             <div className="ft-contact-stack">
-              <a href="mailto:aicolegion@vesit.ves.ac.in" className="ft-contact-item">
+              <a href={`mailto:${OFFICIAL_EMAIL}`} className="ft-contact-item">
                 <div className="ft-icon-circle">
                   <ContactMailIcon />
                 </div>
-                <span>aicolegion@vesit.ves.ac.in</span>
+                <span>{OFFICIAL_EMAIL}</span>
               </a>
 
-              <a href="tel:+919876543210" className="ft-contact-item">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ft-contact-item">
                 <div className="ft-icon-circle">
-                  <ContactPhoneIcon />
+                  <WhatsAppIcon />
                 </div>
-                <span>+91 98765 43210</span>
+                <span>WhatsApp Channel</span>
               </a>
 
               <a href={MAP_LOCATION_URL} target="_blank" rel="noopener noreferrer" className="ft-contact-item">
@@ -154,17 +152,17 @@ const Footer = () => {
 
             {/* Social Icons Row */}
             <div className="ft-social-row" aria-label="Social links">
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="LinkedIn">
-                <LinkedInIcon />
-              </a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="Instagram">
                 <InstagramIcon />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="X (Twitter)">
-                <TwitterXIcon />
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="LinkedIn">
+                <LinkedInIcon />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="YouTube">
-                <YouTubeIcon />
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="GitHub">
+                <GitHubIcon />
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="WhatsApp Channel">
+                <WhatsAppIcon />
               </a>
             </div>
           </div>

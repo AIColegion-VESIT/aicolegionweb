@@ -54,10 +54,11 @@ const AvatarPlaceholder = () => (
 // ─────────────────────────────────────────────────────────────────────────────
 const StudentCard = ({ member, animDelay = 0 }) => {
   const style = animDelay > 0 ? { animationDelay: `${animDelay}ms` } : {};
+  const isLeadCard = ['President', 'Vice President', 'Secretary', 'Deputy Secretary'].includes(member.role);
 
   return (
     <article
-      className="cp-card cp-anim-fadein"
+      className={`cp-card cp-anim-fadein ${isLeadCard ? 'cp-card-lead-glow' : ''}`}
       style={style}
       aria-label={`${member.name}, ${member.role}`}
     >
@@ -69,6 +70,7 @@ const StudentCard = ({ member, animDelay = 0 }) => {
             alt={member.name}
             className="cp-card-avatar-img"
             style={{
+              objectFit: member.objectFit || 'cover',
               objectPosition: member.objectPosition || 'top center',
               '--base-scale': member.scale || 1,
               transformOrigin: member.transformOrigin || 'top center',
@@ -83,12 +85,14 @@ const StudentCard = ({ member, animDelay = 0 }) => {
       {/* ── Card footer: name, role, social icons ── */}
       <div className="cp-card-footer">
         <p className="cp-card-name">{member.name}</p>
-        <p className="cp-card-role">{member.role}</p>
+        <p className={`cp-card-role ${['President', 'Vice President', 'Secretary', 'Deputy Secretary'].includes(member.role) ? 'cp-card-role-lead' : member.role.includes('Head') ? 'cp-card-role-head' : ''}`}>
+          {member.role}
+        </p>
 
         <div className="cp-card-socials" role="list">
           {SOCIALS.map(({ key, Icon, label }) => {
             const href = member.social?.[key];
-            if (!href) return null;
+            if (!href || href === '#') return null;
             return (
               <a
                 key={key}

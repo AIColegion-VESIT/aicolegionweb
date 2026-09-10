@@ -80,7 +80,7 @@ const CouncilGroupPhoto = ({ year, data, activeYear, YEARS, handleYearChange }) 
 // ─────────────────────────────────────────────────────────────────────────────
 const CouncilPage = () => {
   const [activeYear,    setActiveYear]    = useState(YEARS[0]);  // default: 2026-27
-  const [activeCouncil, setActiveCouncil] = useState('se');       // se | te | be
+  const [activeCouncil, setActiveCouncil] = useState('be');       // be | te | se
   const [activeTeam,    setActiveTeam]    = useState('ALL');
 
   const yearData = councilData[activeYear];
@@ -97,7 +97,7 @@ const CouncilPage = () => {
   // Year change → reset council + team
   const handleYearChange = useCallback((year) => {
     setActiveYear(year);
-    setActiveCouncil('se');
+    setActiveCouncil('be');
     setActiveTeam('ALL');
   }, []);
 
@@ -185,21 +185,23 @@ const CouncilPage = () => {
               </div>
 
               {/* Team filter pills */}
-              <div className="cp-filter-group">
-                <span className="cp-controls-label" style={{ textAlign: 'right' }}>Team</span>
-                <div className="cp-filter-rail" role="group" aria-label="Team filter">
-                  {visibleTeamFilters.map(({ key, label }) => (
-                    <button
-                      key={key}
-                      aria-pressed={activeTeam === key}
-                      className="cp-filter-btn"
-                      onClick={() => handleTeamChange(key)}
-                    >
-                      {label}
-                    </button>
-                  ))}
+              {activeCouncil !== 'be' && (
+                <div className="cp-filter-group">
+                  <span className="cp-controls-label" style={{ textAlign: 'right' }}>Team</span>
+                  <div className="cp-filter-rail" role="group" aria-label="Team filter">
+                    {visibleTeamFilters.map(({ key, label }) => (
+                      <button
+                        key={key}
+                        aria-pressed={activeTeam === key}
+                        className="cp-filter-btn"
+                        onClick={() => handleTeamChange(key)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* ════════════════════════════════════════════════════════════════
@@ -213,6 +215,8 @@ const CouncilPage = () => {
                 key={`${activeYear}-${activeCouncil}-${activeTeam}`}
                 members={members}
                 activeTeam={activeTeam}
+                hideCategories={activeCouncil === 'be'}
+                isTeCouncil={activeCouncil === 'te'}
               />
             </section>
           </div>

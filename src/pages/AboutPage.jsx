@@ -6,6 +6,20 @@ import WhyJoinSection from '../components/WhyJoinSection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import SparkChamber from '../components/SparkChamber';
+import ParticleWaveCanvas from '../landing/ParticleWaveCanvas';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+
+/* ── Palette (matches AboutSection exactly) ── */
+const T = {
+  bg:     '#07080A',
+  gold:   '#C9A96E',
+  cream:  '#EDE5D0',
+  body:   '#AFA090',
+  label:  '#6A6055',
+  rule:   'rgba(201,169,110,0.35)',
+  bgCard: 'rgba(16, 14, 12, 0.75)',
+};
 
 const AboutPage = () => (
   <div
@@ -17,14 +31,9 @@ const AboutPage = () => (
       position: 'relative',
     }}
   >
-    {/* Atmospheric spark chamber background & ambient lighting (same as Events page) */}
-    <SparkChamber bgColor="#07080A" opacity={0.78} emissionRate={1.05} fieldStrength={1.1} blur="1px" />
-
-    {/* Atmospheric Ambient Glow Accents */}
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      <div className="absolute -top-[10%] left-1/4 w-[700px] h-[700px] rounded-full bg-[#F59E0B]/[0.09] blur-[140px]" />
-      <div className="absolute top-1/2 -right-[5%] w-[600px] h-[600px] rounded-full bg-[#D97706]/[0.08] blur-[130px]" />
-      <div className="absolute bottom-[10%] left-[5%] w-[650px] h-[650px] rounded-full bg-[#B45309]/[0.07] blur-[150px]" />
+    {/* Landing page starlight particle background animation */}
+    <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+      <ParticleWaveCanvas />
     </div>
 
     <main style={{ position: 'relative', zIndex: 1 }}>

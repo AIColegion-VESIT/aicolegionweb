@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
-import SparkChamber from '../components/SparkChamber';
+import ParticleWaveCanvas from '../landing/ParticleWaveCanvas';
 import {
   ArrowRight, ArrowUpRight, Calendar, Clock, MapPin,
   Users, Database, FileText, Laptop, ExternalLink,
@@ -51,6 +51,89 @@ const SafeImg = ({ src, fallback, alt, style, className = '' }) => {
 // ─── All Events Data (enriched & preserved) ───────────────────────────────────
 const EVENTS = [
   {
+    id: 'llm-council',
+    status: 'past',
+    dateBadge: '25th & 26th February 2026',
+    monthLabel: 'FEBRUARY · 2026',
+    title: 'LLM Council',
+    subtitle: 'MULTI-AGENT LLM ARCHITECTURE WORKSHOP',
+    category: 'LLM Workshop',
+    shortDesc: 'Multi-LLM synthesis, prompting, fine-tuning, and Chairman model consensus.',
+    description: 'AI CoLegion organized a two-day workshop, LLM Council, on February 25–26, 2026, featuring Nidhi Salian, Soumya Naik, Shreya Dandekar, and Fahad Bhati (SE-AIDS) as speakers. The workshop introduced students to the evolution of AI, ML, Deep Learning, and Large Language Models, along with concepts such as Top-K, Top-P, hallucinations, tokenization, embeddings, prompting, fine-tuning, and temperature. Participants also explored the LLM Council architecture, where multiple LLMs independently generate and anonymously review responses before a final “Chairman” model synthesizes the best answer. With 82 registrations, including students and faculty, the session successfully combined conceptual learning with practical insights, encouraging participants to explore the growing applications of LLMs in real-world scenarios.',
+    features: [
+      { icon: Brain,    label: 'LLM Council Architecture', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Bot,      label: 'Multi-LLM Consensus',      color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Network,  label: 'Prompting & Fine-Tuning',  color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop,   label: 'Hands-on Labs (210 & 211)',color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Users,  value: '82',     label: 'Registrations' },
+      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: MapPin, value: 'Lab 210 & 211', label: 'Venue' },
+    ],
+    quote: 'When LLMs think together — multiple minds, one unified verdict.',
+    attribution: "AI Colegion Events '26",
+    images: [
+      { url: '/events/llm-council-poster.png', alt: 'LLM Council Workshop Official Poster', caption: 'Official Poster' },
+    ],
+  },
+  {
+    id: 'hack-ai-thon-4',
+    status: 'past',
+    dateBadge: '31st Jan – 2nd Feb 2026',
+    monthLabel: 'FEBRUARY · 2026',
+    title: 'Hack-AI-Thon 4.0',
+    subtitle: '24-HOUR ONLINE AI HACKATHON',
+    category: 'Hackathon 4.0',
+    shortDesc: '24-hour AI solution sprint, mentorship, and offline jury presentations.',
+    description: 'This 24-hour online hackathon encouraged real-world AI solution development. Dr. Anjali Yeole delivered the opening address. After problem statements were released, teams worked intensively with mentoring support. Shortlisted teams presented offline on February 2, 2026. Results:\nPS1: Winner - Team ByteBlazers; Runner-up - Team Data Dynamo\nPS2: Winner - Team Ruby; Runner-up - Team Genesis.',
+    features: [
+      { icon: Trophy,   label: '₹20,000 Prize Pool',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Bot,      label: '2 Problem Statements',  color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Network,  label: 'Expert Mentorship',     color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Code,     label: 'Offline Jury Defense',  color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Users,  value: '₹20,000', label: 'Prize Pool' },
+      { icon: Clock,  value: '24 Hours', label: 'Duration' },
+      { icon: MapPin, value: 'Hybrid',  label: 'Mode' },
+    ],
+    quote: 'From midnight ideation to final jury defense — defining the future with code.',
+    attribution: "AI Colegion Events '26",
+    images: [
+      { url: '/events/hack-ai-thon-4-poster.png', alt: 'HACK-AI-THON 4.0 Official Poster', caption: 'Official Poster' },
+      { url: '/events/hack-ai-thon-4-presentation.jpg', alt: 'HACK-AI-THON 4.0 Offline Presentation', caption: 'Jury Evaluation' },
+    ],
+  },
+  {
+    id: 'success-diaries-2025',
+    status: 'past',
+    dateBadge: '25th September 2025',
+    monthLabel: 'SEPTEMBER · 2025',
+    title: 'Success Diaries 2025',
+    subtitle: 'SENIOR PANEL & CAREER ROADMAPS',
+    category: 'Career Guidance',
+    shortDesc: 'Panel discussion on CP, hackathons, open-source, placements, and startups.',
+    description: 'Held on September 25, 2025, the event featured an interactive panel with final-year students Ayush Bangar, Chinmay Chaudhari, Anushka Shahane, and Mayur Jadhav. They shared insights on competitive programming, hackathons, open source, placements, and entrepreneurship, offering practical guidance on career growth, academics, and opportunities.',
+    features: [
+      { icon: Users,    label: 'Senior Panel Discussion', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Trophy,   label: 'Hackathons & CP',        color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Code,     label: 'Open Source & Dev',       color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Target,   label: 'Placements & Startups',   color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Users,  value: '180+',    label: 'Students' },
+      { icon: Clock,  value: '12:30 PM', label: 'Time' },
+      { icon: MapPin, value: 'Auditorium', label: 'Venue' },
+    ],
+    quote: 'Real stories, real roadmaps — learning directly from those who walked the path before us.',
+    attribution: "AI Colegion Events '25",
+    images: [
+      { url: '/events/success-diaries-2025-poster.jpg', alt: 'Success Diaries 2025 Poster', caption: 'Official Poster' },
+      { url: '/events/success-diaries-2025-session.png', alt: 'Success Diaries 2025 Speaker Presentation', caption: 'Senior Panel Session' },
+    ],
+  },
+  {
     id: 'mind-mesh',
     status: 'past',
     dateBadge: '20th & 21st August 2025',
@@ -76,6 +159,34 @@ const EVENTS = [
     images: [
       { url: '/events/mind-mesh-poster.png', fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=1200&auto=format&fit=crop&q=80', alt: 'Mind Mesh Poster', caption: 'Official Poster' },
       { url: '/events/mind-mesh-photo.png', fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop&q=80', alt: 'Live Session', caption: 'Live Session' },
+    ],
+  },
+  {
+    id: 'pacverse',
+    status: 'past',
+    dateBadge: '13th & 14th August 2025',
+    monthLabel: 'AUGUST · 2025',
+    title: 'PACVERSE',
+    subtitle: 'REINFORCEMENT LEARNING WORKSHOP',
+    category: 'RL Workshop',
+    shortDesc: 'Pac-Man AI agents, Q-learning, State-Action-Reward cycles, and ε-Greedy.',
+    description: 'A two-day hands-on workshop exploring Machine Learning and Reinforcement Learning through Pac-Man. Students mastered core RL fundamentals—State, Action, Reward, and Policy Updates—and implemented Q-Learning algorithms with ε-Greedy exploration to build intelligent, self-learning AI agents.',
+    features: [
+      { icon: Bot,      label: 'Pac-Man AI Agents',        color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Brain,    label: 'Q-Learning & Q-Tables',     color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Target,   label: 'ε-Greedy & Policy Updates', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop,   label: 'Hands-on RL Lab Sessions',  color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Users,  value: '75+',    label: 'Participants' },
+      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: MapPin, value: 'Offline', label: 'Mode' },
+    ],
+    quote: 'State → Action → Reward — building AI that improves with every single decision.',
+    attribution: "AI Colegion Events '25",
+    images: [
+      { url: '/events/pacverse-poster.png', alt: 'PACVERSE Reinforcement Learning Workshop Poster', caption: 'Official Poster' },
+      { url: '/events/pacverse-session.jpg', alt: 'PACVERSE Hands-on Lab Session', caption: 'Workshop Lab Session' },
     ],
   },
   {
@@ -350,7 +461,7 @@ const EventDetailModal = ({ event, onClose }) => {
               {/* Title & Subtitle with Date */}
               <div className="flex flex-col items-center text-center">
                 <h2
-                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
                   className="text-4xl sm:text-5xl lg:text-[3.4rem] font-normal text-[#FBF8F5] leading-[1.1] mb-3 tracking-wide text-center"
                 >
                   {event.title}
@@ -559,18 +670,14 @@ export default function EventsDashboardPage() {
         fontFamily: "'Inter', sans-serif",
       }}
     >
-      {/* Atmospheric spark chamber background & ambient lighting */}
-      <SparkChamber bgColor="#07080A" opacity={0.78} emissionRate={1.05} fieldStrength={1.1} blur="1px" />
-
-      {/* Atmospheric Ambient Glow Accents */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-[10%] left-1/4 w-[700px] h-[700px] rounded-full bg-[#F59E0B]/[0.09] blur-[140px]" />
-        <div className="absolute top-1/2 -right-[5%] w-[600px] h-[600px] rounded-full bg-[#D97706]/[0.08] blur-[130px]" />
-        <div className="absolute bottom-[10%] left-[5%] w-[650px] h-[650px] rounded-full bg-[#B45309]/[0.07] blur-[150px]" />
+      {/* Landing page starlight background animation */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+        <ParticleWaveCanvas />
       </div>
 
       {/* ── Main Editorial Showcase Hero ───────────────────────────────────── */}
       <main
+        className="editorial-showcase-main"
         style={{
           position: 'relative',
           zIndex: 1,
@@ -602,9 +709,15 @@ export default function EventsDashboardPage() {
                 <span className="editorial-headline-line">Ideas.</span>
                 <span
                   className="editorial-headline-accent"
-                  style={{ fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive' }}
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
                 >
-                  Real Moments.
+                  Real
+                </span>
+                <span
+                  className="editorial-headline-accent"
+                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
+                >
+                  Moments.
                 </span>
               </h1>
 
@@ -782,7 +895,8 @@ export default function EventsDashboardPage() {
           </span>
           <h2
             style={{
-              fontFamily: '"Pacifico", "Yellowtail", "Damion", cursive',
+              fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
+              fontStyle: 'italic',
               fontSize: 'clamp(2rem, 4vw, 3rem)',
               fontWeight: 400,
               color: '#FFFFFF',
@@ -1163,78 +1277,85 @@ export default function EventsDashboardPage() {
 
         /* Mobile Responsive Styles (<= 860px) */
         @media (max-width: 860px) {
+          .editorial-showcase-main {
+            min-height: auto !important;
+            padding-top: 96px !important;
+            padding-bottom: 32px !important;
+          }
+
           .editorial-showcase-grid {
-            grid-template-columns: 1fr;
-            gap: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
             min-height: auto;
           }
 
           .editorial-left-col {
+            display: contents;
+          }
+
+          /* 1. Tagline / Headline on top */
+          .editorial-headline {
+            order: 1;
             align-items: center;
             text-align: center;
+            margin-bottom: 12px;
           }
 
-          .editorial-headline {
-            align-items: center;
-            margin-bottom: 16px;
+          .editorial-headline-line {
+            font-size: clamp(1.8rem, 6.5vw, 2.6rem);
           }
 
-          .editorial-description {
-            max-width: 400px;
-            margin-bottom: 24px;
+          .editorial-headline-accent {
+            font-size: clamp(2rem, 7.5vw, 2.9rem);
           }
 
-          .editorial-cta-wrap {
-            margin-bottom: 24px;
-          }
-
-          .editorial-bottom-nav {
-            display: none;
-          }
-
+          /* 2. Carousel Photo Stage directly below tagline */
           .editorial-right-col {
+            order: 2;
             width: 100%;
-            min-height: 480px;
+            min-height: unset;
+            margin: 8px 0 20px 0;
             flex-direction: column;
           }
 
           .carousel-3d-stage {
             max-width: 100%;
-            height: 470px;
+            height: 390px;
           }
 
           .carousel-card-layer {
-            width: 275px;
-            height: 435px;
+            width: 255px;
+            height: 365px;
           }
 
           .layer-prev {
-            transform: translateX(-75px) scale(0.88) translateZ(0px) rotateY(6deg);
+            transform: translateX(-62px) scale(0.88) translateZ(0px) rotateY(6deg);
           }
 
           .layer-next {
-            transform: translateX(75px) scale(0.88) translateZ(0px) rotateY(-6deg);
+            transform: translateX(62px) scale(0.88) translateZ(0px) rotateY(-6deg);
           }
 
           .layer-far-prev {
-            transform: translateX(-130px) scale(0.74) translateZ(-40px);
+            transform: translateX(-110px) scale(0.74) translateZ(-40px);
           }
 
           .layer-far-next {
-            transform: translateX(130px) scale(0.74) translateZ(-40px);
+            transform: translateX(110px) scale(0.74) translateZ(-40px);
           }
 
           .carousel-nav-btn {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
           }
 
           .carousel-nav-prev {
-            left: 4px;
+            left: 2px;
           }
 
           .carousel-nav-next {
-            right: 4px;
+            right: 2px;
           }
 
           .editorial-mobile-dots {
@@ -1242,26 +1363,74 @@ export default function EventsDashboardPage() {
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-top: 24px;
+            margin-top: 14px;
+          }
+
+          /* 3. Event Details and Name below Carousel */
+          .editorial-active-event-block {
+            order: 3;
+            min-height: auto;
+            margin: 0 0 16px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 8px;
+          }
+
+          .editorial-event-info {
+            align-items: center;
+            text-align: center;
+          }
+
+          .editorial-event-badge-row {
+            justify-content: center;
+            margin-bottom: 6px;
+          }
+
+          .editorial-event-title {
+            font-size: clamp(1.75rem, 5.8vw, 2.3rem);
+            text-align: center;
+            margin: 0 0 6px 0;
+          }
+
+          .editorial-event-gist {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: center;
+            max-width: 390px;
+            margin: 0 auto;
+          }
+
+          /* 4. CTA Button */
+          .editorial-cta-wrap {
+            order: 4;
+            margin: 0 0 28px 0;
+            display: flex;
+            justify-content: center;
+          }
+
+          .editorial-bottom-nav {
+            display: none;
           }
         }
 
         @media (max-width: 480px) {
           .carousel-3d-stage {
-            height: 420px;
+            height: 350px;
           }
 
           .carousel-card-layer {
-            width: 245px;
-            height: 390px;
+            width: 225px;
+            height: 330px;
           }
 
           .layer-prev {
-            transform: translateX(-55px) scale(0.86);
+            transform: translateX(-45px) scale(0.86);
           }
 
           .layer-next {
-            transform: translateX(55px) scale(0.86);
+            transform: translateX(45px) scale(0.86);
           }
         }
       `}</style>

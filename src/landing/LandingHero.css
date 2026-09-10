@@ -21,6 +21,7 @@
 /* ── Base Section Shell ── */
 .landing-hero-section {
   position: relative;
+  z-index: 10;
   width: 100%;
   min-height: 100vh;
   background-color: var(--landing-bg-dark);
@@ -34,14 +35,15 @@
   padding: 0;
   box-sizing: border-box;
   overflow: hidden;
-  border-bottom-left-radius: 50% 30px;
-  border-bottom-right-radius: 50% 30px;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   font-family: var(--landing-font-sans);
   color: var(--landing-text-primary);
 }
 
-/* ── Lower Background Earth Overlay Layer ── */
-.hero-earth-layer {
+/* ── Lower Background Waves Overlay Layer ── */
+.hero-waves-layer {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -56,7 +58,7 @@
   align-items: flex-end;
 }
 
-.hero-earth-img {
+.hero-waves-img {
   width: 100%;
   min-width: 100%;
   max-width: none;
@@ -64,7 +66,6 @@
   object-fit: cover;
   object-position: bottom center;
   opacity: 0.30;
-  filter: drop-shadow(0 0 32px rgba(220, 201, 166, 0.15));
 }
 
 /* ── 1. Top Header Navigation Bar ── */
@@ -98,7 +99,7 @@
   border: 1px solid rgba(220, 201, 166, 0.22);
   border-radius: 9999px;
   padding: 5px 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 16px rgba(220, 201, 166, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   max-width: 85vw;
   overflow-x: auto;
   scrollbar-width: none;
@@ -337,7 +338,7 @@
   transform: translateX(4px);
 }
 
-/* Primary CTA Button (Glowing Gradient Border Pill) */
+/* Primary CTA Button (Clean Gradient Border Pill) */
 .landing-btn-primary-gradient {
   background: rgba(26, 26, 26, 0.75);
   border: 1.5px solid transparent;
@@ -350,13 +351,13 @@
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  box-shadow: 0 0 20px rgba(220, 201, 166, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(8px);
 }
 
 .landing-btn-primary-gradient:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 28px rgba(220, 201, 166, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   background-image: linear-gradient(rgba(36, 36, 36, 0.9), rgba(36, 36, 36, 0.9)), linear-gradient(135deg, #FFFFFF 0%, #DCC9A6 60%, #8C734B 100%);
 }
 
@@ -375,7 +376,7 @@
 .landing-btn-secondary-underline:hover {
   border-color: var(--landing-accent-beige);
   color: var(--landing-accent-beige);
-  box-shadow: 0 2px 12px rgba(220, 201, 166, 0.2);
+  box-shadow: none;
 }
 
 /* ── Keyframe Animations ── */
@@ -413,8 +414,8 @@
   }
 
   .landing-hero-content-wrapper {
-    margin: 20px auto;
-    padding: 24px 16px 16px;
+    margin: 0 auto;
+    padding: 95px 16px 20px;
     transform: none;
   }
 
@@ -439,7 +440,7 @@
     gap: 16px;
   }
 
-  .hero-earth-layer {
+  .hero-waves-layer {
     height: 35vh;
   }
 }
