@@ -103,6 +103,16 @@
   max-width: 85vw;
   overflow-x: auto;
   scrollbar-width: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-nav-pill.scrolled {
+  background: rgba(8, 7, 6, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: rgba(201, 169, 110, 0.28);
+  padding: 4px 6px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(201, 169, 110, 0.12);
 }
 
 .landing-nav-pill::-webkit-scrollbar {
@@ -118,6 +128,11 @@
   border-radius: 9999px;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
+}
+
+.landing-nav-pill.scrolled .landing-nav-item {
+  padding: 5px 18px;
+  font-size: 0.84rem;
 }
 
 .landing-nav-item:hover {

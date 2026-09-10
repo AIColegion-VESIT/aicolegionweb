@@ -56,8 +56,25 @@ const AboutSection = () => {
         {/* Content - Typography & CTA */}
         <div
           ref={leftRef}
+          style={{
+            display: 'flex',
+            gap: 'clamp(18px, 3vw, 32px)',
+            alignItems: 'flex-start',
+            position: 'relative',
+          }}
           style={{ display: 'flex', gap: 'clamp(18px, 3vw, 32px)', alignItems: 'flex-start', maxWidth: '780px' }}
         >
+          {/* Subtle dark radial backdrop behind left text area for crisp contrast over animated lines */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: '-20px -30px',
+              background: 'radial-gradient(ellipse at 20% 50%, rgba(10, 8, 7, 0.72) 0%, rgba(10, 8, 7, 0.4) 55%, transparent 85%)',
+              pointerEvents: 'none',
+              zIndex: 0,
+            }}
+          />
+
           {/* Accent vertical gold bar */}
           <div
             style={{
@@ -66,6 +83,14 @@ const AboutSection = () => {
               height: 'clamp(195px, 24vw, 255px)',
               background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
               opacity: 0.85,
+              marginTop: '10px',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          />
+
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            {/* ── Eyebrow label above headline ── */}
               marginTop: '4px',
             }}
           />
@@ -76,12 +101,27 @@ const AboutSection = () => {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                gap: '8px',
+                marginBottom: '14px',
                 marginBottom: '16px',
               }}
             >
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
+                  fontSize: 'clamp(0.6rem, 0.9vw, 0.7rem)',
+                  letterSpacing: '0.28em',
+                  color: T.gold,
+                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  opacity: 0.9,
+                }}
+              >
+                ✦ OFFICIAL AI COUNCIL OF VESIT ✦
+              </span>
+            </div>
+
+            {/* ── Main Serif Heading (Larger & impactful) ── */}
                   fontSize: 'clamp(0.85rem, 1.1vw, 0.95rem)',
                   letterSpacing: '0.3em',
                   color: T.gold,
