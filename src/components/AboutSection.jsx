@@ -61,8 +61,8 @@ const AboutSection = () => {
             gap: 'clamp(18px, 3vw, 32px)',
             alignItems: 'flex-start',
             position: 'relative',
+            maxWidth: '780px',
           }}
-          style={{ display: 'flex', gap: 'clamp(18px, 3vw, 32px)', alignItems: 'flex-start', maxWidth: '780px' }}
         >
           {/* Subtle dark radial backdrop behind left text area for crisp contrast over animated lines */}
           <div
@@ -90,19 +90,12 @@ const AboutSection = () => {
           />
 
           <div style={{ position: 'relative', zIndex: 1 }}>
-            {/* ── Eyebrow label above headline ── */}
-              marginTop: '4px',
-            }}
-          />
-
-          <div>
             {/* ── Eyebrow Tag ── */}
             <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                marginBottom: '14px',
                 marginBottom: '16px',
               }}
             >
@@ -118,18 +111,6 @@ const AboutSection = () => {
                 }}
               >
                 ✦ OFFICIAL AI COUNCIL OF VESIT ✦
-              </span>
-            </div>
-
-            {/* ── Main Serif Heading (Larger & impactful) ── */}
-                  fontSize: 'clamp(0.85rem, 1.1vw, 0.95rem)',
-                  letterSpacing: '0.3em',
-                  color: T.gold,
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                }}
-              >
-                ABOUT US
               </span>
             </div>
 
