@@ -13,7 +13,7 @@ import {
   Users, Database, FileText, Laptop, ExternalLink,
   ChevronLeft, ChevronRight, ImageIcon, Bot,
   Code, BookOpen, Trophy, Zap, Network, Brain,
-  Sparkles, Star, Monitor, Target, X
+  Sparkles, Star, Monitor, Target, X, ArrowDown
 } from 'lucide-react';
 
 // ─── Utility Components ────────────────────────────────────────────────────────
@@ -51,6 +51,34 @@ const SafeImg = ({ src, fallback, alt, style, className = '' }) => {
 // ─── All Events Data (enriched & preserved) ───────────────────────────────────
 const EVENTS = [
   {
+    id: 'pacverse',
+    status: 'past',
+    dateBadge: '13th & 14th August 2026',
+    monthLabel: 'AUGUST · 2026',
+    title: 'PACVERSE',
+    subtitle: 'REINFORCEMENT LEARNING WORKSHOP',
+    category: 'RL Workshop',
+    shortDesc: 'Pac-Man AI agents, Q-learning, State-Action-Reward cycles, and ε-Greedy.',
+    description: 'A two-day hands-on workshop exploring Machine Learning and Reinforcement Learning through Pac-Man. Students mastered core RL fundamentals—State, Action, Reward, and Policy Updates—and implemented Q-Learning algorithms with ε-Greedy exploration to build intelligent, self-learning AI agents.',
+    features: [
+      { icon: Bot, label: 'Pac-Man AI Agents', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Brain, label: 'Q-Learning & Q-Tables', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Target, label: 'ε-Greedy & Policy Updates', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop, label: 'Hands-on RL Lab Sessions', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Users, value: '75+', label: 'Participants' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
+      { icon: MapPin, value: 'Offline', label: 'Mode' },
+    ],
+    quote: 'State → Action → Reward — building AI that improves with every single decision.',
+    attribution: "AI Colegion Events '26",
+    images: [
+      { url: '/events/pacverse-poster.png', alt: 'PACVERSE Reinforcement Learning Workshop Poster', caption: 'Official Poster' },
+      { url: '/events/pacverse-session.jpg', alt: 'PACVERSE Hands-on Lab Session', caption: 'Workshop Lab Session' },
+    ],
+  },
+  {
     id: 'llm-council',
     status: 'past',
     dateBadge: '25th & 26th February 2026',
@@ -61,14 +89,14 @@ const EVENTS = [
     shortDesc: 'Multi-LLM synthesis, prompting, fine-tuning, and Chairman model consensus.',
     description: 'AI CoLegion organized a two-day workshop, LLM Council, on February 25–26, 2026, featuring Nidhi Salian, Soumya Naik, Shreya Dandekar, and Fahad Bhati (SE-AIDS) as speakers. The workshop introduced students to the evolution of AI, ML, Deep Learning, and Large Language Models, along with concepts such as Top-K, Top-P, hallucinations, tokenization, embeddings, prompting, fine-tuning, and temperature. Participants also explored the LLM Council architecture, where multiple LLMs independently generate and anonymously review responses before a final “Chairman” model synthesizes the best answer. With 82 registrations, including students and faculty, the session successfully combined conceptual learning with practical insights, encouraging participants to explore the growing applications of LLMs in real-world scenarios.',
     features: [
-      { icon: Brain,    label: 'LLM Council Architecture', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Bot,      label: 'Multi-LLM Consensus',      color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Network,  label: 'Prompting & Fine-Tuning',  color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Laptop,   label: 'Hands-on Labs (210 & 211)',color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Brain, label: 'LLM Council Architecture', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Bot, label: 'Multi-LLM Consensus', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Network, label: 'Prompting & Fine-Tuning', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop, label: 'Hands-on Labs (210 & 211)', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '82',     label: 'Registrations' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: Users, value: '82', label: 'Registrations' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
       { icon: MapPin, value: 'Lab 210 & 211', label: 'Venue' },
     ],
     quote: 'When LLMs think together — multiple minds, one unified verdict.',
@@ -88,15 +116,15 @@ const EVENTS = [
     shortDesc: '24-hour AI solution sprint, mentorship, and offline jury presentations.',
     description: 'This 24-hour online hackathon encouraged real-world AI solution development. Dr. Anjali Yeole delivered the opening address. After problem statements were released, teams worked intensively with mentoring support. Shortlisted teams presented offline on February 2, 2026. Results:\nPS1: Winner - Team ByteBlazers; Runner-up - Team Data Dynamo\nPS2: Winner - Team Ruby; Runner-up - Team Genesis.',
     features: [
-      { icon: Trophy,   label: '₹20,000 Prize Pool',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Bot,      label: '2 Problem Statements',  color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Network,  label: 'Expert Mentorship',     color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Code,     label: 'Offline Jury Defense',  color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Trophy, label: '₹20,000 Prize Pool', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Bot, label: '2 Problem Statements', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Network, label: 'Expert Mentorship', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Code, label: 'Offline Jury Defense', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '₹20,000', label: 'Prize Pool' },
-      { icon: Clock,  value: '24 Hours', label: 'Duration' },
-      { icon: MapPin, value: 'Hybrid',  label: 'Mode' },
+      { icon: Users, value: '₹20,000', label: 'Prize Pool' },
+      { icon: Clock, value: '24 Hours', label: 'Duration' },
+      { icon: MapPin, value: 'Hybrid', label: 'Mode' },
     ],
     quote: 'From midnight ideation to final jury defense — defining the future with code.',
     attribution: "AI Colegion Events '26",
@@ -116,14 +144,14 @@ const EVENTS = [
     shortDesc: 'Panel discussion on CP, hackathons, open-source, placements, and startups.',
     description: 'Held on September 25, 2025, the event featured an interactive panel with final-year students Ayush Bangar, Chinmay Chaudhari, Anushka Shahane, and Mayur Jadhav. They shared insights on competitive programming, hackathons, open source, placements, and entrepreneurship, offering practical guidance on career growth, academics, and opportunities.',
     features: [
-      { icon: Users,    label: 'Senior Panel Discussion', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Trophy,   label: 'Hackathons & CP',        color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Code,     label: 'Open Source & Dev',       color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Target,   label: 'Placements & Startups',   color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Users, label: 'Senior Panel Discussion', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Trophy, label: 'Hackathons & CP', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Code, label: 'Open Source & Dev', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Target, label: 'Placements & Startups', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '180+',    label: 'Students' },
-      { icon: Clock,  value: '12:30 PM', label: 'Time' },
+      { icon: Users, value: '180+', label: 'Students' },
+      { icon: Clock, value: '12:30 PM', label: 'Time' },
       { icon: MapPin, value: 'Auditorium', label: 'Venue' },
     ],
     quote: 'Real stories, real roadmaps — learning directly from those who walked the path before us.',
@@ -144,14 +172,14 @@ const EVENTS = [
     shortDesc: 'Agentic RAG, vector databases, and real-world memory pipelines.',
     description: 'A hands-on workshop on Agentic RAG where participants explored RAG concepts, embeddings, vector databases, and built real-world projects with PDF loaders, retrievers, live chat systems, and collaborative AI agents for complex tasks.',
     features: [
-      { icon: Laptop,   label: 'Hands-on Learning',      color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Users,    label: 'AI Agents & RAG',         color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Database, label: 'Real-world Projects',     color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop, label: 'Hands-on Learning', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Users, label: 'AI Agents & RAG', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Database, label: 'Real-world Projects', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
       { icon: FileText, label: 'PDF Loaders & Retrieval', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '215+',   label: 'Participants' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: Users, value: '215+', label: 'Participants' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
       { icon: MapPin, value: 'Online', label: 'Mode' },
     ],
     quote: 'From documents to intelligent conversations — building memory for AI.',
@@ -159,34 +187,6 @@ const EVENTS = [
     images: [
       { url: '/events/mind-mesh-poster.png', fallback: 'https://images.unsplash.com/photo-1677442136019-21780ecad979?w=1200&auto=format&fit=crop&q=80', alt: 'Mind Mesh Poster', caption: 'Official Poster' },
       { url: '/events/mind-mesh-photo.png', fallback: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop&q=80', alt: 'Live Session', caption: 'Live Session' },
-    ],
-  },
-  {
-    id: 'pacverse',
-    status: 'past',
-    dateBadge: '13th & 14th August 2025',
-    monthLabel: 'AUGUST · 2025',
-    title: 'PACVERSE',
-    subtitle: 'REINFORCEMENT LEARNING WORKSHOP',
-    category: 'RL Workshop',
-    shortDesc: 'Pac-Man AI agents, Q-learning, State-Action-Reward cycles, and ε-Greedy.',
-    description: 'A two-day hands-on workshop exploring Machine Learning and Reinforcement Learning through Pac-Man. Students mastered core RL fundamentals—State, Action, Reward, and Policy Updates—and implemented Q-Learning algorithms with ε-Greedy exploration to build intelligent, self-learning AI agents.',
-    features: [
-      { icon: Bot,      label: 'Pac-Man AI Agents',        color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Brain,    label: 'Q-Learning & Q-Tables',     color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Target,   label: 'ε-Greedy & Policy Updates', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Laptop,   label: 'Hands-on RL Lab Sessions',  color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
-    ],
-    stats: [
-      { icon: Users,  value: '75+',    label: 'Participants' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
-      { icon: MapPin, value: 'Offline', label: 'Mode' },
-    ],
-    quote: 'State → Action → Reward — building AI that improves with every single decision.',
-    attribution: "AI Colegion Events '25",
-    images: [
-      { url: '/events/pacverse-poster.png', alt: 'PACVERSE Reinforcement Learning Workshop Poster', caption: 'Official Poster' },
-      { url: '/events/pacverse-session.jpg', alt: 'PACVERSE Hands-on Lab Session', caption: 'Workshop Lab Session' },
     ],
   },
   {
@@ -200,15 +200,15 @@ const EVENTS = [
     shortDesc: 'CNNs, PyTorch, transfer learning, and official certification.',
     description: 'Held with the AI & DS Department, this NVIDIA-certified workshop for TE AI & DS students covered deep learning concepts, CNNs, PyTorch, transfer learning, and NLP. Students built a hands-on fruit classification project and earned recognized certification.',
     features: [
-      { icon: Brain,    label: 'Deep Learning',     color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Network,  label: 'CNNs & PyTorch',    color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Zap,      label: 'Transfer Learning', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: BookOpen, label: 'NLP Foundations',   color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Brain, label: 'Deep Learning', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Network, label: 'CNNs & PyTorch', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Zap, label: 'Transfer Learning', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: BookOpen, label: 'NLP Foundations', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '60+',    label: 'Students' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
-      { icon: MapPin, value: 'Lab',    label: 'Mode' },
+      { icon: Users, value: '60+', label: 'Students' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
+      { icon: MapPin, value: 'Lab', label: 'Mode' },
     ],
     quote: 'From pixels to predictions — mastering the art of deep learning with NVIDIA.',
     attribution: "AI Colegion × NVIDIA '25",
@@ -228,14 +228,14 @@ const EVENTS = [
     shortDesc: 'Avatar AI systems, ERP bots, prototype sprints, and jury rounds.',
     description: 'An AI/ML hackathon with two advanced tracks: The AI Entity Awakens — real-time voice, text, and avatar interaction — and The AI Sentinel of Knowledge — ERP-integrated intelligent knowledge bots. Teams competed across abstract, prototype, and jury presentation rounds.',
     features: [
-      { icon: Trophy,   label: 'Competitive Track',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Bot,      label: 'Avatar AI Systems',    color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Network,  label: 'ERP Bot Integration',  color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Code,     label: 'Prototype to Deploy',  color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Trophy, label: 'Competitive Track', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Bot, label: 'Avatar AI Systems', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Network, label: 'ERP Bot Integration', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Code, label: 'Prototype to Deploy', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '80+',    label: 'Teams' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: Users, value: '80+', label: 'Teams' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
       { icon: MapPin, value: 'Offline', label: 'Mode' },
     ],
     quote: 'Build it, break it, iterate — the spirit of Hack-AI-Thon lives in every commit.',
@@ -256,14 +256,14 @@ const EVENTS = [
     shortDesc: 'Mobile app UI/UX design, Supabase backend, and full-stack deploy.',
     description: 'A two-day mobile app development workshop covering Flutter UI/UX design and Supabase backend integration. Students built a fully functional expense tracker from scratch, learning the complete process from design to deployment of scalable mobile apps.',
     features: [
-      { icon: Monitor,  label: 'Flutter UI/UX',     color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Database, label: 'Supabase Backend',  color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Zap,      label: 'Mobile App Build',  color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Code,     label: 'Full-Stack Deploy', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Monitor, label: 'Flutter UI/UX', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Database, label: 'Supabase Backend', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Zap, label: 'Mobile App Build', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Code, label: 'Full-Stack Deploy', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '70+',    label: 'Participants' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: Users, value: '70+', label: 'Participants' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
       { icon: MapPin, value: 'Hybrid', label: 'Mode' },
     ],
     quote: 'From idea to app in two days — the power of modern mobile development stacks.',
@@ -284,14 +284,14 @@ const EVENTS = [
     shortDesc: 'Machine learning fundamentals, regression, clustering, and certs.',
     description: "A two-day Machine Learning workshop covering Regression, Classification, and Clustering through hands-on projects: laptop price prediction and a Spotify song recommender. Beginner-friendly, certified sessions that built confidence in building and deploying ML models.",
     features: [
-      { icon: Brain,  label: 'ML Fundamentals',   color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Brain, label: 'ML Fundamentals', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
       { icon: Target, label: 'Regression & Class.', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Zap,    label: 'Clustering Methods', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Star,   label: 'Certified Completion', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Zap, label: 'Clustering Methods', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Star, label: 'Certified Completion', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '100+',   label: 'Participants' },
-      { icon: Clock,  value: '2 Days', label: 'Duration' },
+      { icon: Users, value: '100+', label: 'Participants' },
+      { icon: Clock, value: '2 Days', label: 'Duration' },
       { icon: MapPin, value: 'Online', label: 'Mode' },
     ],
     quote: 'Machine learning begins with asking the right questions — Winter School taught us how.',
@@ -312,15 +312,15 @@ const EVENTS = [
     shortDesc: 'Competitive problem-solving arena and HackerRank challenges.',
     description: 'A competitive DSA coding contest on HackerRank for AI & DS students, strengthening problem-solving, DSA fundamentals, and interview preparation. Easy-to-medium challenges in a competitive arena, with Certificates of Achievement for top performers.',
     features: [
-      { icon: Code,    label: 'DSA Challenges',    color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Trophy,  label: 'Competitive Arena', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Zap,     label: 'HackerRank',        color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Star,    label: 'Certifications',    color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Code, label: 'DSA Challenges', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Trophy, label: 'Competitive Arena', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Zap, label: 'HackerRank', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Star, label: 'Certifications', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '120+',    label: 'Participants' },
-      { icon: Clock,  value: '3 Hours', label: 'Duration' },
-      { icon: MapPin, value: 'Online',  label: 'Mode' },
+      { icon: Users, value: '120+', label: 'Participants' },
+      { icon: Clock, value: '3 Hours', label: 'Duration' },
+      { icon: MapPin, value: 'Online', label: 'Mode' },
     ],
     quote: 'Code sharp, think sharper — every problem solved is a skill unlocked.',
     attribution: "AI Colegion Events '25",
@@ -340,14 +340,14 @@ const EVENTS = [
     shortDesc: 'Crew AI, multi-LLM workflows, and practical agent deployment.',
     description: "Participants explored AI agent fundamentals, Crew AI, and how agents differ from conversational AI. Through hands-on projects with multiple LLMs and tools, attendees gained practical experience building real-world AI agent pipelines and applications.",
     features: [
-      { icon: Bot,     label: 'AI Agent Design',  color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
-      { icon: Network, label: 'Crew AI Systems',  color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Brain,   label: 'Multi-LLM Build',  color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Zap,     label: 'Real-world Deploy', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Bot, label: 'AI Agent Design', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Network, label: 'Crew AI Systems', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Brain, label: 'Multi-LLM Build', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Zap, label: 'Real-world Deploy', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '80+',   label: 'Participants' },
-      { icon: Clock,  value: '1 Day', label: 'Duration' },
+      { icon: Users, value: '80+', label: 'Participants' },
+      { icon: Clock, value: '1 Day', label: 'Duration' },
       { icon: MapPin, value: 'Online', label: 'Mode' },
     ],
     quote: 'Virtual minds, real impact — AI agents are not the future, they are the now.',
@@ -368,14 +368,14 @@ const EVENTS = [
     shortDesc: 'GSoC, GATE, placement roadmaps, and resume strategies.',
     description: 'An interactive guidance session with final-year speakers sharing career paths: GSoC, GATE, and placements. Participants gained resume strategies, portfolio building tips, and interview preparation through a highly engaging Q&A with senior students and alumni.',
     features: [
-      { icon: Target,   label: 'Career Roadmaps',  color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Target, label: 'Career Roadmaps', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
       { icon: BookOpen, label: 'GSoC & GATE Paths', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
-      { icon: Star,     label: 'Portfolio Building', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
-      { icon: Users,    label: 'Peer Networking',   color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+      { icon: Star, label: 'Portfolio Building', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Users, label: 'Peer Networking', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
     ],
     stats: [
-      { icon: Users,  value: '150+',    label: 'Participants' },
-      { icon: Clock,  value: '3 Hours', label: 'Duration' },
+      { icon: Users, value: '150+', label: 'Participants' },
+      { icon: Clock, value: '3 Hours', label: 'Duration' },
       { icon: MapPin, value: 'Offline', label: 'Mode' },
     ],
     quote: 'Success leaves clues — every story shared here is a map for those who follow.',
@@ -453,10 +453,10 @@ const EventDetailModal = ({ event, onClose }) => {
             className="overflow-y-auto no-scrollbar p-6 sm:p-10 lg:p-14 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            
+
             {/* ── LEFT COLUMN (50% on desktop): Event Information & Editorial Details ── */}
             <div className="lg:col-span-6 flex flex-col gap-7 sm:gap-9 justify-center items-center text-center pr-0 lg:pr-4">
-              
+
 
               {/* Title & Subtitle with Date */}
               <div className="flex flex-col items-center text-center">
@@ -501,9 +501,8 @@ const EventDetailModal = ({ event, onClose }) => {
                 {event.stats.map(({ value, label }, idx) => (
                   <div
                     key={label}
-                    className={`flex-1 text-center ${
-                      idx < event.stats.length - 1 ? 'border-r border-white/[0.08]' : ''
-                    }`}
+                    className={`flex-1 text-center ${idx < event.stats.length - 1 ? 'border-r border-white/[0.08]' : ''
+                      }`}
                   >
                     <p className="text-lg sm:text-xl font-bold text-white tracking-tight mb-0.5">{value}</p>
                     <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8E877F]">{label}</p>
@@ -563,7 +562,7 @@ const EventDetailModal = ({ event, onClose }) => {
                           {currentImage.caption}
                         </span>
                       )}
-                      
+
                       {/* Small Dot Navigator */}
                       <div className="flex items-center gap-1.5 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-md">
                         {images.map((_, i) => (
@@ -573,11 +572,10 @@ const EventDetailModal = ({ event, onClose }) => {
                               e.stopPropagation();
                               setActiveImgIdx(i);
                             }}
-                            className={`transition-all duration-300 rounded-full cursor-pointer ${
-                              i === activeImgIdx
-                                ? 'w-5 h-1.5 bg-[#F59E0B]'
-                                : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
-                            }`}
+                            className={`transition-all duration-300 rounded-full cursor-pointer ${i === activeImgIdx
+                              ? 'w-5 h-1.5 bg-[#F59E0B]'
+                              : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
+                              }`}
                             aria-label={`Go to photo ${i + 1}`}
                           />
                         ))}
@@ -700,7 +698,7 @@ export default function EventsDashboardPage() {
         >
           {/* Two-column editorial layout */}
           <div className="editorial-showcase-grid">
-            
+
             {/* ── Left Column: Editorial Introduction ────────────────────────── */}
             <div className="editorial-left-col">
               {/* Large Headline */}
@@ -748,7 +746,7 @@ export default function EventsDashboardPage() {
                 </AnimatePresence>
               </div>
 
-              {/* Primary Action Button: "View More" -> Opens In-Depth Popup */}
+              {/* Primary Action Buttons */}
               <div className="editorial-cta-wrap">
                 <button
                   onClick={() => setSelectedEvent(activeEvent)}
@@ -756,6 +754,14 @@ export default function EventsDashboardPage() {
                   aria-label={`View details for ${activeEvent.title}`}
                 >
                   <span>View More</span>
+                  <ArrowRight size={16} />
+                </button>
+
+                <button
+                  className="editorial-btn-gallery"
+                  aria-label="View Events Gallery"
+                >
+                  <span>View Events Gallery</span>
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -832,17 +838,16 @@ export default function EventsDashboardPage() {
                           setActiveIdx(idx);
                         }
                       }}
-                      className={`carousel-card-layer ${
-                        isActive
-                          ? 'layer-active'
-                          : isPrev
+                      className={`carousel-card-layer ${isActive
+                        ? 'layer-active'
+                        : isPrev
                           ? 'layer-prev'
                           : isNext
-                          ? 'layer-next'
-                          : isFarPrev
-                          ? 'layer-far-prev'
-                          : 'layer-far-next'
-                      }`}
+                            ? 'layer-next'
+                            : isFarPrev
+                              ? 'layer-far-prev'
+                              : 'layer-far-next'
+                        }`}
                     >
                       <div className="carousel-card-inner">
                         {/* Event poster / photo */}
@@ -907,34 +912,46 @@ export default function EventsDashboardPage() {
           </h2>
         </div>
 
-        {/* Timeline Cards Grid (Matches Reference Layout: ArrowUpRight + Name + Icon) */}
+        {/* Timeline Cards Grid — Clean Editorial Gallery Showcase */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 lg:gap-10">
           {EVENTS.map((evt) => (
             <div
               key={evt.id}
               onClick={() => setSelectedEvent(evt)}
-              className="group flex flex-col items-center p-6 sm:p-7 pb-8 sm:pb-9 rounded-[30px] bg-[#0E0F13]/80 hover:bg-[#14151C]/95 border border-white/[0.07] hover:border-[#C9A96E]/50 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.4)] cursor-pointer"
+              className="group relative flex flex-col justify-between rounded-[28px] bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)] cursor-pointer p-6 sm:p-7 pb-6 sm:pb-7"
             >
-              {/* 1. Top Image Banner with Clear Bottom Margin */}
-              <div className="relative w-full h-[215px] sm:h-[235px] rounded-[22px] overflow-hidden bg-black/40 border border-white/[0.05] flex items-center justify-center mb-7 sm:mb-8">
+              {/* Poster Container with Ambient Color Backdrop + Full Uncut Poster */}
+              <div className="relative w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-[#060709] border border-white/[0.06] flex items-center justify-center mb-6 group-hover:border-[#C9A96E]/30 transition-colors">
+
+                {/* 1. Ambient Background Blur Layer */}
+                <SafeImg
+                  src={evt.images[0]?.url}
+                  fallback={evt.images[0]?.fallback}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-125 select-none pointer-events-none"
+                />
+
+                {/* Subtle gradient vignette over ambient blur */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50 z-0 pointer-events-none" />
+
+                {/* 2. Foreground Crisp Poster Image (Full Uncut Display) */}
                 <SafeImg
                   src={evt.images[0]?.url}
                   fallback={evt.images[0]?.fallback}
                   alt={evt.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="relative z-10 max-w-full max-h-full object-contain p-1 rounded-xl group-hover:scale-[1.03] transition-transform duration-500 drop-shadow-xl"
                 />
               </div>
 
-              {/* 2. Name Row — Clean & Centered */}
-              <div className="w-full flex items-center justify-between px-3 sm:px-4">
-                <ArrowUpRight
-                  size={22}
-                  className="text-[#94A3B8] opacity-70 group-hover:text-[#FBBF24] group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
-                />
-                <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF] tracking-tight group-hover:text-[#FBBF24] transition-colors text-center px-2 flex-1">
+              {/* Clean & Spacious Title Bar with Ample Breathing Room */}
+              <div className="w-full flex items-center justify-between px-2 pt-1 pb-1">
+                <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight group-hover:text-[#FBBF24] transition-colors leading-snug pr-4">
                   {evt.title}
                 </h3>
-                <div className="w-[22px]" aria-hidden="true" />
+
+                <div className="w-10 h-10 rounded-full bg-white/[0.06] group-hover:bg-[#FBBF24] text-[#94A3B8] group-hover:text-black flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0 shadow-md">
+                  <ArrowUpRight size={19} />
+                </div>
               </div>
             </div>
           ))}
@@ -1064,6 +1081,10 @@ export default function EventsDashboardPage() {
 
         .editorial-cta-wrap {
           margin-bottom: 28px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
         }
 
         .editorial-btn-explore {
@@ -1087,6 +1108,31 @@ export default function EventsDashboardPage() {
           background: #FAF3EC;
           transform: translateY(-2px);
           box-shadow: 0 8px 30px rgba(239, 224, 208, 0.35);
+        }
+
+        .editorial-btn-gallery {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 13px 26px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.07);
+          color: #EDE8E1;
+          font-size: 0.875rem;
+          font-weight: 700;
+          letter-spacing: 0.01em;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          cursor: pointer;
+          backdrop-filter: blur(12px);
+          transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .editorial-btn-gallery:hover {
+          background: rgba(255, 255, 255, 0.15);
+          border-color: rgba(232, 189, 140, 0.55);
+          color: #FFFFFF;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
         }
 
         .editorial-bottom-nav {
