@@ -173,6 +173,17 @@ export const councilData = {
         }
       ),
       member(
+        'Unnati Rane',
+        'Treasurer',
+        'CORE TEAM',
+        '/memberphotos/unnati.png',
+        {
+          instagram: 'https://www.instagram.com/unnatiiiii._?igsh=ZzMwMHd6cnBudzJp',
+          github: 'https://github.com/UnnatiRane12',
+          linkedin: 'https://www.linkedin.com/in/unnati-rane-1aaaa6276?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        }
+      ),
+      member(
         'Puneet Dhongade',
         'Sr. Technical Officer',
         'TECH TEAM',
@@ -233,17 +244,6 @@ export const councilData = {
         {
           instagram: 'https://www.instagram.com/shriya__narvekar/',
           linkedin: 'https://www.linkedin.com/in/shriyanarvekar/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BuVP2cQUfRp6kADHRbyUL0A%3D%3D',
-        }
-      ),
-      member(
-        'Unnati Rane',
-        'Treasurer',
-        'TREASURER',
-        '/memberphotos/unnati.png',
-        {
-          instagram: 'https://www.instagram.com/unnatiiiii._?igsh=ZzMwMHd6cnBudzJp',
-          github: 'https://github.com/UnnatiRane12',
-          linkedin: 'https://www.linkedin.com/in/unnati-rane-1aaaa6276?utm_source=share_via&utm_content=profile&utm_medium=member_android',
         }
       ),
       member(
@@ -438,5 +438,4 @@ export const TEAM_FILTERS = [
   { key: 'GRAPHICS TEAM', label: 'Graphics Team' },
   { key: 'PR TEAM',       label: 'PR Team' },
   { key: 'EDITOR',        label: 'Editor' },
-  { key: 'TREASURER',     label: 'Treasurer' },
 ];
