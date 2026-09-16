@@ -8,7 +8,7 @@ import StudentCard from './StudentCard';
 
 // Stagger step between cards (ms)
 const STAGGER = 50;
-const TEAM_ORDER = ['CORE TEAM', 'TECH TEAM', 'GRAPHICS TEAM', 'PR TEAM', 'EDITOR', 'TREASURER'];
+const TEAM_ORDER = ['CORE TEAM', 'TECH TEAM', 'GRAPHICS TEAM', 'PR TEAM', 'EDITOR'];
 
 // ─────────────────────────────────────────────────────────────────────────────
 const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil = false }) => {
@@ -154,10 +154,9 @@ const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil 
     const techBlock = grouped.find((g) => g.teamKey === 'TECH TEAM');
     const prBlock = grouped.find((g) => g.teamKey === 'PR TEAM');
     const graphicsBlock = grouped.find((g) => g.teamKey === 'GRAPHICS TEAM');
-    const treasurerBlock = grouped.find((g) => g.teamKey === 'TREASURER');
     const editorBlock = grouped.find((g) => g.teamKey === 'EDITOR');
 
-    const pairedKeys = new Set(['CORE TEAM', 'TECH TEAM', 'PR TEAM', 'GRAPHICS TEAM', 'TREASURER', 'EDITOR']);
+    const pairedKeys = new Set(['CORE TEAM', 'TECH TEAM', 'PR TEAM', 'GRAPHICS TEAM', 'EDITOR']);
     const remainingGrouped = grouped.filter((g) => !pairedKeys.has(g.teamKey));
 
     return (
@@ -173,18 +172,11 @@ const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil 
           </div>
         )}
 
-        {/* Row 3: Graphics Team (Left) & Treasurer + Editor (Right) */}
-        {(graphicsBlock || treasurerBlock || editorBlock) && (
+        {/* Row 3: Graphics Team (Left) & Editor (Right) */}
+        {(graphicsBlock || editorBlock) && (
           <div className="cp-category-row">
             <div className="cp-category-cell">{graphicsBlock && renderCategoryBlock(graphicsBlock)}</div>
-            <div className="cp-category-cell">
-              {(treasurerBlock || editorBlock) && (
-                <div className="cp-sub-category-row">
-                  {treasurerBlock && renderCategoryBlock(treasurerBlock)}
-                  {editorBlock && renderCategoryBlock(editorBlock)}
-                </div>
-              )}
-            </div>
+            <div className="cp-category-cell">{editorBlock && renderCategoryBlock(editorBlock)}</div>
           </div>
         )}
 
