@@ -333,16 +333,35 @@ a.ft-contact-item:hover {
 @media (max-width: 640px) {
   .ft-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .ft-container {
-    padding: 48px 20px 24px;
+    padding: 44px 16px 24px;
+  }
+
+  .ft-subtext {
+    max-width: 100%;
+  }
+
+  .ft-earth-glow {
+    width: 320px;
+    right: -40px;
+  }
+
+  .ft-earth-line {
+    width: 360px;
   }
 
   .ft-bottom-bar {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ft-container {
+    padding: 36px 12px 20px;
   }
 }

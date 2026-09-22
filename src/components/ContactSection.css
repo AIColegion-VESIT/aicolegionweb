@@ -468,28 +468,77 @@
 
   .cs-map-card {
     min-height: 380px;
+    height: 380px;
   }
 }
 
 @media (max-width: 640px) {
   .cs-contact-wrapper {
-    padding: 88px 16px 20px;
+    padding: 85px 16px 20px;
+  }
+
+  .cs-header-block {
+    margin-bottom: 24px;
+  }
+
+  .cs-headline {
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
   }
 
   .cs-form-card {
-    padding: 24px 20px 20px;
+    padding: 24px 16px 20px;
+  }
+
+  .cs-form-input {
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+
+  .cs-form-textarea {
+    min-height: 90px;
+    font-size: 0.9rem;
+  }
+
+  .cs-submit-btn {
+    min-height: 48px;
+    font-size: 0.84rem;
+  }
+
+  .cs-map-card {
+    min-height: 320px;
+    height: 320px;
   }
 
   .cs-map-overlay-badge {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 12px 14px;
   }
 
   .cs-map-cta-btn {
-    align-self: flex-end;
+    align-self: flex-start;
+  }
+
+  .cs-social-pills-row {
+    gap: 8px;
+  }
+
+  .cs-social-pill {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cs-contact-wrapper {
+    padding: 80px 12px 16px;
+  }
+
+  .cs-form-card {
+    padding: 20px 12px 16px;
   }
 }

@@ -227,9 +227,18 @@ const AboutSection = () => {
         }
         @media (max-width: 768px) {
           .about-hero-section {
-            padding-top: 110px !important;
+            padding-top: 100px !important;
             padding-bottom: 48px !important;
             min-height: auto !important;
+          }
+          .about-content-container {
+            padding: 0 16px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .about-hero-section {
+            padding-top: 90px !important;
+            padding-bottom: 36px !important;
           }
         }
       `}</style>

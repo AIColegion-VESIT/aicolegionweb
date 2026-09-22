@@ -39,6 +39,7 @@ const Navbar = () => {
         transform: 'translateX(-50%)',
         zIndex: 1000,
         width: 'max-content',
+        maxWidth: 'calc(100vw - 20px)',
         pointerEvents: 'auto',
       }}
       aria-label="Site Navigation"

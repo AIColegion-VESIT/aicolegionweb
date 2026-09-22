@@ -795,6 +795,9 @@
 /* ══════════════════════════════════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1100px) {
   .council-page .cp-members-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -803,16 +806,60 @@
 
 @media (max-width: 768px) {
   .council-page .cp-container {
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .council-page .cp-hero {
-    padding: 110px 0 56px;
+    padding: 95px 0 36px;
+  }
+
+  .council-page .cp-hero .cp-container {
+    padding-left: 16px;
+  }
+
+  .council-page .cp-year-bar-centered {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .council-page .cp-year-rail {
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 4px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .council-page .cp-category-row,
+  .council-page .cp-sub-category-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .council-page .cp-lead-members-row,
+  .council-page .cp-head-members-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .council-page .cp-lead-members-row .cp-card,
+  .council-page .cp-head-members-row .cp-card {
+    width: min(260px, 100%);
   }
 
   .council-page .cp-members-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .council-page .cp-members-grid .cp-card {
+    width: calc(50% - 10px);
+    max-width: 190px;
+    min-width: 135px;
   }
 
   .council-page .cp-controls-row {
@@ -821,27 +868,39 @@
     gap: 16px;
   }
 
+  .council-page .cp-academic-rail {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .council-page .cp-filter-group {
     align-items: flex-start;
+    width: 100%;
   }
 
   .council-page .cp-filter-rail {
     justify-content: flex-start;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .council-page .cp-photo-frame {
     aspect-ratio: 16 / 9;
+    border-radius: 8px;
   }
 }
 
-@media (max-width: 480px) {
-  .council-page .cp-members-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+@media (max-width: 380px) {
+  .council-page .cp-members-grid .cp-card {
+    width: min(240px, 100%);
+    max-width: 240px;
   }
 
   .council-page .cp-year-btn {
-    padding: 8px 16px;
-    font-size: 0.73rem;
+    padding: 8px 14px;
+    font-size: 0.72rem;
   }
 }

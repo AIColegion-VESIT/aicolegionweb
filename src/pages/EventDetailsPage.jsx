@@ -73,7 +73,7 @@ const EventDetailsPage = () => {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'flex-end',
-              padding: '40px',
+              padding: 'clamp(16px, 5vw, 40px)',
             }}
           >
             <div ref={headingRef} style={{ maxWidth: '800px' }}>
@@ -153,7 +153,7 @@ const EventDetailsPage = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               gap: '48px',
               alignItems: 'start',
             }}

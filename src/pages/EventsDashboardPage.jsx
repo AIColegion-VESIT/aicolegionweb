@@ -1479,6 +1479,25 @@ export default function EventsDashboardPage() {
             transform: translateX(45px) scale(0.86);
           }
         }
+
+        @media (max-width: 360px) {
+          .carousel-3d-stage {
+            height: 320px;
+          }
+
+          .carousel-card-layer {
+            width: 205px;
+            height: 300px;
+          }
+
+          .layer-prev {
+            transform: translateX(-32px) scale(0.84);
+          }
+
+          .layer-next {
+            transform: translateX(32px) scale(0.84);
+          }
+        }
       `}</style>
 
       <Footer />

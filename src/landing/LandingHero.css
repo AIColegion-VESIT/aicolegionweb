@@ -406,41 +406,182 @@
 }
 
 @media (max-width: 768px) {
+  /* ── 2. Hero Height & Solid Background Sheet ── */
+  .landing-hero-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: clamp(680px, 92vh, 780px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--landing-bg-dark);
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  }
+
   .landing-header-bar {
-    padding: 16px 16px 0;
+    padding: 12px 16px 0;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
   }
 
-  .landing-hero-content-wrapper {
-    margin: 0 auto;
-    padding: 95px 16px 20px;
-    transform: none;
+  .landing-nav-pill {
+    max-width: calc(100vw - 24px);
+    padding: 4px 6px;
+    gap: 2px;
   }
 
-  .hero-micro-tagline {
-    font-size: 0.64rem;
-    letter-spacing: 0.2em;
+  .landing-nav-item {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  .landing-nav-pill.scrolled .landing-nav-item {
+    padding: 5px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* ── 3. Content Positioning & Spacing ── */
+  /* navbar -> logo: ~35-40px */
+  .landing-hero-content-wrapper {
+    margin: 0 auto;
+    padding: 72px 16px 20px;
+    transform: none;
+    max-width: 100%;
+  }
+
+  /* logo -> heading: ~28-32px */
+  .hero-center-logo-wrapper {
+    margin-bottom: 28px;
+  }
+
+  /* ── 4. Hero Heading Composition ── */
+  .hero-editorial-headline {
+    margin-bottom: 0;
   }
 
   .headline-part-1,
   .headline-part-2,
   .headline-part-3 {
-    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    font-size: clamp(2.0rem, 8vw, 2.5rem);
+    line-height: 1.08;
   }
 
+  /* heading -> divider: ~16-20px */
+  .hero-vertical-divider {
+    height: 18px;
+    margin: 16px 0 18px;
+  }
+
+  /* ── 5. Description ── */
+  /* divider -> description: ~18-22px | description -> CTA: ~24px */
   .hero-description {
     font-size: 0.88rem;
-    margin-bottom: 24px;
+    line-height: 1.6;
+    margin-bottom: 26px;
+    max-width: min(340px, 88vw);
+    text-align: center;
   }
 
+  /* ── 6. CTA Hierarchy ── */
+  /* 390px and above: 1 row */
   .hero-cta-group {
-    flex-direction: flex-row;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
     gap: 16px;
+    flex-wrap: nowrap;
+  }
+
+  .landing-btn-primary-gradient {
+    padding: 12px 26px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .landing-btn-secondary-underline {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  /* ── 1. Gold Particle Wave at Bottom of Hero ── */
+  .hero-waves-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    max-height: 180px;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-nav-pill {
+    max-width: calc(100vw - 16px);
+    padding: 3px 4px;
+  }
+
+  .landing-nav-item {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  .landing-nav-pill.scrolled .landing-nav-item {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+  }
+
+  .landing-hero-content-wrapper {
+    padding: 68px 14px 16px;
+  }
+
+  .headline-part-1,
+  .headline-part-2,
+  .headline-part-3 {
+    font-size: clamp(1.85rem, 8.2vw, 2.3rem);
   }
 
   .hero-waves-layer {
-    height: 35vh;
+    height: 125px;
+  }
+}
+
+@media (max-width: 375px) {
+  .landing-hero-section {
+    min-height: clamp(660px, 95vh, 720px);
+  }
+
+  .landing-nav-item {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+
+  /* Stack CTAs naturally at <=375px without making buttons tiny or full-width */
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .landing-btn-primary-gradient,
+  .landing-btn-secondary-underline {
+    font-size: 0.76rem;
   }
 }

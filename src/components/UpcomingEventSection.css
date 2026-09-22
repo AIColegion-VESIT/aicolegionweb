@@ -473,7 +473,7 @@
 @media (max-width: 960px) {
   .ue-top-showcase {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
     margin-bottom: 48px;
   }
 
@@ -482,7 +482,16 @@
   }
 
   .ue-poster-card {
-    max-width: 380px;
+    max-width: 320px;
+    max-height: 420px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .ue-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
   }
 
   .ue-pillars-grid {
@@ -493,22 +502,40 @@
 
 @media (max-width: 640px) {
   .ue-section {
-    padding: 56px 0 80px;
+    padding: 56px 0 64px;
   }
 
   .ue-container {
-    padding: 0 20px;
+    padding: 0 16px;
+  }
+
+  .ue-poster-card {
+    max-width: 270px;
+    max-height: 350px;
+  }
+
+  .ue-headline {
+    font-size: clamp(2.0rem, 7vw, 2.8rem);
   }
 
   .ue-actions-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .ue-btn-primary,
   .ue-btn-secondary {
     justify-content: center;
     width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 380px) {
+  .ue-poster-card {
+    max-width: 240px;
+    max-height: 310px;
   }
 }
 
