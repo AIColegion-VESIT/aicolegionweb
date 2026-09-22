@@ -62,6 +62,7 @@ const AboutSection = () => {
             display: 'flex',
             gap: 'clamp(16px, 2.5vw, 28px)',
             alignItems: 'flex-start',
+            maxWidth: '780px',
             position: 'relative',
             width: '100%',
           }}

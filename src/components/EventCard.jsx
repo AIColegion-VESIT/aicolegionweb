@@ -26,9 +26,13 @@ const EventCard = ({ event }) => {
       <div
         style={{
           position: 'relative',
-          height: '190px',
+          height: '240px',
           overflow: 'hidden',
-          background: 'var(--bg-tertiary)',
+          background: '#07080A',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '8px',
         }}
       >
         <img
@@ -37,7 +41,8 @@ const EventCard = ({ event }) => {
           style={{
             width: '100%',
             height: '100%',
-            objectFit: 'cover',
+            objectFit: 'contain',
+            borderRadius: '6px',
             transition: 'transform 0.5s ease',
           }}
           loading="lazy"
