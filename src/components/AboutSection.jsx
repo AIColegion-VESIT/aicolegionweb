@@ -1,12 +1,12 @@
 // src/components/AboutSection.jsx
-// About Section — luxury editorial design: near-black bg, warm gold, cream serif typography
+// About Section — luxury editorial design with Generative Branching Tree Canvas on the right side
 
 import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { siteConfig } from '../data/siteConfig';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-
+import GenerativeTreeCanvas from './GenerativeTreeCanvas';
 
 /* ─── Design tokens matching luxury editorial theme ─── */
 const T = {
@@ -21,6 +21,7 @@ const T = {
 
 const AboutSection = () => {
   const leftRef = useScrollAnimation({ y: 28, duration: 0.9 });
+  const rightRef = useScrollAnimation({ y: 28, duration: 0.9, delay: 0.15 });
 
   return (
     <section
@@ -33,43 +34,45 @@ const AboutSection = () => {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 'clamp(60px, 8vw, 90px) 0 clamp(48px, 6vw, 80px)',
+        padding: 'clamp(80px, 10vw, 120px) 0 clamp(48px, 6vw, 80px)',
         position: 'relative',
         overflow: 'hidden',
       }}
       aria-label="About AI CoLegion"
     >
-      {/* Main Content */}
+      {/* Main Content Container */}
       <div
         style={{
           flex: 1,
-          display: 'flex',
-          justifyContent: 'flex-start',
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
+          gap: 'clamp(32px, 5vw, 64px)',
           alignItems: 'center',
-          maxWidth: '1200px',
+          maxWidth: '1240px',
           width: '100%',
-          padding: '0 clamp(16px, 3.5vw, 40px)',
+          padding: '0 clamp(20px, 4vw, 48px)',
           margin: '0 auto',
         }}
-        className="about-content-container"
+        className="about-grid-container"
       >
-        {/* Content - Typography & CTA */}
+        {/* Left Content - Typography & CTA */}
         <div
           ref={leftRef}
           style={{
             display: 'flex',
-            gap: 'clamp(18px, 3vw, 32px)',
+            gap: 'clamp(16px, 2.5vw, 28px)',
             alignItems: 'flex-start',
             maxWidth: '780px',
             position: 'relative',
+            width: '100%',
           }}
         >
-          {/* Subtle dark radial backdrop behind left text area for crisp contrast over animated lines */}
+          {/* Subtle dark radial backdrop */}
           <div
             style={{
               position: 'absolute',
               inset: '-20px -30px',
-              background: 'radial-gradient(ellipse at 20% 50%, rgba(10, 8, 7, 0.72) 0%, rgba(10, 8, 7, 0.4) 55%, transparent 85%)',
+              background: 'radial-gradient(ellipse at 20% 50%, rgba(10, 8, 7, 0.85) 0%, rgba(10, 8, 7, 0.5) 55%, transparent 85%)',
               pointerEvents: 'none',
               zIndex: 0,
             }}
@@ -80,7 +83,7 @@ const AboutSection = () => {
             style={{
               flexShrink: 0,
               width: '2px',
-              height: 'clamp(195px, 24vw, 255px)',
+              height: 'clamp(200px, 24vw, 270px)',
               background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
               opacity: 0.85,
               marginTop: '10px',
@@ -89,7 +92,7 @@ const AboutSection = () => {
             }}
           />
 
-          <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{ position: 'relative', zIndex: 1, flex: 1 }}>
             {/* ── Eyebrow Tag ── */}
             <div
               style={{
@@ -102,7 +105,7 @@ const AboutSection = () => {
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 'clamp(0.6rem, 0.9vw, 0.7rem)',
+                  fontSize: 'clamp(0.65rem, 0.9vw, 0.75rem)',
                   letterSpacing: '0.28em',
                   color: T.gold,
                   textTransform: 'uppercase',
@@ -119,7 +122,7 @@ const AboutSection = () => {
               style={{
                 fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
                 fontWeight: 400,
-                fontSize: 'clamp(2.8rem, 5vw, 4.5rem)',
+                fontSize: 'clamp(2.5rem, 4.5vw, 4.2rem)',
                 lineHeight: 1.08,
                 letterSpacing: '-0.015em',
                 marginBottom: 'clamp(18px, 2.5vw, 28px)',
@@ -145,10 +148,10 @@ const AboutSection = () => {
             <p
               style={{
                 fontFamily: 'var(--font-primary)',
-                fontSize: 'clamp(0.94rem, 1.3vw, 1.06rem)',
+                fontSize: 'clamp(0.92rem, 1.2vw, 1.05rem)',
                 color: T.body,
                 lineHeight: 1.8,
-                maxWidth: '640px',
+                maxWidth: '560px',
                 marginBottom: 'clamp(24px, 3.5vw, 34px)',
                 fontWeight: 400,
               }}
@@ -212,22 +215,44 @@ const AboutSection = () => {
             </Link>
           </div>
         </div>
+
+        {/* Right Side - Generative Branching Tree Canvas */}
+        <div
+          ref={rightRef}
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          className="about-tree-wrapper"
+        >
+          <GenerativeTreeCanvas
+            style={{
+              aspectRatio: '4 / 3',
+              width: '100%',
+              maxWidth: '520px',
+              height: 'auto',
+              minHeight: '400px',
+            }}
+          />
+        </div>
       </div>
 
       <style>{`
         @media (max-width: 900px) {
           .about-grid-container {
             grid-template-columns: 1fr !important;
-            gap: 48px !important;
+            gap: 40px !important;
           }
-          .about-image-wrapper {
-            transform: none !important;
+          .about-tree-wrapper {
             justify-content: center !important;
           }
         }
         @media (max-width: 768px) {
           .about-hero-section {
-            padding-top: 110px !important;
+            padding-top: 100px !important;
             padding-bottom: 48px !important;
             min-height: auto !important;
           }
@@ -238,7 +263,3 @@ const AboutSection = () => {
 };
 
 export default AboutSection;
-
-
-
-
