@@ -1,267 +1,213 @@
 // src/components/WhyJoinSection.jsx
-// Luxury Editorial Why Join — benefit cards with champagne gold & obsidian dark theme
+// Clean & Sophisticated 3-Box Stats Section matching Playfair Display serif typography, refined compact sizing
 
+import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { siteConfig } from '../data/siteConfig';
-import { Zap, Users, Trophy, BookOpen, Code2, Network } from 'lucide-react';
+import { Calendar, Zap, Users } from 'lucide-react';
 
-const iconMap = { Zap, Users, Trophy, BookOpen, Code2, Network };
-
-/* ── Palette (matches AboutSection & AboutPage exactly) ── */
+/* ── Palette matching luxury editorial dark theme ── */
 const T = {
   bg:          '#0A0807',
   gold:        '#C9A96E',
+  goldBright:  '#D5B26A',
   goldDim:     'rgba(201,169,110,0.55)',
   cream:       '#EDE5D0',
   body:        '#AFA090',
   label:       '#6A6055',
   rule:        'rgba(201,169,110,0.35)',
   ruleDim:     'rgba(201,169,110,0.15)',
-  bgCard:      '#100E0C',
-  bgCardHover: '#14110E',
+  bgCard:      'rgba(16, 14, 12, 0.75)',
 };
 
+const statsData = [
+  {
+    id: 'established',
+    title: 'Established',
+    value: '2023',
+    icon: Calendar,
+    tagline: 'Pioneering AI culture, student research, and technical innovation at VESIT.',
+  },
+  {
+    id: 'events',
+    title: 'No. of Events',
+    value: '15+',
+    icon: Zap,
+    tagline: 'Hands-on hackathons, intensive workshops, and expert speaker sessions.',
+  },
+  {
+    id: 'community',
+    title: 'Our Community',
+    value: '100+',
+    icon: Users,
+    tagline: 'Passionate student builders, researchers, and future artificial intelligence leaders.',
+  },
+];
+
 const WhyJoinSection = () => {
-  const headingRef = useScrollAnimation({ y: 24, duration: 0.7 });
+  const headingRef = useScrollAnimation({ y: 18, duration: 0.65 });
   const gridRef = useScrollAnimation({ stagger: true, staggerAmount: 0.08, delay: 0.1 });
 
   return (
     <section
-      id="why-join"
+      id="numbers-story"
       style={{
         background: 'transparent',
         borderTop: `1px solid ${T.ruleDim}`,
-        padding: 'clamp(64px, 8vw, 100px) clamp(24px, 5vw, 80px)',
+        padding: 'clamp(48px, 6vw, 75px) clamp(20px, 4vw, 48px)',
         position: 'relative',
         overflow: 'hidden',
       }}
-      aria-label="Why Join AI CoLegion"
+      aria-label="Numbers are just proof of a larger story"
     >
-      {/* Narrative Thread Connector Line (Hero → Why Join) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '1px',
-          height: '48px',
-          background: 'linear-gradient(180deg, rgba(201, 169, 110, 0.35) 0%, rgba(201, 169, 110, 0.08) 100%)',
-          pointerEvents: 'none',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 2,
-        }}
-      >
-        <div
-          style={{
-            width: '4px',
-            height: '4px',
-            borderRadius: '50%',
-            background: T.gold,
-            boxShadow: '0 0 8px rgba(201, 169, 110, 0.6)',
-            animation: 'whyjoin-node-pulse 3s ease-in-out infinite',
-          }}
-        />
-      </div>
-
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        {/* Editorial Heading */}
-        <div ref={headingRef} style={{ marginBottom: 'clamp(52px, 7vw, 84px)', textAlign: 'center' }}>
-          {/* Eyebrow / Tag */}
+      <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+        {/* Section Heading — Compact Playfair Serif */}
+        <div ref={headingRef} style={{ marginBottom: 'clamp(28px, 4vw, 44px)', textAlign: 'left' }}>
+          {/* Eyebrow Tag */}
           <div
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              gap: '14px',
-              marginBottom: '18px',
+              gap: '8px',
+              marginBottom: '10px',
             }}
           >
-            <span style={{ flex: '0 0 40px', height: '1px', background: T.rule }} />
             <span
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.6rem',
-                letterSpacing: '0.3em',
+                fontFamily: 'var(--font-mono), monospace',
+                fontSize: '0.64rem',
+                letterSpacing: '0.22em',
                 color: T.gold,
                 textTransform: 'uppercase',
+                fontWeight: 600,
+                opacity: 0.9,
               }}
             >
-              ✦ REASONS TO JOIN ✦
+              ✦ BY THE NUMBERS
             </span>
-            <span style={{ flex: '0 0 40px', height: '1px', background: T.rule }} />
           </div>
 
           <h2
             style={{
               fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
-              fontWeight: 600,
-              fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-              letterSpacing: '-0.01em',
+              fontWeight: 400,
+              fontSize: 'clamp(1.4rem, 2.8vw, 2.1rem)',
+              lineHeight: 1.25,
+              letterSpacing: '-0.012em',
               color: T.cream,
-              marginBottom: '14px',
-              lineHeight: 1.2,
+              margin: 0,
             }}
           >
-            Why Join <span style={{ color: T.gold, fontStyle: 'italic', fontWeight: 400 }}>AI CoLegion?</span>
+            Numbers are just proof of a{' '}
+            <em style={{ color: T.gold, fontStyle: 'italic', fontWeight: 400 }}>
+              larger story
+            </em>
           </h2>
-          <p
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: 'clamp(0.875rem, 1.3vw, 1rem)',
-              color: T.body,
-              maxWidth: '520px',
-              margin: '0 auto',
-              lineHeight: 1.7,
-            }}
-          >
-            We&apos;re not just a club. We&apos;re a launchpad for your intelligence and creativity.
-          </p>
         </div>
 
-        {/* Benefits Grid */}
+        {/* 3 Impact Boxes Grid */}
         <div
           ref={gridRef}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: 'clamp(16px, 2vw, 24px)',
           }}
         >
-          {siteConfig.whyJoin.map((benefit, index) => {
-            const Icon = iconMap[benefit.icon] || Zap;
-            const isCorePillar = index === 0 || index === 4; // 01 Hands-On Learning & 05 Open Source Projects
+          {statsData.map((item) => {
+            const IconComponent = item.icon;
 
             return (
               <div
-                key={benefit.title}
+                key={item.id}
                 style={{
-                  background: T.bgCard,
-                  border: `1px solid ${isCorePillar ? 'rgba(201, 169, 110, 0.28)' : T.ruleDim}`,
+                  background: 'rgba(16, 14, 12, 0.75)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
+                  border: '1px solid rgba(201, 169, 110, 0.18)',
                   borderRadius: '16px',
-                  padding: '32px 28px',
+                  padding: 'clamp(20px, 3vw, 28px) clamp(18px, 2.5vw, 24px)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '20px',
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  cursor: 'default',
+                  gap: '16px',
+                  transition: 'all 0.3s ease',
                   position: 'relative',
                   overflow: 'hidden',
+                  cursor: 'default',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.borderColor = 'rgba(201, 169, 110, 0.55)';
-                  e.currentTarget.style.background = 'linear-gradient(145deg, rgba(22, 18, 14, 0.95), rgba(12, 10, 8, 0.98))';
-                  e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 169, 110, 0.08)';
-
-                  const iconBox = e.currentTarget.querySelector('.card-icon-box');
-                  if (iconBox) {
-                    iconBox.style.background = 'rgba(201, 169, 110, 0.16)';
-                    iconBox.style.boxShadow = '0 0 14px rgba(201, 169, 110, 0.22)';
-                  }
-
-                  const numSpan = e.currentTarget.querySelector('.card-index-num');
-                  if (numSpan) {
-                    numSpan.style.color = '#C9A96E';
-                  }
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.borderColor = 'rgba(201, 169, 110, 0.45)';
+                  e.currentTarget.style.background = 'rgba(22, 18, 14, 0.88)';
+                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(201, 169, 110, 0.08)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = isCorePillar ? 'rgba(201, 169, 110, 0.28)' : T.ruleDim;
-                  e.currentTarget.style.background = T.bgCard;
+                  e.currentTarget.style.borderColor = 'rgba(201, 169, 110, 0.18)';
+                  e.currentTarget.style.background = 'rgba(16, 14, 12, 0.75)';
                   e.currentTarget.style.boxShadow = 'none';
-
-                  const iconBox = e.currentTarget.querySelector('.card-icon-box');
-                  if (iconBox) {
-                    iconBox.style.background = 'rgba(201, 169, 110, 0.08)';
-                    iconBox.style.boxShadow = 'none';
-                  }
-
-                  const numSpan = e.currentTarget.querySelector('.card-index-num');
-                  if (numSpan) {
-                    numSpan.style.color = T.label;
-                  }
                 }}
               >
-                {/* Header row: Icon Box + (Core Pillar Tag) + Index Number */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                {/* Header Row: Icon + Title Label */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div
-                    className="card-icon-box"
                     style={{
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '12px',
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '8px',
                       background: 'rgba(201, 169, 110, 0.08)',
-                      border: `1px solid ${T.rule}`,
+                      border: '1px solid rgba(201, 169, 110, 0.2)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      transition: 'all 0.3s ease',
                     }}
                   >
-                    <Icon size={20} color={T.gold} />
+                    <IconComponent size={15} color={T.gold} />
                   </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    {isCorePillar && (
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.58rem',
-                          letterSpacing: '0.18em',
-                          color: T.gold,
-                          border: `1px solid ${T.rule}`,
-                          background: 'rgba(201, 169, 110, 0.08)',
-                          padding: '2px 8px',
-                          borderRadius: '999px',
-                          textTransform: 'uppercase',
-                          fontWeight: 600,
-                        }}
-                      >
-                        ✦ CORE PILLAR
-                      </span>
-                    )}
-
-                    <span
-                      className="card-index-num"
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.625rem',
-                        letterSpacing: '0.15em',
-                        color: T.label,
-                        transition: 'color 0.3s ease',
-                      }}
-                    >
-                      0{index + 1}
-                    </span>
-                  </div>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono), monospace',
+                      fontSize: '0.68rem',
+                      letterSpacing: '0.15em',
+                      color: T.cream,
+                      textTransform: 'uppercase',
+                      fontWeight: 600,
+                      opacity: 0.9,
+                    }}
+                  >
+                    {item.title}
+                  </span>
                 </div>
 
+                {/* Big Stat Value */}
                 <div>
-                  <h3
+                  <div
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
-                      fontWeight: 600,
-                      fontSize: '1.2rem',
-                      letterSpacing: '-0.01em',
-                      color: T.cream,
-                      marginBottom: '10px',
+                      fontSize: 'clamp(2rem, 3.2vw, 2.7rem)',
+                      fontWeight: 500,
+                      color: T.gold,
+                      fontStyle: 'italic',
+                      lineHeight: 1.05,
+                      letterSpacing: '-0.02em',
+                      marginBottom: '8px',
                     }}
                   >
-                    {benefit.title}
-                  </h3>
+                    {item.value}
+                  </div>
+
+                  {/* Small Tagline */}
                   <p
                     style={{
                       fontFamily: 'Inter, sans-serif',
-                      fontSize: '0.875rem',
+                      fontSize: '0.84rem',
                       color: T.body,
-                      lineHeight: 1.7,
+                      lineHeight: 1.55,
+                      margin: 0,
+                      fontWeight: 400,
                     }}
                   >
-                    {benefit.description}
+                    {item.tagline}
                   </p>
                 </div>
               </div>
@@ -269,13 +215,6 @@ const WhyJoinSection = () => {
           })}
         </div>
       </div>
-
-      <style>{`
-        @keyframes whyjoin-node-pulse {
-          0%, 100% { transform: scale(1); opacity: 0.6; }
-          50% { transform: scale(1.4); opacity: 1; }
-        }
-      `}</style>
     </section>
   );
 };

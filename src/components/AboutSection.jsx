@@ -1,18 +1,15 @@
 // src/components/AboutSection.jsx
-// About Section — luxury editorial design with Generative Branching Tree Canvas on the right side
+// About Section — 100% viewport height hero section (100vh) so subsequent sections remain below the fold on initial load
 
 import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { siteConfig } from '../data/siteConfig';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import GenerativeTreeCanvas from './GenerativeTreeCanvas';
 
 /* ─── Design tokens matching luxury editorial theme ─── */
 const T = {
-  bg: '#0A0807',
   gold: '#C9A96E',
-  goldDim: 'rgba(201,169,110,0.55)',
+  goldBright: '#D5B26A',
   cream: '#EDE5D0',
   body: '#AFA090',
   label: '#6A6055',
@@ -20,8 +17,7 @@ const T = {
 };
 
 const AboutSection = () => {
-  const leftRef = useScrollAnimation({ y: 28, duration: 0.9 });
-  const rightRef = useScrollAnimation({ y: 28, duration: 0.9, delay: 0.15 });
+  const contentRef = useScrollAnimation({ y: 24, duration: 0.8 });
 
   return (
     <section
@@ -30,70 +26,60 @@ const AboutSection = () => {
       style={{
         background: 'transparent',
         minHeight: '100vh',
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        alignItems: 'center',
-        padding: 'clamp(80px, 10vw, 120px) 0 clamp(48px, 6vw, 80px)',
+        alignItems: 'flex-start',
+        padding: 'clamp(80px, 10vh, 120px) 0 40px',
         position: 'relative',
         overflow: 'hidden',
       }}
-      aria-label="About AI CoLegion"
+      aria-label="What is AI CoLegion?"
     >
-      {/* Main Content Container */}
+      {/* Main Content Container — Left Aligned */}
       <div
         style={{
-          flex: 1,
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
-          gap: 'clamp(32px, 5vw, 64px)',
-          alignItems: 'center',
-          maxWidth: '1240px',
           width: '100%',
-          padding: '0 clamp(20px, 4vw, 48px)',
+          maxWidth: '1240px',
+          padding: '0 clamp(16px, 4vw, 48px)',
           margin: '0 auto',
+          position: 'relative',
+          zIndex: 1,
+          background: 'transparent',
         }}
-        className="about-grid-container"
       >
-        {/* Left Content - Typography & CTA */}
+        {/* Editorial Block with Left Accent Vertical Line */}
         <div
-          ref={leftRef}
+          ref={contentRef}
           style={{
             display: 'flex',
-            gap: 'clamp(16px, 2.5vw, 28px)',
-            alignItems: 'flex-start',
-            maxWidth: '780px',
+            gap: 'clamp(16px, 2.2vw, 28px)',
+            alignItems: 'stretch',
             position: 'relative',
+            maxWidth: '780px',
             width: '100%',
+            background: 'transparent',
           }}
         >
-          {/* Subtle dark radial backdrop */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: '-20px -30px',
-              background: 'radial-gradient(ellipse at 20% 50%, rgba(10, 8, 7, 0.85) 0%, rgba(10, 8, 7, 0.5) 55%, transparent 85%)',
-              pointerEvents: 'none',
-              zIndex: 0,
-            }}
-          />
-
-          {/* Accent vertical gold bar */}
+          {/* Accent vertical gold glowing bar */}
           <div
             style={{
               flexShrink: 0,
-              width: '2px',
-              height: 'clamp(200px, 24vw, 270px)',
-              background: `linear-gradient(180deg, ${T.gold} 0%, transparent 100%)`,
-              opacity: 0.85,
-              marginTop: '10px',
+              width: '2.5px',
+              background: `linear-gradient(180deg, ${T.gold} 0%, ${T.goldBright} 60%, rgba(201,169,110,0.15) 100%)`,
+              boxShadow: '0 0 14px rgba(201, 169, 110, 0.45)',
+              borderRadius: '2px',
+              marginTop: '5px',
+              marginBottom: '5px',
               position: 'relative',
               zIndex: 1,
             }}
           />
 
-          <div style={{ position: 'relative', zIndex: 1, flex: 1 }}>
-            {/* ── Eyebrow Tag ── */}
+          {/* Typography Content Group */}
+          <div style={{ position: 'relative', zIndex: 1, flex: 1, background: 'transparent' }}>
+            {/* ── Eyebrow Subtitle ── */}
             <div
               style={{
                 display: 'inline-flex',
@@ -104,33 +90,33 @@ const AboutSection = () => {
             >
               <span
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 'clamp(0.65rem, 0.9vw, 0.75rem)',
-                  letterSpacing: '0.28em',
+                  fontFamily: 'var(--font-mono), monospace',
+                  fontSize: 'clamp(0.7rem, 0.95vw, 0.8rem)',
+                  letterSpacing: '0.26em',
                   color: T.gold,
                   textTransform: 'uppercase',
                   fontWeight: 600,
-                  opacity: 0.9,
+                  opacity: 0.95,
                 }}
               >
-                ✦ OFFICIAL AI COUNCIL OF VESIT ✦
+                A COMMUNITY. A CULTURE. A LAUNCHPAD. +
               </span>
             </div>
 
-            {/* ── Main Serif Heading ── */}
+            {/* ── Main Display Headline ── */}
             <h2
               style={{
                 fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
                 fontWeight: 400,
-                fontSize: 'clamp(2.5rem, 4.5vw, 4.2rem)',
+                fontSize: 'clamp(2.7rem, 5.2vw, 4.4rem)',
                 lineHeight: 1.08,
                 letterSpacing: '-0.015em',
-                marginBottom: 'clamp(18px, 2.5vw, 28px)',
+                marginBottom: 'clamp(20px, 2.8vw, 28px)',
                 textTransform: 'none',
               }}
             >
               <span style={{ color: T.cream, display: 'block' }}>
-                Curiosity
+                What is
               </span>
               <em
                 style={{
@@ -140,124 +126,103 @@ const AboutSection = () => {
                   fontWeight: 400,
                 }}
               >
-                Builds What&apos;s Next.
+                AI CoLegion?
               </em>
             </h2>
 
-            {/* ── Body Text ── */}
+            {/* ── Main Paragraph Text ── */}
             <p
               style={{
-                fontFamily: 'var(--font-primary)',
-                fontSize: 'clamp(0.92rem, 1.2vw, 1.05rem)',
+                fontFamily: 'var(--font-primary), Inter, sans-serif',
+                fontSize: 'clamp(0.96rem, 1.2vw, 1.08rem)',
                 color: T.body,
-                lineHeight: 1.8,
-                maxWidth: '560px',
-                marginBottom: 'clamp(24px, 3.5vw, 34px)',
+                lineHeight: 1.75,
+                maxWidth: '700px',
+                marginBottom: 'clamp(28px, 3.5vw, 36px)',
                 fontWeight: 400,
+                letterSpacing: '0.01em',
               }}
             >
-              {siteConfig.aboutText[0]}
+              AI CoLegion is the official Artificial Intelligence council of VESIT. We bridge the gap between academic learning and real-world application by creating opportunities for students to explore AI, work on meaningful projects, learn from industry experts and be part of a like-minded community.
             </p>
 
-            {/* ── CTA: circle arrow + "OUR JOURNEY" ── */}
-            <Link
-              to="/events"
+            {/* ── CTA Buttons ── */}
+            <div
               style={{
-                display: 'inline-flex',
+                display: 'flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
                 gap: '18px',
-                textDecoration: 'none',
               }}
             >
-              <span
+              <Link
+                to="/events"
                 style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '50%',
-                  border: `1px solid ${T.gold}`,
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  color: T.gold,
-                  flexShrink: 0,
-                  transition: 'all 0.25s ease',
-                  background: 'rgba(201,169,110,0.04)',
+                  gap: '11px',
+                  padding: '12px 28px',
+                  borderRadius: '999px',
+                  background: 'linear-gradient(135deg, #C9A96E 0%, #A58447 100%)',
+                  color: '#0A0807',
+                  fontFamily: 'var(--font-mono), monospace',
+                  fontSize: '0.76rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.17em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 20px rgba(201, 169, 110, 0.24)',
+                  transition: 'all 0.3s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(201,169,110,0.18)';
-                  e.currentTarget.style.transform = 'scale(1.06)';
-                  e.currentTarget.style.boxShadow = '0 0 20px rgba(201,169,110,0.25)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 8px 26px rgba(201, 169, 110, 0.38)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(201,169,110,0.04)';
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 4px 20px rgba(201, 169, 110, 0.24)';
                 }}
               >
-                <ArrowRight size={17} />
-              </span>
-              <span
+                <span>EXPLORE EVENTS</span>
+                <ArrowRight size={15} />
+              </Link>
+
+              <Link
+                to="/council"
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.24em',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                  padding: '12px 24px',
+                  borderRadius: '999px',
+                  background: 'rgba(201, 169, 110, 0.06)',
+                  border: '1px solid rgba(201, 169, 110, 0.3)',
                   color: T.cream,
-                  opacity: 0.8,
-                  textTransform: 'uppercase',
+                  fontFamily: 'var(--font-mono), monospace',
+                  fontSize: '0.76rem',
                   fontWeight: 600,
-                  transition: 'opacity 0.2s ease, color 0.2s ease',
+                  letterSpacing: '0.17em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  transition: 'all 0.3s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = T.gold; e.currentTarget.style.opacity = '1'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = T.cream; e.currentTarget.style.opacity = '0.8'; }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(201, 169, 110, 0.15)';
+                  e.currentTarget.style.borderColor = T.gold;
+                  e.currentTarget.style.color = T.gold;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(201, 169, 110, 0.06)';
+                  e.currentTarget.style.borderColor = 'rgba(201, 169, 110, 0.3)';
+                  e.currentTarget.style.color = T.cream;
+                }}
               >
-                Our Journey
-              </span>
-            </Link>
+                MEET THE COUNCIL
+              </Link>
+            </div>
           </div>
         </div>
-
-        {/* Right Side - Generative Branching Tree Canvas */}
-        <div
-          ref={rightRef}
-          style={{
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          className="about-tree-wrapper"
-        >
-          <GenerativeTreeCanvas
-            style={{
-              aspectRatio: '4 / 3',
-              width: '100%',
-              maxWidth: '520px',
-              height: 'auto',
-              minHeight: '400px',
-            }}
-          />
-        </div>
       </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .about-grid-container {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-          }
-          .about-tree-wrapper {
-            justify-content: center !important;
-          }
-        }
-        @media (max-width: 768px) {
-          .about-hero-section {
-            padding-top: 100px !important;
-            padding-bottom: 48px !important;
-            min-height: auto !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };

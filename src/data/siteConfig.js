@@ -31,7 +31,7 @@ export const siteConfig = {
     { value: 3, suffix: '', label: 'Years Active' },
   ],
   aboutText: [
-    'AI CoLegion is the official artificial intelligence council of VESIT, one of Mumbai\'s premier engineering institutions. Founded to bridge the gap between academic theory and real-world AI application, we are a community of passionate engineers, researchers, and thinkers.',
+    'AI CoLegion is the official Artificial Intelligence council of VESIT. We bridge the gap between academic learning and real-world application by creating opportunities for students to explore AI, work on meaningful projects, learn from industry experts and be part of a like-minded community.',
     'From hands-on hackathons and deep-dive workshops to industry speaker sessions and research initiatives, AI CoLegion creates an environment where curiosity is rewarded and innovation is celebrated. We believe the best way to learn AI is to build with it.',
     'Whether you\'re just starting your AI journey or you\'re already training neural networks — there\'s a place for you here. Join us to collaborate on cutting-edge projects, connect with like-minded peers, and shape the future of technology.',
   ],
