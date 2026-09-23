@@ -108,6 +108,7 @@ const EVENTS = [
   {
     id: 'hack-ai-thon-4',
     status: 'past',
+    previousVersionId: 'hack-ai-thon-3',
     dateBadge: '31st Jan – 2nd Feb 2026',
     monthLabel: 'FEBRUARY · 2026',
     title: 'Hack-AI-Thon 4.0',
@@ -136,6 +137,7 @@ const EVENTS = [
   {
     id: 'success-diaries-2025',
     status: 'past',
+    previousVersionId: 'success-diaries',
     dateBadge: '25th September 2025',
     monthLabel: 'SEPTEMBER · 2025',
     title: 'Success Diaries 2025',
@@ -387,18 +389,99 @@ const EVENTS = [
   },
 ];
 
+// ─── Reusable Event Card ───────────────────────────────────────────────────────
+const EventCard = ({ evt, onSelect, isFlagship = false }) => (
+  <div
+    onClick={() => onSelect(evt)}
+    className={`group relative flex flex-col justify-between rounded-[28px] backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 cursor-pointer p-6 sm:p-7 pb-6 sm:pb-7 ${
+      isFlagship
+        ? 'flagship-card'
+        : 'bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)]'
+    }`}
+  >
+    {/* ── Flagship-only animated layers ─────────────────────────────── */}
+    {isFlagship && (
+      <>
+        {/* Rotating conic-gradient border ring */}
+        <span className="flagship-ring" aria-hidden />
+        {/* Bright diagonal shimmer sweep */}
+        <span className="flagship-shimmer-sweep" aria-hidden />
+        {/* Pulsing bottom glow */}
+        <span className="flagship-bottom-glow" aria-hidden />
+        {/* Corner sparkle dots */}
+        <span className="flagship-spark flagship-spark-tl" aria-hidden />
+        <span className="flagship-spark flagship-spark-tr" aria-hidden />
+        {/* Badge */}
+        <div className="flagship-badge">
+          <Sparkles size={11} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '3px' }} />
+          Flagship
+        </div>
+      </>
+    )}
+
+    {/* Poster Container */}
+    <div className={`relative z-[3] w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-[#060709] flex items-center justify-center mb-6 transition-all duration-500 ${
+      isFlagship
+        ? 'border border-[#C9A96E]/30 group-hover:border-[#C9A96E]/70 group-hover:shadow-[0_0_24px_rgba(201,169,110,0.25)]'
+        : 'border border-white/[0.06] group-hover:border-[#C9A96E]/30'
+    }`}>
+      <SafeImg
+        src={evt.images[0]?.url}
+        fallback={evt.images[0]?.fallback}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-125 select-none pointer-events-none"
+      />
+
+      <SafeImg
+        src={evt.images[0]?.url}
+        fallback={evt.images[0]?.fallback}
+        alt={evt.title}
+        className="relative z-10 max-w-full max-h-full object-contain p-1 rounded-xl group-hover:scale-[1.04] transition-transform duration-500 drop-shadow-xl"
+      />
+    </div>
+    {/* Title Bar */}
+    <div className="relative z-[3] w-full flex items-center justify-between px-2 pt-1 pb-1">
+      <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight group-hover:text-[#FBBF24] transition-colors leading-snug pr-4">
+        {evt.title}
+      </h3>
+      <div className={`w-10 h-10 rounded-full text-[#94A3B8] group-hover:text-black flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0 shadow-md ${
+        isFlagship
+          ? 'bg-[#C9A96E]/20 group-hover:bg-[#FBBF24] border border-[#C9A96E]/30'
+          : 'bg-white/[0.06] group-hover:bg-[#FBBF24]'
+      }`}>
+        <ArrowUpRight size={19} />
+      </div>
+    </div>
+  </div>
+);
+
 // ─── Event Details Modal (Cinematic Editorial Case-Study Layout) ──────────────
-const EventDetailModal = ({ event, onClose }) => {
+const EventDetailModal = ({ event, allEvents, onClose }) => {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
-  const images = event?.images && event.images.length > 0 ? event.images : [];
+  const [showingPrev, setShowingPrev] = useState(false);
+
+  // The event currently being shown (latest or previous)
+  const latestEvent = event;
+  const prevEvent = event?.previousVersionId
+    ? allEvents.find(e => e.id === event.previousVersionId)
+    : null;
+  const displayEvent = showingPrev && prevEvent ? prevEvent : latestEvent;
+
+  const images = displayEvent?.images && displayEvent.images.length > 0 ? displayEvent.images : [];
   const totalImages = images.length;
 
-  // Reset active image when event changes
+  // Reset everything when the root event changes
   useEffect(() => {
     setActiveImgIdx(0);
+    setShowingPrev(false);
   }, [event]);
 
-  // Auto-rotate photos every 3 seconds if multiple images exist
+  // Reset image index when toggling version
+  useEffect(() => {
+    setActiveImgIdx(0);
+  }, [showingPrev]);
+
+  // Auto-rotate photos
   useEffect(() => {
     if (totalImages <= 1) return;
     const interval = setInterval(() => {
@@ -411,15 +494,8 @@ const EventDetailModal = ({ event, onClose }) => {
 
   const currentImage = images[activeImgIdx] || images[0];
 
-  const handlePrevImg = (e) => {
-    e?.stopPropagation?.();
-    setActiveImgIdx((prev) => (prev - 1 + totalImages) % totalImages);
-  };
-
-  const handleNextImg = (e) => {
-    e?.stopPropagation?.();
-    setActiveImgIdx((prev) => (prev + 1) % totalImages);
-  };
+  const handlePrevImg = (e) => { e?.stopPropagation?.(); setActiveImgIdx((prev) => (prev - 1 + totalImages) % totalImages); };
+  const handleNextImg = (e) => { e?.stopPropagation?.(); setActiveImgIdx((prev) => (prev + 1) % totalImages); };
 
   return (
     <AnimatePresence>
@@ -439,7 +515,7 @@ const EventDetailModal = ({ event, onClose }) => {
           className="relative w-[96vw] sm:w-[94vw] lg:w-[92vw] max-w-[1440px] max-h-[92vh] overflow-hidden rounded-3xl bg-[#090A0D] border border-white/[0.12] text-[#F1EDE8] shadow-[0_36px_100px_rgba(0,0,0,0.95)] flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Top-Right Close Button */}
+          {/* Close button */}
           <button
             onClick={onClose}
             aria-label="Close modal"
@@ -448,77 +524,139 @@ const EventDetailModal = ({ event, onClose }) => {
             <X size={20} />
           </button>
 
+
+
           {/* Modal Inner Scroll Area */}
           <div
             className="overflow-y-auto no-scrollbar p-6 sm:p-10 lg:p-14 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
+            {/* LEFT COLUMN */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={displayEvent.id}
+                initial={{ opacity: 0, x: showingPrev ? -20 : 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: showingPrev ? 20 : -20 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="lg:col-span-6 flex flex-col gap-7 sm:gap-9 justify-center items-center text-center pr-0 lg:pr-4"
+              >
+                {/* Edition label when showing previous */}
+                {showingPrev && (
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C9A96E]/10 border border-[#C9A96E]/30">
+                    <ChevronLeft size={13} color="#C9A96E" />
+                    <span className="text-[0.68rem] font-bold tracking-[0.15em] uppercase text-[#C9A96E]">Previous Edition</span>
+                  </div>
+                )}
 
-            {/* ── LEFT COLUMN (50% on desktop): Event Information & Editorial Details ── */}
-            <div className="lg:col-span-6 flex flex-col gap-7 sm:gap-9 justify-center items-center text-center pr-0 lg:pr-4">
-
-
-              {/* Title & Subtitle with Date */}
-              <div className="flex flex-col items-center text-center">
-                <h2
-                  style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
-                  className="text-4xl sm:text-5xl lg:text-[3.4rem] font-normal text-[#FBF8F5] leading-[1.1] mb-3 tracking-wide text-center"
-                >
-                  {event.title}
-                </h2>
-                <div className="flex items-center justify-center gap-2.5 flex-wrap text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-center">
-                  <span className="text-[#FBBF24]">{event.dateBadge}</span>
-                  <span className="text-[#A39D96]/40">•</span>
-                  <span className="text-[#A39D96]">{event.subtitle}</span>
+                {/* Title & Subtitle */}
+                <div className="flex flex-col items-center text-center">
+                  <h2
+                    style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif", fontStyle: 'italic' }}
+                    className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#FBF8F5] leading-[1.15] mb-2 tracking-wide text-center"
+                  >
+                    {displayEvent.title}
+                  </h2>
+                  <div className="flex items-center justify-center gap-2 flex-wrap text-[0.65rem] sm:text-xs font-bold tracking-[0.2em] uppercase text-center">
+                    <span className="text-[#FBBF24]">{displayEvent.dateBadge}</span>
+                    <span className="text-[#A39D96]/40">•</span>
+                    <span className="text-[#A39D96]">{displayEvent.subtitle}</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Description */}
-              <p className="text-base sm:text-[17px] text-[#A1A1AA] leading-[1.85] max-w-[580px] font-normal m-0 text-center mx-auto">
-                {event.description}
-              </p>
+                {/* Description */}
+                <p className="text-xs sm:text-sm text-[#A1A1AA] leading-[1.75] max-w-[560px] font-normal m-0 text-center mx-auto">
+                  {displayEvent.description}
+                </p>
 
-              {/* Key Highlights (Spacious 2x2 Grid) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full my-2">
-                {event.features.map(({ icon: Icon, label, color, bg }) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-center gap-3.5 py-1"
-                  >
-                    <div
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0"
-                      style={{ background: bg }}
-                    >
-                      <Icon size={18} color={color} />
+                {/* Key Highlights */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full my-2">
+                  {displayEvent.features.map(({ icon: Icon, label, color, bg }) => (
+                    <div key={label} className="flex items-center justify-center gap-2.5 py-0.5">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: bg }}>
+                        <Icon size={15} color={color} />
+                      </div>
+                      <span className="text-xs sm:text-sm font-medium text-[#E2E8F0]">{label}</span>
                     </div>
-                    <span className="text-sm sm:text-[15px] font-medium text-[#E2E8F0]">{label}</span>
+                  ))}
+                </div>
+
+                {/* Stats */}
+                <div className="flex items-center justify-between pt-3 border-t border-white/[0.08] w-full">
+                  {displayEvent.stats.map(({ value, label }, idx) => (
+                    <div key={label} className={`flex-1 text-center ${idx < displayEvent.stats.length - 1 ? 'border-r border-white/[0.08]' : ''}` }>
+                      <p className="text-base sm:text-lg font-bold text-white tracking-tight mb-0.5">{value}</p>
+                      <p className="text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8E877F]">{label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Edition switcher — inline, bottom of left column */}
+                {prevEvent && (
+                  <div style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '2px',
+                    padding: '3px',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    background: 'rgba(10,11,15,0.7)',
+                    backdropFilter: 'blur(12px)',
+                    marginTop: '4px',
+                  }}>
+                    <button
+                      onClick={() => setShowingPrev(false)}
+                      style={{
+                        padding: '5px 14px',
+                        borderRadius: '999px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontSize: '0.62rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.13em',
+                        textTransform: 'uppercase',
+                        transition: 'all 0.2s ease',
+                        background: !showingPrev ? '#C9A96E' : 'transparent',
+                        color: !showingPrev ? '#0A0800' : 'rgba(140,132,122,0.7)',
+                        boxShadow: !showingPrev ? '0 1px 8px rgba(201,169,110,0.3)' : 'none',
+                      }}
+                    >
+                      Latest
+                    </button>
+                    <button
+                      onClick={() => setShowingPrev(true)}
+                      style={{
+                        padding: '5px 14px',
+                        borderRadius: '999px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontSize: '0.62rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.13em',
+                        textTransform: 'uppercase',
+                        transition: 'all 0.2s ease',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        background: showingPrev ? '#C9A96E' : 'transparent',
+                        color: showingPrev ? '#0A0800' : 'rgba(140,132,122,0.7)',
+                        boxShadow: showingPrev ? '0 1px 8px rgba(201,169,110,0.3)' : 'none',
+                      }}
+                    >
+                      <ChevronLeft size={11} strokeWidth={2.5} />
+                      Previous edition
+                    </button>
                   </div>
-                ))}
-              </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
-              {/* Event Statistics (Natural Flow Horizontal Row) */}
-              <div className="flex items-center justify-between pt-4 sm:pt-5 border-t border-white/[0.08] w-full">
-                {event.stats.map(({ value, label }, idx) => (
-                  <div
-                    key={label}
-                    className={`flex-1 text-center ${idx < event.stats.length - 1 ? 'border-r border-white/[0.08]' : ''
-                      }`}
-                  >
-                    <p className="text-lg sm:text-xl font-bold text-white tracking-tight mb-0.5">{value}</p>
-                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8E877F]">{label}</p>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-
-            {/* ── RIGHT COLUMN (50% on desktop): Large Rotating Photo Showcase with Small Navigator ── */}
+            {/* RIGHT COLUMN: Photo showcase */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center w-full">
-              {/* Framed Photo Viewing Container */}
               <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[580px] rounded-3xl overflow-hidden bg-[#040507] border border-white/[0.10] shadow-2xl flex items-center justify-center p-3.5 group">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={activeImgIdx}
+                    key={`${displayEvent.id}-${activeImgIdx}`}
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
@@ -528,54 +666,32 @@ const EventDetailModal = ({ event, onClose }) => {
                     <SafeImg
                       src={currentImage?.url}
                       fallback={currentImage?.fallback}
-                      alt={currentImage?.alt || event.title}
+                      alt={currentImage?.alt || displayEvent.title}
                       className="w-full h-full object-contain rounded-2xl select-none"
                     />
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Small Navigator (Arrows + Dots + Caption) */}
                 {totalImages > 1 && (
                   <>
-                    {/* Previous Button */}
-                    <button
-                      onClick={handlePrevImg}
-                      aria-label="Previous photo"
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10"
-                    >
+                    <button onClick={handlePrevImg} aria-label="Previous photo" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10">
                       <ChevronLeft size={18} />
                     </button>
-
-                    {/* Next Button */}
-                    <button
-                      onClick={handleNextImg}
-                      aria-label="Next photo"
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10"
-                    >
+                    <button onClick={handleNextImg} aria-label="Next photo" className="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10">
                       <ChevronRight size={18} />
                     </button>
-
-                    {/* Bottom Floating Navigator: Caption & Dot Indicator */}
                     <div className="absolute bottom-4 inset-x-0 flex flex-col items-center justify-center gap-2 pointer-events-none z-10">
                       {currentImage?.caption && (
                         <span className="px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wide text-white/95 shadow-md">
                           {currentImage.caption}
                         </span>
                       )}
-
-                      {/* Small Dot Navigator */}
                       <div className="flex items-center gap-1.5 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-md">
                         {images.map((_, i) => (
                           <button
                             key={i}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveImgIdx(i);
-                            }}
-                            className={`transition-all duration-300 rounded-full cursor-pointer ${i === activeImgIdx
-                              ? 'w-5 h-1.5 bg-[#F59E0B]'
-                              : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
-                              }`}
+                            onClick={(e) => { e.stopPropagation(); setActiveImgIdx(i); }}
+                            className={`transition-all duration-300 rounded-full cursor-pointer ${i === activeImgIdx ? 'w-5 h-1.5 bg-[#F59E0B]' : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'}`}
                             aria-label={`Go to photo ${i + 1}`}
                           />
                         ))}
@@ -585,7 +701,6 @@ const EventDetailModal = ({ event, onClose }) => {
                 )}
               </div>
             </div>
-
           </div>
         </motion.div>
       </motion.div>
@@ -598,6 +713,7 @@ export default function EventsDashboardPage() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('all');
   const total = EVENTS.length;
 
   const nextSlide = useCallback(() => {
@@ -882,7 +998,7 @@ export default function EventsDashboardPage() {
         </div>
       </main>
 
-      {/* ── Secondary Archive: Full Timeline Details (Connected Below) ─────── */}
+      {/* ── Secondary Archive: Categorized Event Sections ─────────────────── */}
       <section
         id="events-archive-timeline"
         style={{
@@ -894,7 +1010,8 @@ export default function EventsDashboardPage() {
           borderTop: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
-        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+        {/* Section Header */}
+        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#E8BD8C' }}>
             COMPLETE TIMELINE
           </span>
@@ -906,55 +1023,47 @@ export default function EventsDashboardPage() {
               fontWeight: 400,
               color: '#FFFFFF',
               marginTop: '6px',
+              marginBottom: 0,
             }}
           >
-            All Workshops &amp; Hackathons
+            All Events
           </h2>
         </div>
 
-        {/* Timeline Cards Grid — Clean Editorial Gallery Showcase */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 lg:gap-10">
-          {EVENTS.map((evt) => (
-            <div
-              key={evt.id}
-              onClick={() => setSelectedEvent(evt)}
-              className="group relative flex flex-col justify-between rounded-[28px] bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)] cursor-pointer p-6 sm:p-7 pb-6 sm:pb-7"
+        {/* ── Filter Tab Bar ────────────────────────────────────────────── */}
+        <div className="events-filter-wrap">
+          {[
+            { key: 'all',      label: 'All Events' },
+            { key: 'flagship', label: 'Flagship' },
+            { key: 'workshop', label: 'Workshops' },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveFilter(tab.key)}
+              className={`events-filter-tab ${activeFilter === tab.key ? 'active' : ''}`}
             >
-              {/* Poster Container with Ambient Color Backdrop + Full Uncut Poster */}
-              <div className="relative w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-[#060709] border border-white/[0.06] flex items-center justify-center mb-6 group-hover:border-[#C9A96E]/30 transition-colors">
-
-                {/* 1. Ambient Background Blur Layer */}
-                <SafeImg
-                  src={evt.images[0]?.url}
-                  fallback={evt.images[0]?.fallback}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-125 select-none pointer-events-none"
-                />
-
-                {/* Subtle gradient vignette over ambient blur */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50 z-0 pointer-events-none" />
-
-                {/* 2. Foreground Crisp Poster Image (Full Uncut Display) */}
-                <SafeImg
-                  src={evt.images[0]?.url}
-                  fallback={evt.images[0]?.fallback}
-                  alt={evt.title}
-                  className="relative z-10 max-w-full max-h-full object-contain p-1 rounded-xl group-hover:scale-[1.03] transition-transform duration-500 drop-shadow-xl"
-                />
-              </div>
-
-              {/* Clean & Spacious Title Bar with Ample Breathing Room */}
-              <div className="w-full flex items-center justify-between px-2 pt-1 pb-1">
-                <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight group-hover:text-[#FBBF24] transition-colors leading-snug pr-4">
-                  {evt.title}
-                </h3>
-
-                <div className="w-10 h-10 rounded-full bg-white/[0.06] group-hover:bg-[#FBBF24] text-[#94A3B8] group-hover:text-black flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0 shadow-md">
-                  <ArrowUpRight size={19} />
-                </div>
-              </div>
-            </div>
+              {tab.label}
+            </button>
           ))}
+        </div>
+
+        {/* ── Filtered Cards Grid ───────────────────────────────────────── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 lg:gap-10" style={{ marginTop: '40px' }}>
+          {EVENTS.filter(e => {
+            if (activeFilter === 'all') return true;
+            if (activeFilter === 'flagship') return [
+              'hack-ai-thon-4', 'success-diaries-2025',
+            ].includes(e.id);
+            if (activeFilter === 'workshop') return [
+              'RL Workshop', 'LLM Workshop', 'The RAG Workshop',
+              'NVIDIA Workshop', 'Flutter & Supabase', 'ML Foundation',
+              'AI Agent Workshop', 'DSA Coding Contest',
+            ].includes(e.category);
+            return true;
+          }).map((evt) => {
+            const isFlagship = ['Career Guidance', 'Hackathon 4.0', 'Hackathon 3.0'].includes(evt.category);
+            return <EventCard key={evt.id} evt={evt} onSelect={setSelectedEvent} isFlagship={isFlagship} />;
+          })}
         </div>
 
         {/* Footer spacer badge */}
@@ -969,6 +1078,7 @@ export default function EventsDashboardPage() {
       {/* ── Interactive Event Details Modal ─────────────────────────────────── */}
       <EventDetailModal
         event={selectedEvent}
+        allEvents={EVENTS}
         onClose={() => setSelectedEvent(null)}
       />
 
@@ -1478,6 +1588,265 @@ export default function EventsDashboardPage() {
           .layer-next {
             transform: translateX(45px) scale(0.86);
           }
+        }
+
+        /* ── Filter Tab Bar Styles ─── */
+        .events-filter-wrap {
+          display: flex;
+          align-items: stretch;
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          background: rgba(12, 13, 17, 0.85);
+          backdrop-filter: blur(16px);
+          overflow: hidden;
+          width: fit-content;
+          max-width: 100%;
+        }
+
+        .events-filter-tab {
+          flex: 1;
+          padding: 13px 26px;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(180, 172, 162, 0.75);
+          background: transparent;
+          border: none;
+          border-left: 1px solid rgba(255, 255, 255, 0.07);
+          cursor: pointer;
+          white-space: nowrap;
+          transition: color 0.2s ease, background 0.2s ease, border-left-color 0.2s ease;
+          position: relative;
+        }
+
+        .events-filter-tab:first-child {
+          border-left: none;
+        }
+
+        .events-filter-tab:hover:not(.active) {
+          color: rgba(232, 189, 140, 0.75);
+          background: rgba(232, 189, 140, 0.04);
+        }
+
+        .events-filter-tab.active {
+          color: #EDE8E1;
+          background: rgba(232, 189, 140, 0.06);
+          border-left: 2px solid #C9A96E;
+          box-shadow: inset 0 0 20px rgba(232, 189, 140, 0.04);
+        }
+
+        .events-filter-tab.active:first-child {
+          border-left: 2px solid #C9A96E;
+        }
+
+        @media (max-width: 700px) {
+          .events-filter-wrap {
+            flex-direction: column;
+            width: 100%;
+          }
+          .events-filter-tab {
+            border-left: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 12px 20px;
+            text-align: left;
+          }
+          .events-filter-tab:first-child {
+            border-top: none;
+          }
+          .events-filter-tab.active {
+            border-left: 3px solid #C9A96E;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+          }
+          .events-filter-tab.active:first-child {
+            border-top: none;
+          }
+        }
+
+        /* ── Flagship Card Animations ────────────────────────────────────────────── */
+        @keyframes fs-ring-spin {
+          from { transform: translate(-50%, -50%) rotate(0deg); }
+          to   { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes fs-shimmer {
+          0%   { transform: translateX(-120%) skewX(-18deg); }
+          100% { transform: translateX(220%) skewX(-18deg); }
+        }
+
+        @keyframes fs-glow-pulse {
+          0%, 100% {
+            box-shadow:
+              0 0 0 1.5px rgba(201,169,110,0.45),
+              0 0 18px rgba(201,169,110,0.15),
+              0 16px 48px rgba(0,0,0,0.7);
+          }
+          50% {
+            box-shadow:
+              0 0 0 2px rgba(232,189,140,0.85),
+              0 0 36px rgba(201,169,110,0.50),
+              0 16px 48px rgba(0,0,0,0.7);
+          }
+        }
+
+        @keyframes fs-spark {
+          0%, 100% { transform: scale(1);   opacity: 0.7; }
+          50%       { transform: scale(1.8); opacity: 1;   }
+        }
+
+        @keyframes fs-badge-glow {
+          0%, 100% { box-shadow: 0 0 6px rgba(201,169,110,0.4), 0 0 0 0 rgba(201,169,110,0); }
+          50%       { box-shadow: 0 0 14px rgba(201,169,110,0.9), 0 0 0 5px rgba(201,169,110,0.12); }
+        }
+
+        /* Card base */
+        .flagship-card {
+          background: linear-gradient(145deg, #0E0F14 0%, #12100C 100%);
+          border: none;
+          overflow: visible;
+          animation: fs-glow-pulse 2.4s ease-in-out infinite;
+        }
+
+        .flagship-card:hover {
+          box-shadow:
+            0 0 0 2px rgba(232,189,140,0.85),
+            0 0 40px rgba(201,169,110,0.45),
+            0 28px 60px rgba(0,0,0,0.8);
+        }
+
+        /* Rotating conic-gradient border ring */
+        .flagship-ring {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          border-radius: inherit;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .flagship-ring::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 200%;
+          height: 200%;
+          background: conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            rgba(201, 169, 110, 0.0) 60deg,
+            rgba(232, 189, 140, 0.65) 90deg,
+            rgba(255, 210, 130, 0.85) 120deg,
+            rgba(201, 169, 110, 0.0) 180deg,
+            transparent 360deg
+          );
+          animation: fs-ring-spin 3s linear infinite;
+        }
+
+        /* Inner mask to only show ring at edges */
+        .flagship-ring::after {
+          content: '';
+          position: absolute;
+          inset: 2px;
+          border-radius: 26px;
+          background: linear-gradient(145deg, #0E0F14 0%, #12100C 100%);
+        }
+
+        /* Bright diagonal shimmer sweep */
+        .flagship-shimmer-sweep {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          border-radius: inherit;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .flagship-shimmer-sweep::after {
+          content: '';
+          position: absolute;
+          top: -20%;
+          left: 0;
+          width: 55%;
+          height: 140%;
+          background: linear-gradient(
+            110deg,
+            transparent 20%,
+            rgba(255, 215, 140, 0.14) 45%,
+            rgba(255, 235, 170, 0.22) 50%,
+            rgba(255, 215, 140, 0.14) 55%,
+            transparent 80%
+          );
+          animation: fs-shimmer 2.8s ease-in-out infinite;
+          animation-delay: 0.4s;
+        }
+
+        /* Pulsing bottom edge glow */
+        @keyframes fs-bottom-glow-pulse {
+          0%, 100% { opacity: 0.4; filter: blur(8px); }
+          50%       { opacity: 0.9; filter: blur(10px); }
+        }
+
+        .flagship-bottom-glow {
+          position: absolute;
+          bottom: -8px;
+          left: 10%;
+          right: 10%;
+          height: 24px;
+          z-index: 0;
+          border-radius: 50%;
+          pointer-events: none;
+          background: radial-gradient(ellipse at 50% 100%, rgba(201,169,110,0.85), transparent 70%);
+          animation: fs-bottom-glow-pulse 2.4s ease-in-out infinite;
+        }
+
+        /* Corner sparkle dots */
+        .flagship-spark {
+          position: absolute;
+          z-index: 20;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #F5D27A;
+          box-shadow: 0 0 6px 3px rgba(245, 210, 122, 0.7);
+          pointer-events: none;
+          animation: fs-spark 1.8s ease-in-out infinite;
+        }
+
+        .flagship-spark-tl {
+          top: 12px;
+          left: 12px;
+          animation-delay: 0s;
+        }
+
+        .flagship-spark-tr {
+          top: 12px;
+          right: 12px;
+          animation-delay: 0.9s;
+        }
+
+        /* Badge */
+        .flagship-badge {
+          position: absolute;
+          top: 26px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 25;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 5px 14px;
+          border-radius: 999px;
+          background: rgba(8, 6, 2, 0.88);
+          border: 1px solid rgba(201, 169, 110, 0.65);
+          font-size: 0.68rem;
+          font-weight: 800;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #E8BD6E;
+          backdrop-filter: blur(12px);
+          white-space: nowrap;
+          animation: fs-badge-glow 2.4s ease-in-out infinite;
         }
       `}</style>
 
