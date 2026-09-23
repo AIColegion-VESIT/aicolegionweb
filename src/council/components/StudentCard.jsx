@@ -54,7 +54,7 @@ const AvatarPlaceholder = () => (
 // ─────────────────────────────────────────────────────────────────────────────
 const StudentCard = ({ member, animDelay = 0 }) => {
   const style = animDelay > 0 ? { animationDelay: `${animDelay}ms` } : {};
-  const isLeadCard = ['President', 'Vice President', 'Secretary', 'Deputy Secretary'].includes(member.role);
+  const isLeadCard = ['President', 'Vice President', 'Secretary', 'Deputy Secretary', 'Faculty Incharge'].includes(member.role);
 
   return (
     <article
@@ -85,7 +85,7 @@ const StudentCard = ({ member, animDelay = 0 }) => {
       {/* ── Card footer: name, role, social icons ── */}
       <div className="cp-card-footer">
         <p className="cp-card-name">{member.name}</p>
-        <p className={`cp-card-role ${['President', 'Vice President', 'Secretary', 'Deputy Secretary'].includes(member.role) ? 'cp-card-role-lead' : member.role.includes('Head') ? 'cp-card-role-head' : ''}`}>
+        <p className={`cp-card-role ${['President', 'Vice President', 'Secretary', 'Deputy Secretary', 'Faculty Incharge'].includes(member.role) ? 'cp-card-role-lead' : member.role.includes('Head') ? 'cp-card-role-head' : ''}`}>
           {member.role}
         </p>
 

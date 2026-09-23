@@ -80,7 +80,7 @@ const CouncilGroupPhoto = ({ year, data, activeYear, YEARS, handleYearChange }) 
 // ─────────────────────────────────────────────────────────────────────────────
 const CouncilPage = () => {
   const [activeYear,    setActiveYear]    = useState(YEARS[0]);  // default: 2026-27
-  const [activeCouncil, setActiveCouncil] = useState('be');       // be | te | se
+  const [activeCouncil, setActiveCouncil] = useState('faculty');  // faculty | be | te | se
   const [activeTeam,    setActiveTeam]    = useState('ALL');
 
   const yearData = councilData[activeYear];
@@ -97,7 +97,7 @@ const CouncilPage = () => {
   // Year change → reset council + team
   const handleYearChange = useCallback((year) => {
     setActiveYear(year);
-    setActiveCouncil('be');
+    setActiveCouncil('faculty');
     setActiveTeam('ALL');
   }, []);
 
@@ -162,7 +162,7 @@ const CouncilPage = () => {
             <div className="cp-rule" aria-hidden="true" />
 
             <div className="cp-controls-row">
-              {/* SE / TE / BE */}
+              {/* Faculty / BE / TE / SE */}
               <div className="cp-controls-left">
                 <span className="cp-controls-label">Academic Council</span>
                 <div
@@ -184,8 +184,8 @@ const CouncilPage = () => {
                 </div>
               </div>
 
-              {/* Team filter pills */}
-              {activeCouncil !== 'be' && (
+              {/* Team filter pills (hidden for BE & Faculty) */}
+              {activeCouncil !== 'be' && activeCouncil !== 'faculty' && (
                 <div className="cp-filter-group">
                   <span className="cp-controls-label" style={{ textAlign: 'right' }}>Team</span>
                   <div className="cp-filter-rail" role="group" aria-label="Team filter">
@@ -215,8 +215,9 @@ const CouncilPage = () => {
                 key={`${activeYear}-${activeCouncil}-${activeTeam}`}
                 members={members}
                 activeTeam={activeTeam}
-                hideCategories={activeCouncil === 'be'}
+                hideCategories={activeCouncil === 'be' || activeCouncil === 'faculty'}
                 isTeCouncil={activeCouncil === 'te'}
+                isFacultyCouncil={activeCouncil === 'faculty'}
               />
             </section>
           </div>

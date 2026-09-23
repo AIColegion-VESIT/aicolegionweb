@@ -706,6 +706,21 @@
   letter-spacing: 0.01em;
 }
 
+/* ── Faculty Incharge Row (Centered, larger cards) ─────────────────────── */
+.council-page .cp-faculty-members-row {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 16px auto 48px;
+  width: 100%;
+  max-width: 1060px;
+  flex-wrap: wrap;
+}
+
+.council-page .cp-faculty-members-row .cp-card {
+  width: 265px;
+}
+
 /* ── First Row for BE Council Lead Members (President & Vice President) ──── */
 .council-page .cp-lead-members-row {
   display: flex;

@@ -36,6 +36,26 @@ export const councilData = {
     councilName: 'AICoLegion 2026-27',
     groupPhoto:  '/councilphotos/2026-27council.png',
     groupPhotoAlt: '2026-27 AICoLegion Council Group Photograph',
+    faculty: [
+      member(
+        'Dr. Anjali Yeole',
+        'Faculty Incharge',
+        'FACULTY',
+        '/facultyphotos/anjalimam.png',
+        {
+          linkedin: 'https://www.linkedin.com/in/dr-anjali-yeole-b03061162/',
+        }
+      ),
+      member(
+        'Sangeeta Oswal',
+        'Faculty Incharge',
+        'FACULTY',
+        '/facultyphotos/sangeetamam.png',
+        {
+          linkedin: 'https://www.linkedin.com/in/sangeeta-oswal-3ab31558/',
+        }
+      ),
+    ],
     se: [
       member(
         'Krishna Sahoo',
@@ -426,9 +446,10 @@ export const councilData = {
 
 // ── Constants ────────────────────────────────────────────────────────────────
 export const ACADEMIC_COUNCILS = [
-  { key: 'be', label: 'BE Council' },
-  { key: 'te', label: 'TE Council' },
-  { key: 'se', label: 'SE Council' },
+  { key: 'faculty', label: 'Faculty Incharge' },
+  { key: 'be',      label: 'BE Council' },
+  { key: 'te',      label: 'TE Council' },
+  { key: 'se',      label: 'SE Council' },
 ];
 
 export const TEAM_FILTERS = [

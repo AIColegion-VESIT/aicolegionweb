@@ -11,7 +11,7 @@ const STAGGER = 50;
 const TEAM_ORDER = ['CORE TEAM', 'TECH TEAM', 'GRAPHICS TEAM', 'PR TEAM', 'EDITOR'];
 
 // ─────────────────────────────────────────────────────────────────────────────
-const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil = false }) => {
+const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil = false, isFacultyCouncil = false }) => {
   // ── When a specific team filter is selected or hideCategories is requested ──
   if (hideCategories || activeTeam !== 'ALL') {
     const filtered = activeTeam !== 'ALL'
@@ -26,6 +26,22 @@ const StudentGrid = ({ members, activeTeam, hideCategories = false, isTeCouncil 
               <Users size={28} aria-hidden="true" />
             </div>
             <p className="cp-empty-text">No members listed yet.</p>
+          </div>
+        </div>
+      );
+    }
+
+    if (isFacultyCouncil) {
+      return (
+        <div className="cp-faculty-grid-wrap" aria-live="polite">
+          <div className="cp-faculty-members-row">
+            {filtered.map((member, idx) => (
+              <StudentCard
+                key={`${member.name}-${member.role}-${idx}`}
+                member={member}
+                animDelay={idx * STAGGER}
+              />
+            ))}
           </div>
         </div>
       );
