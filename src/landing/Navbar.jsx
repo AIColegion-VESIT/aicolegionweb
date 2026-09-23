@@ -25,7 +25,7 @@ const Navbar = () => {
   const navLinks = [
     { label: 'Home', href: '/', checkActive: (path) => path === '/' },
     { label: 'About', href: '/about', checkActive: (path) => path === '/about' },
-    { label: 'Events', href: '/events', checkActive: (path) => path.startsWith('/events') },
+    { label: 'Events', href: '/events', checkActive: (path) => path.startsWith('/events') || path.startsWith('/gallery') },
     { label: 'Council', href: '/council', checkActive: (path) => path === '/council' || path === '/team' },
     { label: 'Contact', href: '/contact', checkActive: (path) => path === '/contact' },
   ];
