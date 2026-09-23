@@ -392,7 +392,7 @@
   }
 }
 
-/* ── Responsive Adaptations ── */
+/* ── Responsive Adaptations (MOBILE-ONLY OVERRIDES) ── */
 @media (max-width: 1120px) {
 
   .editorial-side-left,
@@ -406,16 +406,18 @@
 }
 
 @media (max-width: 768px) {
-  /* ── 2. Hero Height & Solid Background Sheet ── */
+  /* ── Mobile Hero Container (Fills exactly 100% of mobile viewport) ── */
   .landing-hero-section {
     position: relative;
     z-index: 10;
     width: 100%;
-    min-height: clamp(680px, 92vh, 780px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     padding: 0;
     box-sizing: border-box;
     overflow: hidden;
@@ -425,6 +427,7 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
   }
 
+  /* ── Mobile Navbar Pill ── */
   .landing-header-bar {
     padding: 12px 16px 0;
     flex-wrap: wrap;
@@ -448,21 +451,26 @@
     font-size: 0.78rem;
   }
 
-  /* ── 3. Content Positioning & Spacing ── */
-  /* navbar -> logo: ~35-40px */
+  /* ── Centered Hero Content Group ── */
   .landing-hero-content-wrapper {
-    margin: 0 auto;
-    padding: 72px 16px 20px;
+    margin: auto 0;
+    padding: 64px 20px 100px;
     transform: none;
     max-width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
   }
 
-  /* logo -> heading: ~28-32px */
+  /* Navbar -> Logo (~25-30px) | Logo -> Heading (~28-30px) */
   .hero-center-logo-wrapper {
     margin-bottom: 28px;
   }
 
-  /* ── 4. Hero Heading Composition ── */
+  /* ── Mobile Hero Heading (Two Clean Lines, 34-40px) ── */
   .hero-editorial-headline {
     margin-bottom: 0;
   }
@@ -470,28 +478,26 @@
   .headline-part-1,
   .headline-part-2,
   .headline-part-3 {
-    font-size: clamp(2.0rem, 8vw, 2.5rem);
+    font-size: clamp(2.1rem, 7.5vw, 2.5rem);
     line-height: 1.08;
   }
 
-  /* heading -> divider: ~16-20px */
+  /* Heading -> Divider (~15px) | Divider -> Description (~18px) */
   .hero-vertical-divider {
     height: 18px;
-    margin: 16px 0 18px;
+    margin: 15px 0 18px;
   }
 
-  /* ── 5. Description ── */
-  /* divider -> description: ~18-22px | description -> CTA: ~24px */
+  /* ── Description -> CTA (~24px) ── */
   .hero-description {
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin-bottom: 26px;
-    max-width: min(340px, 88vw);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    max-width: min(330px, 88vw);
     text-align: center;
   }
 
-  /* ── 6. CTA Hierarchy ── */
-  /* 390px and above: 1 row */
+  /* ── Mobile CTA Group (~20-25px horizontal edge padding) ── */
   .hero-cta-group {
     display: flex;
     flex-direction: row;
@@ -499,6 +505,9 @@
     justify-content: center;
     gap: 16px;
     flex-wrap: nowrap;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .landing-btn-primary-gradient {
@@ -515,14 +524,14 @@
     white-space: nowrap;
   }
 
-  /* ── 1. Gold Particle Wave at Bottom of Hero ── */
+  /* ── Gold Particle Wave (Anchored at bottom, 100-130px height) ── */
   .hero-waves-layer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 140px;
-    max-height: 180px;
+    height: 110px;
+    max-height: 130px;
     pointer-events: none;
     z-index: 5;
     overflow: hidden;
@@ -550,23 +559,25 @@
   }
 
   .landing-hero-content-wrapper {
-    padding: 68px 14px 16px;
+    padding: 60px 16px 90px;
   }
 
   .headline-part-1,
   .headline-part-2,
   .headline-part-3 {
-    font-size: clamp(1.85rem, 8.2vw, 2.3rem);
+    font-size: clamp(1.9rem, 8vw, 2.3rem);
   }
 
   .hero-waves-layer {
-    height: 125px;
+    height: 100px;
   }
 }
 
 @media (max-width: 375px) {
   .landing-hero-section {
-    min-height: clamp(660px, 95vh, 720px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    min-height: 100svh;
   }
 
   .landing-nav-item {
@@ -574,7 +585,7 @@
     font-size: 0.72rem;
   }
 
-  /* Stack CTAs naturally at <=375px without making buttons tiny or full-width */
+  /* Stack CTAs at <=375px */
   .hero-cta-group {
     flex-direction: column;
     gap: 12px;

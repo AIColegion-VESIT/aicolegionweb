@@ -58,6 +58,7 @@ const AboutSection = () => {
         {/* Left Content - Typography & CTA */}
         <div
           ref={leftRef}
+          className="about-left-wrapper"
           style={{
             display: 'flex',
             gap: 'clamp(16px, 2.5vw, 28px)',
@@ -69,6 +70,7 @@ const AboutSection = () => {
         >
           {/* Subtle dark radial backdrop */}
           <div
+            className="about-radial-backdrop"
             style={{
               position: 'absolute',
               inset: '-20px -30px',
@@ -80,6 +82,7 @@ const AboutSection = () => {
 
           {/* Accent vertical gold bar */}
           <div
+            className="about-gold-bar"
             style={{
               flexShrink: 0,
               width: '2px',
@@ -92,9 +95,10 @@ const AboutSection = () => {
             }}
           />
 
-          <div style={{ position: 'relative', zIndex: 1, flex: 1 }}>
+          <div className="about-text-content" style={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 0 }}>
             {/* ── Eyebrow Tag ── */}
             <div
+              className="about-eyebrow-wrapper"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -103,6 +107,7 @@ const AboutSection = () => {
               }}
             >
               <span
+                className="about-eyebrow-text"
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: 'clamp(0.65rem, 0.9vw, 0.75rem)',
@@ -119,6 +124,7 @@ const AboutSection = () => {
 
             {/* ── Main Serif Heading ── */}
             <h2
+              className="about-editorial-headline"
               style={{
                 fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
                 fontWeight: 400,
@@ -146,6 +152,7 @@ const AboutSection = () => {
 
             {/* ── Body Text ── */}
             <p
+              className="about-description-paragraph"
               style={{
                 fontFamily: 'var(--font-primary)',
                 fontSize: 'clamp(0.92rem, 1.2vw, 1.05rem)',
@@ -162,6 +169,7 @@ const AboutSection = () => {
             {/* ── CTA: circle arrow + "OUR JOURNEY" ── */}
             <Link
               to="/events"
+              className="about-cta-link"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -170,6 +178,7 @@ const AboutSection = () => {
               }}
             >
               <span
+                className="about-cta-arrow"
                 style={{
                   width: '46px',
                   height: '46px',
@@ -197,6 +206,7 @@ const AboutSection = () => {
                 <ArrowRight size={17} />
               </span>
               <span
+                className="about-cta-label"
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.72rem',
@@ -229,6 +239,7 @@ const AboutSection = () => {
           className="about-tree-wrapper"
         >
           <GenerativeTreeCanvas
+            className="about-tree-canvas"
             style={{
               aspectRatio: '4 / 3',
               width: '100%',
@@ -244,26 +255,108 @@ const AboutSection = () => {
         @media (max-width: 900px) {
           .about-grid-container {
             grid-template-columns: 1fr !important;
-            gap: 40px !important;
+            gap: 36px !important;
           }
           .about-tree-wrapper {
             justify-content: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
           }
         }
         @media (max-width: 768px) {
           .about-hero-section {
-            padding-top: 100px !important;
-            padding-bottom: 48px !important;
+            padding-top: 96px !important;
+            padding-bottom: 40px !important;
             min-height: auto !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
           }
-          .about-content-container {
-            padding: 0 16px !important;
+
+          .about-grid-container {
+            padding: 0 max(16px, env(safe-area-inset-left)) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+          }
+
+          .about-left-wrapper {
+            gap: 14px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+          }
+
+          .about-radial-backdrop {
+            inset: -10px 0 !important;
+          }
+
+          .about-gold-bar {
+            height: 180px !important;
+            margin-top: 6px !important;
+          }
+
+          .about-text-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+          }
+
+          .about-eyebrow-text {
+            font-size: clamp(0.6rem, 2.7vw, 0.7rem) !important;
+            letter-spacing: 0.16em !important;
+            overflow-wrap: break-word !important;
+            word-wrap: break-word !important;
+          }
+
+          .about-editorial-headline {
+            font-size: clamp(2.1rem, 8.2vw, 2.7rem) !important;
+            line-height: 1.1 !important;
+            margin-bottom: 20px !important;
+          }
+
+          .about-description-paragraph {
+            font-size: 0.95rem !important;
+            line-height: 1.6 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            margin-bottom: 24px !important;
+            overflow-wrap: break-word !important;
+            word-wrap: break-word !important;
+            box-sizing: border-box !important;
+          }
+
+          .about-tree-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+          }
+
+          .about-tree-wrapper > div,
+          .about-tree-canvas {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 230px !important;
+            height: auto !important;
+            aspect-ratio: 4 / 3 !important;
+            box-sizing: border-box !important;
           }
         }
+
         @media (max-width: 480px) {
           .about-hero-section {
-            padding-top: 90px !important;
-            padding-bottom: 36px !important;
+            padding-top: 84px !important;
+            padding-bottom: 32px !important;
+          }
+
+          .about-gold-bar {
+            height: 160px !important;
+          }
+
+          .about-eyebrow-text {
+            letter-spacing: 0.12em !important;
           }
         }
       `}</style>

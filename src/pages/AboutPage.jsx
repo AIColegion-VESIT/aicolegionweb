@@ -25,6 +25,9 @@ const AboutPage = () => (
   <div
     style={{
       minHeight: '100vh',
+      width: '100%',
+      maxWidth: '100vw',
+      boxSizing: 'border-box',
       background: '#07080A',
       color: '#EDE5D0',
       overflowX: 'hidden',

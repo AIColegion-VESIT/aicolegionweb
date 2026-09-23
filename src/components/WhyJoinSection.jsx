@@ -275,6 +275,20 @@ const WhyJoinSection = () => {
           0%, 100% { transform: scale(1); opacity: 0.6; }
           50% { transform: scale(1.4); opacity: 1; }
         }
+        @media (max-width: 768px) {
+          #why-join {
+            padding: 48px max(16px, env(safe-area-inset-left)) !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
+          }
+        }
+        @media (max-width: 480px) {
+          #why-join {
+            padding: 36px 16px !important;
+          }
+        }
       `}</style>
     </section>
   );
