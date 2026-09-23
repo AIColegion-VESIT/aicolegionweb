@@ -3,6 +3,8 @@
 
 import AboutSection from '../components/AboutSection';
 import WhyJoinSection from '../components/WhyJoinSection';
+import FeaturePillarsSection from '../components/FeaturePillarsSection';
+import JoinCommunitySection from '../components/JoinCommunitySection';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
 import SparkChamber from '../components/SparkChamber';
@@ -43,11 +45,19 @@ const AboutPage = () => (
       <AboutSection />
 
       {/* ══════════════════════════════════════════════════════════════════
-          WHY JOIN — wrapped in transparent background
+          NUMBERS & IMPACT — 3 stat boxes
       ══════════════════════════════════════════════════════════════════ */}
-      <div>
-        <WhyJoinSection />
-      </div>
+      <WhyJoinSection />
+
+      {/* ══════════════════════════════════════════════════════════════════
+          FEATURE PILLARS — 4 wide rectangular boxes stacked vertically
+      ══════════════════════════════════════════════════════════════════ */}
+      <FeaturePillarsSection />
+
+      {/* ══════════════════════════════════════════════════════════════════
+          OUR COMMUNITY — final tagline & WhatsApp link CTA
+      ══════════════════════════════════════════════════════════════════ */}
+      <JoinCommunitySection />
     </main>
 
     <Footer />
