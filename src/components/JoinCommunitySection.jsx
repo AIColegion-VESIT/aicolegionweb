@@ -27,8 +27,7 @@ const JoinCommunitySection = () => {
       id="our-community"
       style={{
         background: 'transparent',
-        borderTop: `1px solid ${T.ruleDim}`,
-        padding: 'clamp(64px, 8vw, 100px) clamp(20px, 4vw, 48px)',
+        padding: 'clamp(56px, 7vw, 90px) clamp(20px, 4vw, 48px)',
         position: 'relative',
         overflow: 'hidden',
       }}
