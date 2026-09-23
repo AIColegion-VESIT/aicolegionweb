@@ -1,10 +1,11 @@
 // src/components/AboutSection.jsx
-// About Section — 100% viewport height hero section (100vh) so subsequent sections remain below the fold on initial load
+// About Section — 100% viewport height hero section with official logo image on the right side
 
 import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import logoImg from '../landing/logo.png';
 
 /* ─── Design tokens matching luxury editorial theme ─── */
 const T = {
@@ -17,7 +18,8 @@ const T = {
 };
 
 const AboutSection = () => {
-  const contentRef = useScrollAnimation({ y: 24, duration: 0.8 });
+  const leftRef = useScrollAnimation({ y: 24, duration: 0.8 });
+  const rightRef = useScrollAnimation({ y: 24, duration: 0.8, delay: 0.15 });
 
   return (
     <section
@@ -30,14 +32,28 @@ const AboutSection = () => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        alignItems: 'flex-start',
+        alignItems: 'center',
         padding: 'clamp(80px, 10vh, 120px) 0 40px',
         position: 'relative',
         overflow: 'hidden',
       }}
       aria-label="What is AI CoLegion?"
     >
-      {/* Main Content Container — Left Aligned */}
+      {/* Background Ambient Radial Glow */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '30%',
+          right: '10%',
+          width: '500px',
+          height: '500px',
+          background: 'radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Main Content Container — 2 Column Layout (Left Text, Right Logo) */}
       <div
         style={{
           width: '100%',
@@ -47,17 +63,21 @@ const AboutSection = () => {
           position: 'relative',
           zIndex: 1,
           background: 'transparent',
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)',
+          gap: 'clamp(32px, 5vw, 64px)',
+          alignItems: 'center',
         }}
+        className="about-grid-wrapper"
       >
-        {/* Editorial Block with Left Accent Vertical Line */}
+        {/* Left Editorial Block with Accent Vertical Line */}
         <div
-          ref={contentRef}
+          ref={leftRef}
           style={{
             display: 'flex',
             gap: 'clamp(16px, 2.2vw, 28px)',
             alignItems: 'stretch',
             position: 'relative',
-            maxWidth: '780px',
             width: '100%',
             background: 'transparent',
           }}
@@ -137,7 +157,7 @@ const AboutSection = () => {
                 fontSize: 'clamp(0.96rem, 1.2vw, 1.08rem)',
                 color: T.body,
                 lineHeight: 1.75,
-                maxWidth: '700px',
+                maxWidth: '680px',
                 marginBottom: 'clamp(28px, 3.5vw, 36px)',
                 fontWeight: 400,
                 letterSpacing: '0.01em',
@@ -222,7 +242,75 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
+
+        {/* Right Column — Official Brand Logo */}
+        <div
+          ref={rightRef}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            position: 'relative',
+            width: '100%',
+          }}
+          className="about-logo-wrapper"
+        >
+          <div
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '24px',
+            }}
+          >
+            {/* Soft ambient backglow behind logo */}
+            <div
+              style={{
+                position: 'absolute',
+                width: '70%',
+                height: '70%',
+                background: 'radial-gradient(circle, rgba(201, 169, 110, 0.2) 0%, transparent 70%)',
+                filter: 'blur(30px)',
+                pointerEvents: 'none',
+              }}
+            />
+
+            <img
+              src={logoImg}
+              alt="AI CoLegion Logo"
+              style={{
+                maxWidth: 'clamp(180px, 20vw, 270px)',
+                width: '100%',
+                height: 'auto',
+                objectFit: 'contain',
+                position: 'relative',
+                zIndex: 1,
+                filter: 'drop-shadow(0 10px 30px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 25px rgba(201, 169, 110, 0.2))',
+                transition: 'transform 0.5s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'scale(1.04) rotate(1deg)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'scale(1) rotate(0deg)';
+              }}
+            />
+          </div>
+        </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .about-grid-wrapper {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+          }
+          .about-logo-wrapper {
+            justify-content: center !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };

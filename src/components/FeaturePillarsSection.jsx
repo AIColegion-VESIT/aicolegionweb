@@ -57,7 +57,6 @@ const FeaturePillarsSection = () => {
       id="pillars"
       style={{
         background: 'transparent',
-        borderTop: `1px solid ${T.ruleDim}`,
         padding: 'clamp(56px, 7vw, 90px) clamp(20px, 4vw, 48px)',
         position: 'relative',
         overflow: 'hidden',

@@ -137,164 +137,133 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
-/* ── LEFT COLUMN: Contact Form Card ── */
-.cs-form-card {
-  padding: 36px 36px 30px;
+/* ── LEFT COLUMN: Socials Card ── */
+.cs-socials-card {
+  padding: 36px;
   box-sizing: border-box;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 20px;
 }
 
 .cs-card-header {
-  margin-bottom: 22px;
+  margin-bottom: 8px;
 }
 
 .cs-card-title {
   font-family: var(--cs-serif);
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   font-weight: 400;
   color: var(--cs-text);
   margin: 0 0 6px;
 }
 
 .cs-card-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--cs-text-sub);
   margin: 0;
 }
 
-.cs-contact-form {
+.cs-socials-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.cs-form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cs-form-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--cs-gold-light);
-}
-
-.cs-form-input,
-.cs-form-textarea {
+  gap: 14px;
   width: 100%;
-  background: var(--cs-input-bg);
-  border: 1px solid var(--cs-border);
+}
+
+.cs-social-row-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(18, 24, 29, 0.6);
+  border: 1px solid rgba(220, 201, 166, 0.12);
+  transition: all 0.25s var(--cs-ease);
+}
+
+.cs-social-row-item:hover {
+  background: rgba(220, 201, 166, 0.07);
+  border-color: rgba(220, 201, 166, 0.35);
+  transform: translateX(4px);
+}
+
+.cs-social-row-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  padding: 12px 16px;
-  font-family: var(--cs-sans);
-  font-size: 0.92rem;
-  color: var(--cs-text);
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.cs-form-input::placeholder,
-.cs-form-textarea::placeholder {
-  color: var(--cs-text-muted);
-}
-
-.cs-form-input:focus,
-.cs-form-textarea:focus {
-  border-color: var(--cs-gold-light);
-  background: rgba(18, 24, 29, 0.95);
-  box-shadow: 0 0 16px rgba(220, 201, 166, 0.15);
-}
-
-.cs-form-textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-.cs-submit-btn {
-  display: inline-flex;
+  background: rgba(220, 201, 166, 0.1);
+  border: 1px solid rgba(220, 201, 166, 0.2);
+  color: var(--cs-gold-light);
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 14px 24px;
-  border-radius: 10px;
-  border: 1px solid var(--cs-gold-light);
-  background: linear-gradient(135deg, #8C734B 0%, #DCC9A6 100%);
+  flex-shrink: 0;
+  transition: all 0.25s var(--cs-ease);
+}
+
+.cs-social-row-item:hover .cs-social-row-icon {
+  background: var(--cs-gold-light);
   color: #070B0D;
-  font-family: var(--cs-sans);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(140, 115, 75, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-  margin-top: 4px;
+  border-color: var(--cs-gold-light);
+  box-shadow: 0 0 16px rgba(220, 201, 166, 0.3);
 }
 
-.cs-submit-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(220, 201, 166, 0.45);
-}
-
-.cs-submit-btn.cs-submitted {
-  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
-  border-color: #81C784;
-  color: #FFFFFF;
-}
-
-/* Quick Info Strip inside Form Card */
-.cs-quick-info-strip {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(220, 201, 166, 0.12);
+.cs-social-row-text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
 }
 
-.cs-quick-item {
+.cs-social-row-title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-gold-light);
+}
+
+.cs-social-row-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cs-text);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.cs-social-row-link:hover {
+  color: var(--cs-gold-light);
+}
+
+.cs-social-row-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.85rem;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.cs-quick-icon {
-  color: var(--cs-gold-light);
+.cs-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(220, 201, 166, 0.18);
+  color: var(--cs-text-sub);
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.cs-quick-link {
-  color: var(--cs-text-sub);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.cs-quick-link:hover {
-  color: var(--cs-gold-light);
-}
-
-.cs-quick-copy {
-  background: transparent;
-  border: none;
-  color: var(--cs-text-muted);
   cursor: pointer;
-  padding: 4px;
-  display: inline-flex;
-  align-items: center;
-  transition: color 0.2s ease;
-  margin-left: auto;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-.cs-quick-copy:hover {
+.cs-action-btn:hover {
+  background: rgba(220, 201, 166, 0.15);
+  border-color: var(--cs-gold-light);
   color: var(--cs-gold-light);
 }
 
