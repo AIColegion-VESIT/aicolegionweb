@@ -8,7 +8,7 @@ import './LandingHero.css';
 
 const Navbar = () => {
   const location = useLocation();
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 30);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,15 +32,7 @@ const Navbar = () => {
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        top: '20px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 1000,
-        width: 'max-content',
-        pointerEvents: 'auto',
-      }}
+      className="landing-nav-fixed"
       aria-label="Site Navigation"
     >
       <nav className={`landing-nav-container ${isScrolled ? 'scrolled' : ''}`} aria-label="Main Navigation">

@@ -71,7 +71,7 @@ const MAP_LOCATION_URL = "https://www.google.com/maps/place/Vivekanand+Education
 const INSTAGRAM_URL = "https://www.instagram.com/aicolegion_vesit/";
 const LINKEDIN_URL = "https://www.linkedin.com/company/ai-colegion-vesit/posts/?feedView=all";
 const GITHUB_URL = "https://github.com/AIColegion-VESIT";
-const WHATSAPP_URL = "https://whatsapp.com/channel/0029Vafvo4sHgZWjw5TjsS3S";
+const WHATSAPP_URL = "https://chat.whatsapp.com/Kg3FfNCpHERCwO0PfzbUYF";
 
 const SOCIAL_LIST = [
   { key: 'email', title: 'Email', value: OFFICIAL_EMAIL, href: `mailto:${OFFICIAL_EMAIL}`, Icon: ContactMailIcon, isCopyable: true },

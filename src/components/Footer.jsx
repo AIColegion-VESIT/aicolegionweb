@@ -10,7 +10,7 @@ const MAP_LOCATION_URL = "https://www.google.com/maps/place/Vivekanand+Education
 const INSTAGRAM_URL = "https://www.instagram.com/aicolegion_vesit/";
 const LINKEDIN_URL = "https://www.linkedin.com/company/ai-colegion-vesit/posts/?feedView=all";
 const GITHUB_URL = "https://github.com/AIColegion-VESIT";
-const WHATSAPP_URL = "https://whatsapp.com/channel/0029Vafvo4sHgZWjw5TjsS3S";
+const WHATSAPP_URL = "https://chat.whatsapp.com/Kg3FfNCpHERCwO0PfzbUYF";
 
 // ── Inline SVGs ──────────────────────────────────────────────────────────────
 const ContactMailIcon = () => (
@@ -73,7 +73,7 @@ const Footer = () => {
              ════════════════════════════════════════════════════════════════ */}
           <div className="ft-col ft-col-divider">
             <Link to="/" className="ft-brand-header">
-              <img src="/logo.png" alt="AI CoLegion Logo" className="ft-brand-logo" />
+              <img src="/logo.png" alt="AI CoLegion Logo" className="ft-brand-logo" width="256" height="256" />
               <div className="ft-brand-name-wrap">
                 <span className="ft-brand-name">CoLegion</span>
                 <span className="ft-brand-underline" aria-hidden="true" />

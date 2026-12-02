@@ -20,7 +20,7 @@ const T = {
 const JoinCommunitySection = () => {
   const contentRef = useScrollAnimation({ y: 20, duration: 0.7 });
 
-  const whatsappUrl = siteConfig?.social?.whatsapp || 'https://whatsapp.com/channel/0029Vafvo4sHgZWjw5TjsS3S';
+  const whatsappUrl = siteConfig?.social?.whatsapp || 'https://chat.whatsapp.com/Kg3FfNCpHERCwO0PfzbUYF';
 
   return (
     <section

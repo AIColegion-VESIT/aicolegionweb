@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 
 import Logo from './Logo';
 import ParticleWaveCanvas from './ParticleWaveCanvas';
-import wavesImg from './waves.png';
 import './LandingHero.css';
 
 const LandingHero = () => {
@@ -18,7 +17,14 @@ const LandingHero = () => {
 
       {/* ── Lower Background Waves Visual Overlay Layer ── */}
       <div className="hero-waves-layer" aria-hidden="true">
-        <img src={wavesImg} alt="" className="hero-waves-img" />
+        <img
+          src="/hero-waves.png"
+          alt=""
+          className="hero-waves-img"
+          width="1600"
+          height="533"
+          fetchPriority="high"
+        />
       </div>
 
 

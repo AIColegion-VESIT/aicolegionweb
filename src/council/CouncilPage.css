@@ -3,8 +3,6 @@
    All selectors are prefixed with .council-page — no global leakage.
    ─────────────────────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap');
-
 /* ── Design tokens (council-local) ─────────────────────────────────────────── */
 .council-page {
   --cp-bg: #09090B;
@@ -862,9 +860,69 @@
   .council-page .cp-photo-frame {
     aspect-ratio: 16 / 9;
   }
+
+  .council-page .cp-category-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .council-page .cp-category-cell {
+    width: 100%;
+  }
+
+  .council-page .cp-all-teams-container {
+    gap: 24px;
+    margin-bottom: 72px;
+  }
+
+  .council-page .cp-photo-section {
+    padding: 40px 0 36px;
+  }
+
+  .council-page .cp-photo-header {
+    margin-bottom: 16px;
+  }
+
+  .council-page .cp-card-footer {
+    padding: 10px 10px 12px;
+  }
+
+  .council-page .cp-card-name {
+    font-size: 0.84rem;
+  }
+
+  .council-page .cp-card-role {
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .council-page .cp-container {
+    padding: 0 14px;
+  }
+
+  .council-page .cp-hero {
+    padding-top: 96px;
+    padding-bottom: 36px;
+  }
+
+  .council-page .cp-members-grid {
+    gap: 10px;
+  }
+
+  .council-page .cp-members-grid .cp-card {
+    width: calc(50% - 5px);
+  }
+
+  .council-page .cp-card-footer {
+    padding: 9px 8px 10px;
+  }
+
+  .council-page .cp-photo-frame {
+    aspect-ratio: 4 / 3;
+  }
+
   .council-page .cp-members-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;

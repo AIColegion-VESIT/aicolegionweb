@@ -20,6 +20,8 @@ const Logo = ({ className = '', style = {}, imgStyle = {} }) => {
       <img
         src={logoImg}
         alt="AI CoLegion Logo"
+        width="384"
+        height="384"
         style={{
           width: 'clamp(120px, 18vw, 165px)',
           height: 'auto',

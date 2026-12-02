@@ -1,8 +1,6 @@
 /* src/landing/LandingHero.css */
 /* AI CoLegion Hero Section Styles — Refined Editorial Theme */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap');
-
 :root {
   --landing-bg-dark: #08080A;
   --landing-bg-surface: #1E1E22;
@@ -87,6 +85,16 @@
   z-index: 20;
   display: flex;
   justify-content: center;
+}
+
+.landing-nav-fixed {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: max-content;
+  pointer-events: auto;
 }
 
 .landing-nav-pill {
@@ -406,6 +414,43 @@
 }
 
 @media (max-width: 768px) {
+  .landing-nav-fixed {
+    top: max(12px, env(safe-area-inset-top));
+    width: calc(100vw - 24px);
+    max-width: 520px;
+  }
+
+  .landing-nav-container,
+  .landing-nav-pill {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .landing-nav-pill {
+    justify-content: space-between;
+    gap: 0;
+    padding: 5px 6px;
+    overflow: hidden;
+  }
+
+  .landing-nav-item,
+  .landing-nav-pill.scrolled .landing-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 3px;
+    font-size: clamp(0.68rem, 3.3vw, 0.88rem);
+    text-align: center;
+  }
+
+  .landing-nav-pill.scrolled {
+    padding: 4px 5px;
+  }
+
+  .landing-nav-pill.scrolled .landing-nav-item {
+    padding: 7px 2px;
+    font-size: clamp(0.66rem, 3.2vw, 0.84rem);
+  }
+
   .landing-header-bar {
     padding: 16px 16px 0;
     flex-wrap: wrap;

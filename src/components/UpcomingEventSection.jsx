@@ -86,7 +86,7 @@ const EventPoster = ({ event }) => {
         />
       ) : (
         <div className="ue-poster-fallback">
-          <img src="/logo.png" alt="AI CoLegion Logo" className="ft-fallback-logo" />
+          <img src="/logo.png" alt="AI CoLegion Logo" className="ft-fallback-logo" width="256" height="256" />
           <h3 className="ft-fallback-title">{event.title}</h3>
           <span className="ft-fallback-tagline">{event.tagline || 'AI CoLegion Event'}</span>
         </div>

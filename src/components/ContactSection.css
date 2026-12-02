@@ -4,8 +4,6 @@
    All selectors are scoped under .cs-contact-section — zero global leakage.
    ─────────────────────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap');
-
 /* ── Section Shell ────────────────────────────────────────────────────────── */
 .cs-contact-section {
   --cs-bg: #070B0D;
