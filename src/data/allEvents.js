@@ -3,10 +3,40 @@
 
 import {
   Bot, Brain, Target, Laptop, Users, Clock, MapPin,
-  Network, Trophy, Code, Database, FileText, Zap, BookOpen, Star, Monitor
+  Network, Trophy, Code, Database, FileText, Zap, BookOpen, Star, Monitor,
+  Eye, Search
 } from 'lucide-react';
 
 export const EVENTS = [
+  {
+    id: 'pixel-pursuit',
+    status: 'past',
+    dateBadge: '21st & 22nd October 2026',
+    monthLabel: 'OCTOBER · 2026',
+    title: 'Pixel Pursuit',
+    subtitle: 'MURDER MYSTERY OPENCV WORKSHOP',
+    category: 'OpenCV Workshop',
+    shortDesc: 'Solve a murder mystery through 4 hands-on Computer Vision levels using OpenCV & ARGUS.',
+    description: 'A two-day hands-on OpenCV workshop framed as a forensic murder mystery. Participants stepped into the role of investigators working with ARGUS, the surveillance system, progressing across four levels—from enhancing dark, blurry CCTV footage to reveal timestamps and detecting a missing phone and unexpected chai cup, to isolating and tracking a suspect’s red bag toward the exit.',
+    features: [
+      { icon: Eye, label: 'CCTV Image Enhancement', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' },
+      { icon: Search, label: 'Object & Clue Detection', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)' },
+      { icon: Target, label: 'Color Isolation & Tracking', color: '#D97706', bg: 'rgba(217,119,6,0.12)' },
+      { icon: Laptop, label: '4-Level Hands-on Labs', color: '#EAB308', bg: 'rgba(234,179,8,0.12)' },
+    ],
+    stats: [
+      { icon: Clock, value: '2 Days', label: 'Duration' },
+      { icon: Target, value: '4 Levels', label: 'Investigation' },
+      { icon: MapPin, value: 'B61 & B62', label: 'Venue' },
+    ],
+    quote: 'Four levels. Countless clues. One case to crack.',
+    attribution: "AI Colegion Events '26",
+    images: [
+      { url: '/events/pixel-pursuit/pixel-pursuit-poster.jpeg', alt: 'Pixel Pursuit OpenCV Workshop Official Poster', caption: 'Official Poster' },
+      { url: '/events/pixel-pursuit/pixel-pursuit-session-1.jpeg', alt: 'Pixel Pursuit Workshop Session', caption: 'Workshop Session' },
+      { url: '/events/pixel-pursuit/pixel-pursuit-session-2.jpeg', alt: 'Pixel Pursuit Hands-on Investigation', caption: 'Hands-on Investigation' },
+    ],
+  },
   {
     id: 'pacverse',
     status: 'past',
