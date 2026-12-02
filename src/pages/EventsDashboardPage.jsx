@@ -718,7 +718,7 @@ export default function EventsDashboardPage() {
               'hack-ai-thon-4', 'success-diaries-2025',
             ].includes(e.id);
             if (activeFilter === 'workshop') return [
-              'RL Workshop', 'LLM Workshop', 'The RAG Workshop',
+              'OpenCV Workshop', 'RL Workshop', 'LLM Workshop', 'The RAG Workshop',
               'NVIDIA Workshop', 'Flutter & Supabase', 'ML Foundation',
               'AI Agent Workshop', 'DSA Coding Contest',
             ].includes(e.category);
