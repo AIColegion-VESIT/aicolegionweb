@@ -108,7 +108,7 @@ const JoinCommunitySection = () => {
               }}
             >
               <MessageCircle size={17} />
-              <span>JOIN OUR COMMUNITY</span>
+              <span>Latest Community</span>
               <ArrowRight size={15} />
             </a>
           </div>

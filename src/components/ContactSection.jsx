@@ -78,7 +78,7 @@ const SOCIAL_LIST = [
   { key: 'linkedin', title: 'LinkedIn', value: 'AI CoLegion VESIT', href: LINKEDIN_URL, Icon: LinkedInIcon },
   { key: 'instagram', title: 'Instagram', value: '@aicolegion_vesit', href: INSTAGRAM_URL, Icon: InstagramIcon },
   { key: 'github', title: 'GitHub', value: 'AIColegion-VESIT', href: GITHUB_URL, Icon: GitHubIcon },
-  { key: 'whatsapp', title: 'WhatsApp Community', value: 'Join Official Channel', href: WHATSAPP_URL, Icon: WhatsAppIcon },
+  { key: 'whatsapp', title: 'WhatsApp Community', value: 'Join Official Community', href: WHATSAPP_URL, Icon: WhatsAppIcon },
 ];
 
 const ContactSection = () => {
@@ -124,7 +124,7 @@ const ContactSection = () => {
           <div className="cs-card cs-socials-card">
             <div className="cs-card-header">
               <h2 className="cs-card-title">Connect With Us</h2>
-              <p className="cs-card-subtitle">Reach out directly or follow our official channels.</p>
+              <p className="cs-card-subtitle">Reach out directly or join our official community.</p>
             </div>
 
             <div className="cs-socials-list">
