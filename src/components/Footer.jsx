@@ -139,7 +139,7 @@ const Footer = () => {
                 <div className="ft-icon-circle">
                   <WhatsAppIcon />
                 </div>
-                <span>WhatsApp Channel</span>
+                <span>WhatsApp Community</span>
               </a>
 
               <a href={MAP_LOCATION_URL} target="_blank" rel="noopener noreferrer" className="ft-contact-item">
@@ -161,7 +161,7 @@ const Footer = () => {
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="GitHub">
                 <GitHubIcon />
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="WhatsApp Channel">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ft-social-icon" aria-label="WhatsApp Community">
                 <WhatsAppIcon />
               </a>
             </div>

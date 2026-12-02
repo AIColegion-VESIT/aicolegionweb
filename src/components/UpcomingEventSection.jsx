@@ -176,34 +176,38 @@ const UpcomingEventSection = ({ event = defaultEvent }) => {
             </div>
 
             {/* CTAs */}
-            <div className="ue-actions-row">
-              {isRegistrationClosed ? (
-                <button type="button" className="ue-btn-primary ue-btn-disabled" disabled>
-                  <span>REGISTRATION CLOSED</span>
-                </button>
-              ) : event.registrationUrl?.startsWith('http') ? (
-                <a
-                  href={event.registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ue-btn-primary"
-                >
-                  <span>REGISTER NOW</span>
-                  <ArrowRightIcon />
-                </a>
-              ) : (
-                <Link to={event.registrationUrl || '/register'} className="ue-btn-primary">
-                  <span>REGISTER NOW</span>
-                  <ArrowRightIcon />
-                </Link>
-              )}
+            {(isRegistrationClosed || event.registrationUrl || event.detailsUrl) && (
+              <div className="ue-actions-row">
+                {isRegistrationClosed ? (
+                  <button type="button" className="ue-btn-primary ue-btn-disabled" disabled>
+                    <span>REGISTRATION CLOSED</span>
+                  </button>
+                ) : event.registrationUrl ? (
+                  event.registrationUrl.startsWith('http') ? (
+                    <a
+                      href={event.registrationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ue-btn-primary"
+                    >
+                      <span>REGISTER NOW</span>
+                      <ArrowRightIcon />
+                    </a>
+                  ) : (
+                    <Link to={event.registrationUrl} className="ue-btn-primary">
+                      <span>REGISTER NOW</span>
+                      <ArrowRightIcon />
+                    </Link>
+                  )
+                ) : null}
 
-              {event.detailsUrl && (
-                <Link to={event.detailsUrl} className="ue-btn-secondary">
-                  VIEW DETAILS
-                </Link>
-              )}
-            </div>
+                {event.detailsUrl && (
+                  <Link to={event.detailsUrl} className="ue-btn-secondary">
+                    VIEW DETAILS
+                  </Link>
+                )}
+              </div>
+            )}
 
           </div>
 
