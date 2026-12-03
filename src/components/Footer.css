@@ -361,17 +361,52 @@ a.ft-contact-item:hover {
 
 @media (max-width: 640px) {
   .ft-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .ft-col:first-child,
+  .ft-col-last {
+    grid-column: 1 / -1;
   }
 
   .ft-container {
-    padding: 48px 20px 24px;
+    padding: 32px 20px 22px;
+  }
+
+  .ft-brand-header {
+    margin-bottom: 12px;
+  }
+
+  .ft-tagline {
+    margin-bottom: 10px;
+    font-size: 0.76rem;
+  }
+
+  .ft-heading-line {
+    margin-bottom: 12px;
+  }
+
+  .ft-link-list {
+    gap: 8px;
+  }
+
+  .ft-contact-stack {
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .ft-bottom-bar {
+    margin-top: 28px;
+    padding-top: 16px;
+    padding-right: 52px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .ft-legal-links {
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
 }
