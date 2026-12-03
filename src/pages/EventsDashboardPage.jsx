@@ -54,7 +54,7 @@ const SafeImg = ({ src, fallback, alt, style, className = '' }) => {
 const EventCard = ({ evt, onSelect, isFlagship = false }) => (
   <div
     onClick={() => onSelect(evt)}
-    className={`group relative flex flex-col justify-between rounded-[28px] backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 cursor-pointer p-6 sm:p-7 pb-6 sm:pb-7 ${
+    className={`event-card-shell group relative flex flex-col justify-between rounded-[28px] backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 cursor-pointer ${
       isFlagship
         ? 'flagship-card'
         : 'bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)]'
@@ -81,7 +81,7 @@ const EventCard = ({ evt, onSelect, isFlagship = false }) => (
     )}
 
     {/* Poster Container */}
-    <div className={`relative z-[3] w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-[#060709] flex items-center justify-center mb-6 transition-all duration-500 ${
+    <div className={`event-card-poster relative z-[3] w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-[#060709] flex items-center justify-center transition-all duration-500 ${
       isFlagship
         ? 'border border-[#C9A96E]/30 group-hover:border-[#C9A96E]/70 group-hover:shadow-[0_0_24px_rgba(201,169,110,0.25)]'
         : 'border border-white/[0.06] group-hover:border-[#C9A96E]/30'
@@ -97,15 +97,15 @@ const EventCard = ({ evt, onSelect, isFlagship = false }) => (
         src={evt.images[0]?.url}
         fallback={evt.images[0]?.fallback}
         alt={evt.title}
-        className="relative z-10 max-w-full max-h-full object-contain p-1 rounded-xl group-hover:scale-[1.04] transition-transform duration-500 drop-shadow-xl"
+        className="event-card-poster-img relative z-10 max-w-full max-h-full object-contain rounded-xl group-hover:scale-[1.04] transition-transform duration-500 drop-shadow-xl"
       />
     </div>
     {/* Title Bar */}
-    <div className="relative z-[3] w-full flex items-center justify-between px-2 pt-1 pb-1">
-      <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight group-hover:text-[#FBBF24] transition-colors leading-snug pr-4">
+    <div className="event-card-titlebar relative z-[3]">
+      <h3 className="event-card-title font-bold text-white tracking-tight group-hover:text-[#FBBF24] transition-colors">
         {evt.title}
       </h3>
-      <div className={`w-10 h-10 rounded-full text-[#94A3B8] group-hover:text-black flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0 shadow-md ${
+      <div className={`event-card-arrow rounded-full text-[#94A3B8] group-hover:text-black flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0 shadow-md ${
         isFlagship
           ? 'bg-[#C9A96E]/20 group-hover:bg-[#FBBF24] border border-[#C9A96E]/30'
           : 'bg-white/[0.06] group-hover:bg-[#FBBF24]'
@@ -1360,6 +1360,54 @@ export default function EventsDashboardPage() {
         @keyframes fs-badge-glow {
           0%, 100% { box-shadow: 0 0 6px rgba(201,169,110,0.4), 0 0 0 0 rgba(201,169,110,0); }
           50%       { box-shadow: 0 0 14px rgba(201,169,110,0.9), 0 0 0 5px rgba(201,169,110,0.12); }
+        }
+
+        /* Event card responsive spacing & alignment */
+        .event-card-shell {
+          padding: 22px 22px 20px;
+          gap: 18px;
+        }
+
+        .event-card-poster-img {
+          padding: 4px;
+        }
+
+        .event-card-titlebar {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 2px 6px;
+        }
+
+        .event-card-title {
+          font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+          line-height: 1.25;
+          margin: 0;
+          min-width: 0;
+        }
+
+        .event-card-arrow {
+          width: 40px;
+          height: 40px;
+        }
+
+        @media (max-width: 640px) {
+          .event-card-shell {
+            padding: 16px;
+            gap: 14px;
+          }
+
+          .event-card-titlebar {
+            padding: 2px 4px;
+            gap: 10px;
+          }
+
+          .event-card-arrow {
+            width: 36px;
+            height: 36px;
+          }
         }
 
         /* Card base */
