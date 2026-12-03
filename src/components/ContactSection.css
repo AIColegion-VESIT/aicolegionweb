@@ -120,6 +120,10 @@
 
 /* Base Card Styling */
 .cs-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: rgba(14, 19, 23, 0.75);
   border: 1px solid var(--cs-border);
   border-radius: 20px;
@@ -458,7 +462,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 992px) {
   .cs-grid-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
@@ -477,7 +481,9 @@
   }
 
   .cs-map-card {
-    min-height: 300px;
+    width: 100%;
+    height: auto;
+    min-height: 280px;
     aspect-ratio: 4 / 3;
   }
 
