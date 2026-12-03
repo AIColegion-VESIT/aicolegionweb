@@ -75,43 +75,47 @@ const JoinCommunitySection = () => {
             A bigger, bolder and more inclusive AI community — more students, more ideas, more impact.
           </p>
 
-          {/* Join Our Community CTA Button */}
+          {/* Latest Community CTA Button */}
           <div>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="jc-cta-btn"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '12px',
-                padding: '13px 30px',
-                borderRadius: '999px',
-                background: 'linear-gradient(135deg, #C9A96E 0%, #A58447 100%)',
+                minHeight: '44px',
+                padding: '12px 28px',
+                borderRadius: '9999px',
+                background: '#C9A96E',
+                border: '1px solid #C9A96E',
                 color: '#0A0807',
                 fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.78rem',
                 fontWeight: 700,
-                letterSpacing: '0.18em',
+                letterSpacing: '0.16em',
                 textTransform: 'uppercase',
                 textDecoration: 'none',
-                boxShadow: '0 4px 20px rgba(201, 169, 110, 0.25)',
-                transition: 'all 0.3s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 8px 28px rgba(201, 169, 110, 0.4)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 20px rgba(201, 169, 110, 0.25)';
+                transition: 'background-color 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
               <MessageCircle size={17} />
               <span>Latest Community</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="jc-cta-arrow" style={{ transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' }} />
             </a>
           </div>
+          <style>{`
+            @media (hover: hover) {
+              .jc-cta-btn:hover { background: #D7BA83 !important; border-color: #D7BA83 !important; }
+              .jc-cta-btn:hover .jc-cta-arrow { transform: translateX(4px); }
+            }
+            .jc-cta-btn:active { transform: scale(0.98); }
+            @media (prefers-reduced-motion: reduce) {
+              .jc-cta-btn, .jc-cta-arrow { transition: none !important; }
+            }
+          `}</style>
         </div>
       </div>
     </section>

@@ -54,10 +54,10 @@ const SafeImg = ({ src, fallback, alt, style, className = '' }) => {
 const EventCard = ({ evt, onSelect, isFlagship = false }) => (
   <div
     onClick={() => onSelect(evt)}
-    className={`event-card-shell group relative flex flex-col justify-between rounded-[28px] backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 cursor-pointer ${
+    className={`event-card-shell group relative flex flex-col justify-between rounded-[28px] backdrop-blur-xl transition-colors duration-300 cursor-pointer ${
       isFlagship
         ? 'flagship-card'
-        : 'bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)]'
+        : 'bg-[#0E0F14]/90 hover:bg-[#14161F]/95 border border-white/[0.08] hover:border-[#C9A96E]/50'
     }`}
   >
     {/* ── Flagship-only animated layers ─────────────────────────────── */}
@@ -97,7 +97,7 @@ const EventCard = ({ evt, onSelect, isFlagship = false }) => (
         src={evt.images[0]?.url}
         fallback={evt.images[0]?.fallback}
         alt={evt.title}
-        className="event-card-poster-img relative z-10 max-w-full max-h-full object-contain rounded-xl group-hover:scale-[1.04] transition-transform duration-500 drop-shadow-xl"
+        className="event-card-poster-img relative z-10 max-w-full max-h-full object-contain rounded-xl drop-shadow-xl"
       />
     </div>
     {/* Title Bar */}
@@ -130,6 +130,16 @@ const EventDetailModal = ({ event, allEvents, onClose }) => {
 
   const images = displayEvent?.images && displayEvent.images.length > 0 ? displayEvent.images : [];
   const totalImages = images.length;
+
+  // Lock background scroll while modal is open
+  useEffect(() => {
+    if (!event) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [event]);
 
   // Reset everything when the root event changes
   useEffect(() => {
@@ -180,17 +190,19 @@ const EventDetailModal = ({ event, allEvents, onClose }) => {
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/[0.12] flex items-center justify-center text-[#A39D96] hover:text-white transition-all cursor-pointer hover:scale-105"
+            className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 w-11 h-11 rounded-full bg-black/75 hover:bg-white/[0.16] border border-white/[0.16] flex items-center justify-center text-[#D4CFC8] hover:text-white transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
 
-
-
           {/* Modal Inner Scroll Area */}
           <div
-            className="overflow-y-auto no-scrollbar p-6 sm:p-10 lg:p-14 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            className="event-modal-scroll overflow-y-auto no-scrollbar flex-1 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center"
+            style={{
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              padding: 'clamp(56px, 7vh, 64px) clamp(20px, 4vw, 48px) clamp(24px, 4vw, 44px)',
+            }}
           >
             {/* LEFT COLUMN */}
             <AnimatePresence mode="wait">
@@ -218,36 +230,36 @@ const EventDetailModal = ({ event, allEvents, onClose }) => {
                   >
                     {displayEvent.title}
                   </h2>
-                  <div className="flex items-center justify-center gap-2 flex-wrap text-[0.65rem] sm:text-xs font-bold tracking-[0.2em] uppercase text-center">
+                  <div className="flex items-center justify-center gap-2 flex-wrap text-xs sm:text-[13px] font-bold tracking-[0.16em] uppercase text-center">
                     <span className="text-[#FBBF24]">{displayEvent.dateBadge}</span>
-                    <span className="text-[#A39D96]/40">•</span>
-                    <span className="text-[#A39D96]">{displayEvent.subtitle}</span>
+                    <span className="text-[#B8B2A8]/50">•</span>
+                    <span className="text-[#B8B2A8]">{displayEvent.subtitle}</span>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-xs sm:text-sm text-[#A1A1AA] leading-[1.75] max-w-[560px] font-normal m-0 text-center mx-auto">
+                <p className="text-sm sm:text-[15px] text-[#C4BEB5] leading-[1.7] max-w-[560px] font-normal m-0 text-center mx-auto">
                   {displayEvent.description}
                 </p>
 
                 {/* Key Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full my-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full my-1">
                   {displayEvent.features.map(({ icon: Icon, label, color, bg }) => (
                     <div key={label} className="flex items-center justify-center gap-2.5 py-0.5">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: bg }}>
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: bg }}>
                         <Icon size={15} color={color} />
                       </div>
-                      <span className="text-xs sm:text-sm font-medium text-[#E2E8F0]">{label}</span>
+                      <span className="text-[13px] sm:text-sm font-medium text-[#E8E4DE]">{label}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* Stats */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/[0.08] w-full">
+                <div className="flex items-center justify-between pt-3 border-t border-white/[0.1] w-full">
                   {displayEvent.stats.map(({ value, label }, idx) => (
-                    <div key={label} className={`flex-1 text-center ${idx < displayEvent.stats.length - 1 ? 'border-r border-white/[0.08]' : ''}` }>
+                    <div key={label} className={`flex-1 text-center ${idx < displayEvent.stats.length - 1 ? 'border-r border-white/[0.1]' : ''}` }>
                       <p className="text-base sm:text-lg font-bold text-white tracking-tight mb-0.5">{value}</p>
-                      <p className="text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8E877F]">{label}</p>
+                      <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#B8B2A8]">{label}</p>
                     </div>
                   ))}
                 </div>
@@ -314,7 +326,10 @@ const EventDetailModal = ({ event, allEvents, onClose }) => {
 
             {/* RIGHT COLUMN: Photo showcase */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center w-full">
-              <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[580px] rounded-3xl overflow-hidden bg-[#040507] border border-white/[0.10] shadow-2xl flex items-center justify-center p-3.5 group">
+              <div
+                className="relative w-full rounded-3xl overflow-hidden bg-[#040507] border border-white/[0.10] flex items-center justify-center p-3 group"
+                style={{ height: 'clamp(260px, 48dvh, 520px)' }}
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${displayEvent.id}-${activeImgIdx}`}
@@ -335,10 +350,10 @@ const EventDetailModal = ({ event, allEvents, onClose }) => {
 
                 {totalImages > 1 && (
                   <>
-                    <button onClick={handlePrevImg} aria-label="Previous photo" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10">
+                    <button onClick={handlePrevImg} aria-label="Previous photo" className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-black/95 text-white/90 hover:text-white border border-white/25 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer z-10">
                       <ChevronLeft size={18} />
                     </button>
-                    <button onClick={handleNextImg} aria-label="Next photo" className="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg hover:scale-110 active:scale-95 z-10">
+                    <button onClick={handleNextImg} aria-label="Next photo" className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-black/95 text-white/90 hover:text-white border border-white/25 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer z-10">
                       <ChevronRight size={18} />
                     </button>
                     <div className="absolute bottom-4 inset-x-0 flex flex-col items-center justify-center gap-2 pointer-events-none z-10">
@@ -1370,6 +1385,7 @@ export default function EventsDashboardPage() {
 
         .event-card-poster-img {
           padding: 4px;
+          transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .event-card-titlebar {
@@ -1382,10 +1398,46 @@ export default function EventsDashboardPage() {
         }
 
         .event-card-title {
+          position: relative;
+          display: inline-block;
           font-size: clamp(1.05rem, 1.35vw, 1.3rem);
           line-height: 1.25;
           margin: 0;
           min-width: 0;
+        }
+
+        .event-card-title::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: -3px;
+          width: 100%;
+          height: 1px;
+          background: #DCC9A6;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (hover: hover) {
+          .event-card-shell:hover .event-card-poster-img {
+            transform: scale(1.03);
+          }
+
+          .event-card-shell:hover .event-card-title::after {
+            transform: scaleX(1);
+          }
+        }
+
+        .event-card-shell:active {
+          transform: scale(0.99);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .event-card-poster-img,
+          .event-card-title::after {
+            transition: none !important;
+          }
         }
 
         .event-card-arrow {

@@ -580,30 +580,27 @@
   display: flex;
   flex-direction: column;
   transition:
-    transform 0.28s var(--cp-ease),
-    border-color 0.28s var(--cp-ease),
-    box-shadow 0.28s var(--cp-ease),
-    background 0.28s var(--cp-ease);
+    border-color 280ms var(--cp-ease),
+    background 280ms var(--cp-ease);
   cursor: default;
-  will-change: transform;
 }
 
-.council-page .cp-card:hover {
-  transform: translateY(-4px);
-  background: var(--cp-card-bg-hover);
-  border-color: rgba(220, 201, 166, 0.22);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+@media (hover: hover) {
+  .council-page .cp-card:hover {
+    background: var(--cp-card-bg-hover);
+    border-color: rgba(220, 201, 166, 0.28);
+  }
 }
 
 /* ── Leadership cards (subtle border accent, no glow) ── */
 .council-page .cp-card.cp-card-lead-glow {
   border-color: rgba(220, 201, 166, 0.25);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
-.council-page .cp-card.cp-card-lead-glow:hover {
-  border-color: rgba(220, 201, 166, 0.35);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+@media (hover: hover) {
+  .council-page .cp-card.cp-card-lead-glow:hover {
+    border-color: rgba(220, 201, 166, 0.42);
+  }
 }
 
 /* ── Portrait photo area — taller, like the inspo ───────────────────────── */
@@ -622,12 +619,16 @@
   object-fit: cover;
   object-position: top center;
   display: block;
+  filter: saturate(0.82) brightness(0.95);
   transform: scale(var(--base-scale, 1));
-  transition: transform 0.4s var(--cp-ease);
+  transition: filter 340ms var(--cp-ease), transform 380ms var(--cp-ease);
 }
 
-.council-page .cp-card:hover .cp-card-avatar-img {
-  transform: scale(calc(var(--base-scale, 1) * 1.04));
+@media (hover: hover) {
+  .council-page .cp-card:hover .cp-card-avatar-img {
+    filter: saturate(1) brightness(1);
+    transform: scale(calc(var(--base-scale, 1) * 1.02));
+  }
 }
 
 /* Placeholder silhouette */
@@ -689,6 +690,21 @@
   text-transform: none;
   line-height: 1.35;
   margin-bottom: 10px;
+  transition: transform 280ms var(--cp-ease);
+}
+
+@media (hover: hover) {
+  .council-page .cp-card:hover .cp-card-role {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .council-page .cp-card-avatar-img,
+  .council-page .cp-card-role {
+    transition: none !important;
+    filter: none !important;
+  }
 }
 
 .council-page .cp-card-role.cp-card-role-lead {

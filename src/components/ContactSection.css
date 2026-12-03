@@ -25,12 +25,14 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
+  scroll-margin-top: var(--ds-nav-offset, 96px);
   background: var(--cs-bg);
   color: var(--cs-text);
   font-family: var(--cs-sans);
   overflow: hidden;
   box-sizing: border-box;
-  padding-bottom: 60px;
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
 }
 
 .cs-contact-wrapper {
@@ -39,7 +41,7 @@
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 100px 24px 24px;
+  padding: clamp(104px, 14svh, 136px) clamp(16px, 4vw, 32px) 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -169,6 +171,7 @@
 }
 
 .cs-social-row-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -176,34 +179,55 @@
   border-radius: 12px;
   background: rgba(18, 24, 29, 0.6);
   border: 1px solid rgba(220, 201, 166, 0.12);
-  transition: all 0.25s var(--cs-ease);
+  transition: background-color 260ms var(--cs-ease), border-color 260ms var(--cs-ease);
 }
 
-.cs-social-row-item:hover {
-  background: rgba(220, 201, 166, 0.07);
-  border-color: rgba(220, 201, 166, 0.35);
-  transform: translateX(4px);
+.cs-social-row-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--cs-gold-light);
+  border-radius: 1px;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 280ms var(--cs-ease);
 }
 
 .cs-social-row-icon {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(220, 201, 166, 0.1);
+  background: rgba(220, 201, 166, 0.08);
   border: 1px solid rgba(220, 201, 166, 0.2);
   color: var(--cs-gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.25s var(--cs-ease);
+  transition: border-color 260ms var(--cs-ease), background-color 260ms var(--cs-ease);
 }
 
-.cs-social-row-item:hover .cs-social-row-icon {
-  background: var(--cs-gold-light);
-  color: #070B0D;
-  border-color: var(--cs-gold-light);
-  box-shadow: 0 0 16px rgba(220, 201, 166, 0.3);
+@media (hover: hover) {
+  .cs-social-row-item:hover {
+    background: rgba(220, 201, 166, 0.05);
+    border-color: rgba(220, 201, 166, 0.32);
+  }
+
+  .cs-social-row-item:hover::before {
+    transform: scaleY(1);
+  }
+
+  .cs-social-row-item:hover .cs-social-row-icon {
+    border-color: var(--cs-gold-light);
+    background: rgba(220, 201, 166, 0.14);
+  }
+}
+
+.cs-social-row-item:active {
+  background: rgba(220, 201, 166, 0.08);
 }
 
 .cs-social-row-text {
@@ -245,8 +269,8 @@
 }
 
 .cs-action-btn {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(220, 201, 166, 0.18);
@@ -256,20 +280,22 @@
   justify-content: center;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: border-color 220ms var(--cs-ease), color 220ms var(--cs-ease), background-color 220ms var(--cs-ease);
 }
 
-.cs-action-btn:hover {
-  background: rgba(220, 201, 166, 0.15);
-  border-color: var(--cs-gold-light);
-  color: var(--cs-gold-light);
+@media (hover: hover) {
+  .cs-action-btn:hover {
+    background: rgba(220, 201, 166, 0.12);
+    border-color: var(--cs-gold-light);
+    color: var(--cs-gold-light);
+  }
 }
 
 /* ── RIGHT COLUMN: Map Card ── */
 .cs-map-card {
   position: relative;
   height: 100%;
-  min-height: 480px;
+  min-height: 460px;
 }
 
 .cs-map-link-wrapper {
@@ -286,12 +312,15 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.02);
-  transition: transform 0.4s var(--cs-ease);
+  transform: scale(1);
+  transition: transform 420ms var(--cs-ease), filter 420ms var(--cs-ease);
 }
 
-.cs-map-link-wrapper:hover .cs-map-img {
-  transform: scale(1.06);
+@media (hover: hover) {
+  .cs-map-link-wrapper:hover .cs-map-img {
+    transform: scale(1.03);
+    filter: contrast(1.04);
+  }
 }
 
 /* Map Overlay Badge at Bottom */
@@ -440,23 +469,30 @@
 
 @media (max-width: 640px) {
   .cs-contact-wrapper {
-    padding: 88px 16px 20px;
+    padding: max(96px, 13svh) 16px 24px;
   }
 
-  .cs-form-card {
-    padding: 24px 20px 20px;
+  .cs-socials-card {
+    padding: 24px 18px;
+  }
+
+  .cs-map-card {
+    min-height: 300px;
+    aspect-ratio: 4 / 3;
   }
 
   .cs-map-overlay-badge {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    padding: 12px 14px;
   }
 
   .cs-map-cta-btn {
     align-self: flex-end;
+    min-height: 38px;
   }
 }

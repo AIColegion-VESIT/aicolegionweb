@@ -27,13 +27,13 @@ const AboutSection = () => {
       className="about-hero-section"
       style={{
         background: 'transparent',
-        minHeight: '100vh',
+        minHeight: '100svh',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 'clamp(80px, 10vh, 120px) 0 40px',
+        padding: 'clamp(96px, 12svh, 132px) 0 40px',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -82,13 +82,13 @@ const AboutSection = () => {
             background: 'transparent',
           }}
         >
-          {/* Accent vertical gold glowing bar */}
+          {/* Accent vertical gold hairline */}
           <div
             style={{
               flexShrink: 0,
-              width: '2.5px',
-              background: `linear-gradient(180deg, ${T.gold} 0%, ${T.goldBright} 60%, rgba(201,169,110,0.15) 100%)`,
-              boxShadow: '0 0 14px rgba(201, 169, 110, 0.45)',
+              width: '2px',
+              background: T.gold,
+              opacity: 0.55,
               borderRadius: '2px',
               marginTop: '5px',
               marginBottom: '5px',
