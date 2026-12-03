@@ -31,27 +31,32 @@ const Navbar = () => {
   ];
 
   return (
-    <div
-      className="landing-nav-fixed"
-      aria-label="Site Navigation"
-    >
-      <nav className={`landing-nav-container ${isScrolled ? 'scrolled' : ''}`} aria-label="Main Navigation">
-        <div className={`landing-nav-pill ${isScrolled ? 'scrolled' : ''}`}>
-          {navLinks.map((link) => {
-            const isActive = link.checkActive(location.pathname);
-            return (
-              <Link
-                key={link.label}
-                to={link.href}
-                className={`landing-nav-item ${isActive ? 'active' : ''}`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-    </div>
+    <>
+      <Link to="/" className="ves-corner-logo" aria-label="VESIT — Home">
+        <img src="/VESlogo.png" alt="VESIT Logo" className="ves-corner-logo-img" />
+      </Link>
+      <div
+        className="landing-nav-fixed"
+        aria-label="Site Navigation"
+      >
+        <nav className={`landing-nav-container ${isScrolled ? 'scrolled' : ''}`} aria-label="Main Navigation">
+          <div className={`landing-nav-pill ${isScrolled ? 'scrolled' : ''}`}>
+            {navLinks.map((link) => {
+              const isActive = link.checkActive(location.pathname);
+              return (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`landing-nav-item ${isActive ? 'active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
+    </>
   );
 };
 
